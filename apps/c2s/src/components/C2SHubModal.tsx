@@ -103,6 +103,7 @@ export default function C2SHubModal({ onClose }: Props) {
     const [phone, setPhone] = useState('');
     const [barangay, setBarangay] = useState('');
     const [address, setAddress] = useState('');
+    const [canHost, setCanHost] = useState('');
     const [potential, setPotential] = useState(0);
     const [day, setDay] = useState('');
     const [time, setTime] = useState('');
@@ -182,130 +183,130 @@ export default function C2SHubModal({ onClose }: Props) {
                         </div>
                     </div>
                 ) : (
-                    <form onSubmit={handleSubmit} className="p-5 sm:p-6">
+                    <form onSubmit={handleSubmit} className="p-5 sm:p-7 text-left space-y-6">
                         {/* Header */}
-                        <div className="flex items-center gap-3 mb-1">
-                            <div className="w-9 h-9 rounded-lg bg-[#FEF3C7] flex items-center justify-center shrink-0">
-                                <svg className="w-4 h-4 text-[#D97706]" viewBox="0 0 24 24" fill="currentColor">
+                        <div className="flex items-center gap-3.5 pb-4 border-b border-[#E2E8E5] pr-8">
+                            <div className="w-10 h-10 rounded-xl bg-[rgba(14,91,82,0.10)] flex items-center justify-center shrink-0">
+                                <svg className="w-5 h-5 text-[#0E5B52]" viewBox="0 0 24 24" fill="currentColor">
                                     <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
                                 </svg>
                             </div>
-                            <div>
-                                <h2 className="text-lg font-black text-gray-900">Make My Home a C2S Hub</h2>
-                                <p className="text-xs text-gray-400 mt-0.5">Volunteer your home as a Connect2Souls discipleship hub</p>
+                            <div className="min-w-0">
+                                <h2 className="text-lg font-extrabold text-[#181F26] leading-tight">Make My Home a C2S Hub</h2>
+                                <p className="text-xs text-[#64748B] mt-0.5">Volunteer your home as a Connect2Souls discipleship hub</p>
                             </div>
                         </div>
 
-                        <hr className="my-8 border-gray-100" />
-
                         {/* ── MEMBER INFORMATION ── */}
-                        <div className="mb-8 flex flex-col gap-6">
-                            <div>
-                                <p className="text-xs font-bold text-[#D97706] tracking-widest uppercase mb-3">
+                        <div className="space-y-4">
+                            <div className="pb-2 border-b border-[#E2E8E5]">
+                                <p className="text-xs font-bold text-[#0E5B52] tracking-[0.06em] uppercase">
                                     Member Information
                                 </p>
-                                <hr className="border-gray-100" />
                             </div>
 
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-xs font-medium text-gray-700 mb-2">
-                                        Full Name <span className="text-[#f03e5f]">*</span>
+                                    <label className="block text-xs font-semibold text-[#181F26] mb-1.5">
+                                        Full Name <span className="text-[#DC2626]">*</span>
                                     </label>
                                     <input
                                         required
                                         type="text"
                                         value={fullName}
                                         onChange={(e) => setFullName(e.target.value)}
-                                        className="w-full border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#D97706]"
+                                        placeholder="e.g. Juan Dela Cruz"
+                                        className="w-full h-10 border border-[#E2E8E5] rounded-[0.625rem] px-3.5 text-sm text-[#181F26] placeholder:text-gray-400 focus:outline-none focus:border-[#0E5B52] focus:ring-2 focus:ring-[#0E5B52]/20 transition-all"
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-xs font-medium text-gray-700 mb-2">
-                                        Email Address <span className="text-[#f03e5f]">*</span>
+                                    <label className="block text-xs font-semibold text-[#181F26] mb-1.5">
+                                        Email Address <span className="text-[#DC2626]">*</span>
                                     </label>
                                     <input
                                         required
                                         type="email"
                                         value={email}
                                         onChange={(e) => setEmail(e.target.value)}
-                                        className="w-full border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#D97706]"
+                                        placeholder="juan@example.com"
+                                        className="w-full h-10 border border-[#E2E8E5] rounded-[0.625rem] px-3.5 text-sm text-[#181F26] placeholder:text-gray-400 focus:outline-none focus:border-[#0E5B52] focus:ring-2 focus:ring-[#0E5B52]/20 transition-all"
                                     />
                                 </div>
-                            </div>
-
-                            <div className="w-full sm:w-[calc(50%-0.625rem)]">
-                                <label className="block text-xs font-medium text-gray-700 mb-2">
-                                    Phone Number <span className="text-[#f03e5f]">*</span>
-                                </label>
-                                <input
-                                    required
-                                    type="tel"
-                                    value={phone}
-                                    onChange={(e) => setPhone(e.target.value)}
-                                    className="w-full border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#D97706]"
-                                />
+                                <div>
+                                    <label className="block text-xs font-semibold text-[#181F26] mb-1.5">
+                                        Phone Number <span className="text-[#DC2626]">*</span>
+                                    </label>
+                                    <input
+                                        required
+                                        type="tel"
+                                        value={phone}
+                                        onChange={(e) => setPhone(e.target.value)}
+                                        placeholder="+63 9XX XXX XXXX"
+                                        className="w-full h-10 border border-[#E2E8E5] rounded-[0.625rem] px-3.5 text-sm text-[#181F26] placeholder:text-gray-400 focus:outline-none focus:border-[#0E5B52] focus:ring-2 focus:ring-[#0E5B52]/20 transition-all"
+                                    />
+                                </div>
                             </div>
                         </div>
 
                         {/* ── ADDRESS ── */}
-                        <div className="mb-8 flex flex-col gap-6">
-                            <div>
-                                <p className="text-xs font-bold text-[#D97706] tracking-widest uppercase mb-3">
+                        <div className="space-y-4">
+                            <div className="pb-2 border-b border-[#E2E8E5]">
+                                <p className="text-xs font-bold text-[#0E5B52] tracking-[0.06em] uppercase">
                                     Address
                                 </p>
-                                <hr className="border-gray-100" />
                             </div>
 
-                            <div className="w-full sm:w-[calc(50%-0.625rem)]">
-                                <label className="block text-xs font-medium text-gray-700 mb-2">
-                                    Barangay <span className="text-[#f03e5f]">*</span>
-                                </label>
-                                <CustomSelect
-                                    required
-                                    value={barangay}
-                                    onChange={(e) => setBarangay(e.target.value)}
-                                    className="w-full"
-                                >
-                                    <option value="" disabled hidden>Select barangay</option>
-                                    {BARANGAYS.map((b) => (
-                                        <option key={b} value={b}>{b}</option>
-                                    ))}
-                                </CustomSelect>
-                            </div>
-
-                            <div>
-                                <label className="block text-xs font-medium text-gray-700 mb-2">
-                                    Complete Home Address <span className="text-[#f03e5f]">*</span>
-                                </label>
-                                <input
-                                    required
-                                    type="text"
-                                    value={address}
-                                    onChange={(e) => setAddress(e.target.value)}
-                                    placeholder="House no, Street, Subdivision, Village"
-                                    className="w-full border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#D97706] placeholder:text-gray-300"
-                                />
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label className="block text-xs font-semibold text-[#181F26] mb-1.5">
+                                        Barangay <span className="text-[#DC2626]">*</span>
+                                    </label>
+                                    <CustomSelect
+                                        required
+                                        value={barangay}
+                                        onChange={(e) => setBarangay(e.target.value)}
+                                        className="w-full h-10 border border-[#E2E8E5] rounded-[0.625rem] px-3.5 text-sm text-[#181F26]"
+                                    >
+                                        <option value="" disabled hidden>Select barangay</option>
+                                        {BARANGAYS.map((b) => (
+                                            <option key={b} value={b}>{b}</option>
+                                        ))}
+                                    </CustomSelect>
+                                </div>
+                                <div className="sm:col-span-2">
+                                    <label className="block text-xs font-semibold text-[#181F26] mb-1.5">
+                                        Complete Home Address <span className="text-[#DC2626]">*</span>
+                                    </label>
+                                    <input
+                                        required
+                                        type="text"
+                                        value={address}
+                                        onChange={(e) => setAddress(e.target.value)}
+                                        placeholder="House no, Street, Subdivision, Village"
+                                        className="w-full h-10 border border-[#E2E8E5] rounded-[0.625rem] px-3.5 text-sm text-[#181F26] placeholder:text-gray-400 focus:outline-none focus:border-[#0E5B52] focus:ring-2 focus:ring-[#0E5B52]/20 transition-all"
+                                    />
+                                </div>
                             </div>
                         </div>
 
                         {/* ── HOSTING INFORMATION ── */}
-                        <div className="mb-8 flex flex-col gap-6">
-                            <div>
-                                <p className="text-xs font-bold text-[#D97706] tracking-widest uppercase mb-3">
+                        <div className="space-y-4">
+                            <div className="pb-2 border-b border-[#E2E8E5]">
+                                <p className="text-xs font-bold text-[#0E5B52] tracking-[0.06em] uppercase">
                                     Hosting Information
                                 </p>
-                                <hr className="border-gray-100" />
                             </div>
 
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-xs font-medium text-gray-700 mb-2">
-                                        Can your house host a weekly C2S devotion? <span className="text-[#f03e5f]">*</span>
+                                    <label className="block text-xs font-semibold text-[#181F26] mb-1.5">
+                                        Can your house host a weekly C2S devotion? <span className="text-[#DC2626]">*</span>
                                     </label>
                                     <CustomSelect
                                         required
-                                        className="w-full"
+                                        value={canHost}
+                                        onChange={(e) => setCanHost(e.target.value)}
+                                        className="w-full h-10 border border-[#E2E8E5] rounded-[0.625rem] px-3.5 text-sm text-[#181F26]"
                                     >
                                         <option value="" disabled hidden>Select yes or no</option>
                                         <option value="yes">Yes</option>
@@ -313,8 +314,8 @@ export default function C2SHubModal({ onClose }: Props) {
                                     </CustomSelect>
                                 </div>
                                 <div>
-                                    <label className="block text-xs font-medium text-gray-700 mb-2">
-                                        Number of Potential C2S <span className="text-[#f03e5f]">*</span>
+                                    <label className="block text-xs font-semibold text-[#181F26] mb-1.5">
+                                        Number of Potential C2S <span className="text-[#DC2626]">*</span>
                                     </label>
                                     <input
                                         required
@@ -323,37 +324,34 @@ export default function C2SHubModal({ onClose }: Props) {
                                         value={potential === 0 ? '' : potential}
                                         onChange={(e) => setPotential(Number(e.target.value))}
                                         placeholder="0"
-                                        className="w-full border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#D97706] placeholder:text-gray-300"
+                                        className="w-full h-10 border border-[#E2E8E5] rounded-[0.625rem] px-3.5 text-sm text-[#181F26] placeholder:text-gray-400 focus:outline-none focus:border-[#0E5B52] focus:ring-2 focus:ring-[#0E5B52]/20 transition-all"
                                     />
                                 </div>
-                            </div>
-
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                                 <div>
-                                    <label className="block text-xs font-medium text-gray-700 mb-2">
-                                        Preferred Meeting Day <span className="text-[#f03e5f]">*</span>
+                                    <label className="block text-xs font-semibold text-[#181F26] mb-1.5">
+                                        Preferred Meeting Day <span className="text-[#DC2626]">*</span>
                                     </label>
                                     <CustomSelect
                                         required
                                         value={day}
                                         onChange={(e) => setDay(e.target.value)}
-                                        className="w-full"
+                                        className="w-full h-10 border border-[#E2E8E5] rounded-[0.625rem] px-3.5 text-sm text-[#181F26]"
                                     >
-                                        <option value="" disabled hidden>e.g Monday, Tuesday</option>
+                                        <option value="" disabled hidden>e.g. Monday, Tuesday</option>
                                         {DAYS.map((d) => (
                                             <option key={d} value={d}>{d}</option>
                                         ))}
                                     </CustomSelect>
                                 </div>
                                 <div>
-                                    <label className="block text-xs font-medium text-gray-700 mb-2">
-                                        Preferred Time <span className="text-[#f03e5f]">*</span>
+                                    <label className="block text-xs font-semibold text-[#181F26] mb-1.5">
+                                        Preferred Time <span className="text-[#DC2626]">*</span>
                                     </label>
                                     <CustomSelect
                                         required
                                         value={time}
                                         onChange={(e) => setTime(e.target.value)}
-                                        className="w-full"
+                                        className="w-full h-10 border border-[#E2E8E5] rounded-[0.625rem] px-3.5 text-sm text-[#181F26]"
                                     >
                                         <option value="" disabled hidden>Select time</option>
                                         {TIMES.map((t) => (
@@ -361,16 +359,16 @@ export default function C2SHubModal({ onClose }: Props) {
                                         ))}
                                     </CustomSelect>
                                 </div>
-                            </div>
-
-                            <div>
-                                <label className="block text-xs font-medium text-gray-700 mb-2">
-                                    Additional note about your house:
-                                </label>
-                                <input
-                                    type="text"
-                                    className="w-full border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#D97706]"
-                                />
+                                <div className="sm:col-span-2">
+                                    <label className="block text-xs font-semibold text-[#181F26] mb-1.5">
+                                        Additional note about your house
+                                    </label>
+                                    <input
+                                        type="text"
+                                        placeholder="Any parking details, landmarks, or notes (optional)"
+                                        className="w-full h-10 border border-[#E2E8E5] rounded-[0.625rem] px-3.5 text-sm text-[#181F26] placeholder:text-gray-400 focus:outline-none focus:border-[#0E5B52] focus:ring-2 focus:ring-[#0E5B52]/20 transition-all"
+                                    />
+                                </div>
                             </div>
                         </div>
 

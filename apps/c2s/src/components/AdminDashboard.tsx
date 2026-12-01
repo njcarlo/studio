@@ -4463,6 +4463,17 @@ function SatellitesSection({ onSave, saved }: { onSave: () => void; saved: boole
                                                 ariaLabel={`${sat.name} actions`}
                                                 items={[
                                                     { label: 'Edit', icon: ActionIcons.edit, onClick: () => openEdit(sat) },
+                                                    {
+                                                        label: isActive ? 'Deactivate' : 'Activate',
+                                                        icon: isActive ? ActionIcons.reject : ActionIcons.approve,
+                                                        onClick: () => handleToggleStatus(sat),
+                                                    },
+                                                    {
+                                                        label: 'Delete',
+                                                        icon: ActionIcons.trash,
+                                                        tone: 'destructive',
+                                                        onClick: () => setConfirmRemove(sat),
+                                                    },
                                                 ]}
                                             />
                                         </div>

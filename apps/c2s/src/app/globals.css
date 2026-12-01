@@ -2340,7 +2340,7 @@ html.dark .md\:hidden.sticky[class*="bg-[#EEF2F7]"] {
     min-width: 0;
   }
 
-  :is(.dashboard-shell, .fixed) .flex:has(> div > [data-custom-select="true"], > [data-custom-select="true"], > select, > div > input[type="text"], > div > input[placeholder*="Search"]):not(form) {
+  :is(.dashboard-shell, .fixed) .flex:has(> div > [data-custom-select="true"], > [data-custom-select="true"], > select, > div > input[type="text"], > div > input[placeholder*="Search"]):not(form):not(form *):not(.flex-col) {
     flex-wrap: wrap;
     align-items: center;
     gap: 0.625rem;
@@ -2348,10 +2348,10 @@ html.dark .md\:hidden.sticky[class*="bg-[#EEF2F7]"] {
   }
 
   /* ── Unified Filter Bar Search Inputs & Dropdowns (2.375rem height, 0.625rem radius, #0E5B52 focus ring) ── */
-  :is(.dashboard-shell, .fixed) .flex:has(> div > [data-custom-select="true"], > [data-custom-select="true"], > select):not(form) > div > input[type="text"],
-  :is(.dashboard-shell, .fixed) .flex:has(> div > [data-custom-select="true"], > [data-custom-select="true"], > select):not(form) > input[type="text"],
-  :is(.dashboard-shell, .fixed) .flex:has(> div > input[type="text"], > div > input[placeholder*="Search"]):not(form) > div > input[type="text"],
-  :is(.dashboard-shell, .fixed) .flex:has(> div > input[type="text"], > div > input[placeholder*="Search"], > div > [data-custom-select="true"], > select):not(form) [data-custom-select="true"][role="combobox"] {
+  :is(.dashboard-shell, .fixed) .flex:has(> div > [data-custom-select="true"], > [data-custom-select="true"], > select):not(form):not(form *):not(.flex-col) > div > input[type="text"],
+  :is(.dashboard-shell, .fixed) .flex:has(> div > [data-custom-select="true"], > [data-custom-select="true"], > select):not(form):not(form *):not(.flex-col) > input[type="text"],
+  :is(.dashboard-shell, .fixed) .flex:has(> div > input[type="text"], > div > input[placeholder*="Search"]):not(form):not(form *):not(.flex-col) > div > input[type="text"],
+  :is(.dashboard-shell, .fixed) .flex:has(> div > input[type="text"], > div > input[placeholder*="Search"], > div > [data-custom-select="true"], > select):not(form):not(form *):not(.flex-col) [data-custom-select="true"][role="combobox"] {
     height: 2.375rem !important;
     min-height: 2.375rem !important;
     border-radius: 0.625rem !important;
@@ -2362,28 +2362,28 @@ html.dark .md\:hidden.sticky[class*="bg-[#EEF2F7]"] {
     line-height: 1.25 !important;
   }
 
-  :is(.dashboard-shell, .fixed) .flex:has(> div > [data-custom-select="true"], > [data-custom-select="true"], > select):not(form) > div > input[type="text"]:focus,
-  :is(.dashboard-shell, .fixed) .flex:has(> div > [data-custom-select="true"], > [data-custom-select="true"], > select):not(form) > input[type="text"]:focus,
-  :is(.dashboard-shell, .fixed) .flex:has(> div > input[type="text"], > div > input[placeholder*="Search"]):not(form) > div > input[type="text"]:focus,
-  :is(.dashboard-shell, .fixed) .flex:has(> div > input[type="text"], > div > input[placeholder*="Search"], > div > [data-custom-select="true"], > select):not(form) [data-custom-select="true"][role="combobox"]:is(:focus-visible, [aria-expanded="true"]) {
+  :is(.dashboard-shell, .fixed) .flex:has(> div > [data-custom-select="true"], > [data-custom-select="true"], > select):not(form):not(form *):not(.flex-col) > div > input[type="text"]:focus,
+  :is(.dashboard-shell, .fixed) .flex:has(> div > [data-custom-select="true"], > [data-custom-select="true"], > select):not(form):not(form *):not(.flex-col) > input[type="text"]:focus,
+  :is(.dashboard-shell, .fixed) .flex:has(> div > input[type="text"], > div > input[placeholder*="Search"]):not(form):not(form *):not(.flex-col) > div > input[type="text"]:focus,
+  :is(.dashboard-shell, .fixed) .flex:has(> div > input[type="text"], > div > input[placeholder*="Search"], > div > [data-custom-select="true"], > select):not(form):not(form *):not(.flex-col) [data-custom-select="true"][role="combobox"]:is(:focus-visible, [aria-expanded="true"]) {
     border-color: #0E5B52 !important;
     box-shadow: 0 0 0 3px rgba(14, 91, 82, 0.18) !important;
     outline: none !important;
   }
 
-  html.dark :is(.dashboard-shell, .fixed):not(.force-light) .flex:has(> div > [data-custom-select="true"], > [data-custom-select="true"], > select):not(form) > div > input[type="text"],
-  html.dark :is(.dashboard-shell, .fixed):not(.force-light) .flex:has(> div > [data-custom-select="true"], > [data-custom-select="true"], > select):not(form) > input[type="text"],
-  html.dark :is(.dashboard-shell, .fixed):not(.force-light) .flex:has(> div > input[type="text"], > div > input[placeholder*="Search"]):not(form) > div > input[type="text"],
-  html.dark :is(.dashboard-shell, .fixed):not(.force-light) .flex:has(> div > input[type="text"], > div > input[placeholder*="Search"], > div > [data-custom-select="true"], > select):not(form) [data-custom-select="true"][role="combobox"] {
+  html.dark :is(.dashboard-shell, .fixed):not(.force-light) .flex:has(> div > [data-custom-select="true"], > [data-custom-select="true"], > select):not(form):not(form *):not(.flex-col) > div > input[type="text"],
+  html.dark :is(.dashboard-shell, .fixed):not(.force-light) .flex:has(> div > [data-custom-select="true"], > [data-custom-select="true"], > select):not(form):not(form *):not(.flex-col) > input[type="text"],
+  html.dark :is(.dashboard-shell, .fixed):not(.force-light) .flex:has(> div > input[type="text"], > div > input[placeholder*="Search"]):not(form):not(form *):not(.flex-col) > div > input[type="text"],
+  html.dark :is(.dashboard-shell, .fixed):not(.force-light) .flex:has(> div > input[type="text"], > div > input[placeholder*="Search"], > div > [data-custom-select="true"], > select):not(form):not(form *):not(.flex-col) [data-custom-select="true"][role="combobox"] {
     border-color: #2A323D !important;
     background-color: #1A2026 !important;
     color: #E6EDF3 !important;
   }
 
-  html.dark :is(.dashboard-shell, .fixed):not(.force-light) .flex:has(> div > [data-custom-select="true"], > [data-custom-select="true"], > select):not(form) > div > input[type="text"]:focus,
-  html.dark :is(.dashboard-shell, .fixed):not(.force-light) .flex:has(> div > [data-custom-select="true"], > [data-custom-select="true"], > select):not(form) > input[type="text"]:focus,
-  html.dark :is(.dashboard-shell, .fixed):not(.force-light) .flex:has(> div > input[type="text"], > div > input[placeholder*="Search"]):not(form) > div > input[type="text"]:focus,
-  html.dark :is(.dashboard-shell, .fixed):not(.force-light) .flex:has(> div > input[type="text"], > div > input[placeholder*="Search"], > div > [data-custom-select="true"], > select):not(form) [data-custom-select="true"][role="combobox"]:is(:focus-visible, [aria-expanded="true"]) {
+  html.dark :is(.dashboard-shell, .fixed):not(.force-light) .flex:has(> div > [data-custom-select="true"], > [data-custom-select="true"], > select):not(form):not(form *):not(.flex-col) > div > input[type="text"]:focus,
+  html.dark :is(.dashboard-shell, .fixed):not(.force-light) .flex:has(> div > [data-custom-select="true"], > [data-custom-select="true"], > select):not(form):not(form *):not(.flex-col) > input[type="text"]:focus,
+  html.dark :is(.dashboard-shell, .fixed):not(.force-light) .flex:has(> div > input[type="text"], > div > input[placeholder*="Search"]):not(form):not(form *):not(.flex-col) > div > input[type="text"]:focus,
+  html.dark :is(.dashboard-shell, .fixed):not(.force-light) .flex:has(> div > input[type="text"], > div > input[placeholder*="Search"], > div > [data-custom-select="true"], > select):not(form):not(form *):not(.flex-col) [data-custom-select="true"][role="combobox"]:is(:focus-visible, [aria-expanded="true"]) {
     border-color: #2DD4BF !important;
     box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.22) !important;
   }
@@ -2942,7 +2942,7 @@ html.dark .md\:hidden.sticky[class*="bg-[#EEF2F7]"] {
     }
 
     /* Filter Bars: Search + Multi-Dropdown Stacking with Zero Overflow */
-    :is(.dashboard-shell, .fixed) .flex:has(> div > [data-custom-select="true"], > [data-custom-select="true"], > select, > div > input[type="text"], > div > input[placeholder*="Search"]):not(form) {
+    :is(.dashboard-shell, .fixed) .flex:has(> div > [data-custom-select="true"], > [data-custom-select="true"], > select, > div > input[type="text"], > div > input[placeholder*="Search"]):not(form):not(form *):not(.flex-col) {
       flex-wrap: wrap !important;
       align-items: stretch !important;
       width: 100% !important;
@@ -2950,26 +2950,26 @@ html.dark .md\:hidden.sticky[class*="bg-[#EEF2F7]"] {
       gap: 0.625rem !important;
     }
 
-    :is(.dashboard-shell, .fixed) .flex:has(> div > [data-custom-select="true"], > [data-custom-select="true"], > select, > div > input[type="text"], > div > input[placeholder*="Search"]):not(form) > div {
+    :is(.dashboard-shell, .fixed) .flex:has(> div > [data-custom-select="true"], > [data-custom-select="true"], > select, > div > input[type="text"], > div > input[placeholder*="Search"]):not(form):not(form *):not(.flex-col) > div {
       width: 100% !important;
       max-width: 100% !important;
       flex: 1 1 100% !important;
     }
 
-    :is(.dashboard-shell, .fixed) .flex:has(> div > [data-custom-select="true"], > [data-custom-select="true"], > select):not(form) [data-custom-select="true"],
-    :is(.dashboard-shell, .fixed) .flex:has(> div > [data-custom-select="true"], > [data-custom-select="true"], > select):not(form) [data-custom-select="true"][role="combobox"],
-    :is(.dashboard-shell, .fixed) .flex:has(> div > [data-custom-select="true"], > [data-custom-select="true"], > select):not(form) > select,
-    :is(.dashboard-shell, .fixed) .flex:has(> div > [data-custom-select="true"], > [data-custom-select="true"], > select, > div > input[type="text"], > div > input[placeholder*="Search"]):not(form) input[type="text"] {
+    :is(.dashboard-shell, .fixed) .flex:has(> div > [data-custom-select="true"], > [data-custom-select="true"], > select):not(form):not(form *):not(.flex-col) [data-custom-select="true"],
+    :is(.dashboard-shell, .fixed) .flex:has(> div > [data-custom-select="true"], > [data-custom-select="true"], > select):not(form):not(form *):not(.flex-col) [data-custom-select="true"][role="combobox"],
+    :is(.dashboard-shell, .fixed) .flex:has(> div > [data-custom-select="true"], > [data-custom-select="true"], > select):not(form):not(form *):not(.flex-col) > select,
+    :is(.dashboard-shell, .fixed) .flex:has(> div > [data-custom-select="true"], > [data-custom-select="true"], > select, > div > input[type="text"], > div > input[placeholder*="Search"]):not(form):not(form *):not(.flex-col) input[type="text"] {
       width: 100% !important;
       max-width: 100% !important;
       min-width: 0 !important;
     }
 
-    :is(.dashboard-shell, .fixed) .flex:has(> div > [data-custom-select="true"], > [data-custom-select="true"], > select):not(form) [data-custom-select="true"][role="combobox"] {
+    :is(.dashboard-shell, .fixed) .flex:has(> div > [data-custom-select="true"], > [data-custom-select="true"], > select):not(form):not(form *):not(.flex-col) [data-custom-select="true"][role="combobox"] {
       justify-content: space-between !important;
     }
 
-    :is(.dashboard-shell, .fixed) .flex:has(> div > [data-custom-select="true"], > [data-custom-select="true"], > select):not(form) > .ml-auto {
+    :is(.dashboard-shell, .fixed) .flex:has(> div > [data-custom-select="true"], > [data-custom-select="true"], > select):not(form):not(form *):not(.flex-col) > .ml-auto {
       margin-left: 0 !important;
     }
 
