@@ -2,6 +2,7 @@
 
 import CustomSelect from '@/components/CustomSelect';
 import ModernDatePicker from '@/components/ModernDatePicker';
+import FormModalHeader from '@/components/FormModalHeader';
 import { useState } from 'react';
 import {
     DEPARTMENTS,
@@ -143,62 +144,47 @@ export default function TransferDepartmentModal({ worker, onClose, onConfirm }: 
 
     return (
         <>
-            <div className="fixed inset-0 z-[9999] bg-black/50 transition-opacity" onClick={onClose} />
-            <div className="fixed inset-0 z-[10000] flex items-center justify-center p-3 sm:p-4 overflow-y-auto" onClick={onClose}>
+            <div className="fixed inset-0 z-[9999] bg-black/55 backdrop-blur-[2px] transition-opacity" onClick={onClose} />
+            <div className="fixed inset-0 z-[10000] flex items-center justify-center p-3 sm:p-4" onClick={onClose}>
                 <div
-                    className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl flex flex-col my-auto border border-gray-100 overflow-hidden"
+                    className="rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden border-0"
+                    style={{ backgroundColor: 'transparent', border: 'none' }}
                     onClick={e => e.stopPropagation()}
                 >
-                    {/* ── Header ── */}
-                    <div className="px-6 py-5 border-b border-gray-100 flex items-center justify-between bg-gradient-to-r from-gray-50/80 to-white">
-                        <div className="flex items-center gap-3">
-                            <div className="w-10 h-10 rounded-xl bg-[#FEF3C7] text-[#D97706] flex items-center justify-center font-bold text-lg shrink-0">
-                                ⇄
-                            </div>
-                            <div>
-                                <h2 className="text-lg font-bold text-gray-900 leading-tight">
-                                    Transfer Department
-                                </h2>
-                                <p className="text-xs text-gray-400 mt-0.5">
-                                    Reassign mentor or worker to another ministry department
-                                </p>
-                            </div>
-                        </div>
-                        <button
-                            onClick={onClose}
-                            className="text-gray-400 hover:text-gray-700 p-1.5 rounded-lg hover:bg-gray-100 transition-colors"
-                        >
-                            <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
-                            </svg>
-                        </button>
-                    </div>
+                    <FormModalHeader
+                        title="Transfer Department"
+                        subtitle="Reassign mentor or worker to another ministry department"
+                        onClose={onClose}
+                        icon={<span className="font-bold text-lg leading-none">⇄</span>}
+                    />
 
                     {/* ── Stepper indicator ── */}
-                    <div className="flex border-b border-gray-100 text-xs font-semibold bg-gray-50/50">
+                    <div className="flex border-b border-[#E2E8E5] dark:border-[#2A323D] text-xs font-semibold bg-[#F8FAFC] dark:bg-[#222933] shrink-0">
                         <button
+                            type="button"
                             onClick={() => setStep(1)}
-                            className={`flex-1 py-2.5 px-4 text-center border-b-2 transition-colors flex items-center justify-center gap-2 ${step === 1 ? 'border-[#D97706] text-[#D97706] bg-white' : 'border-transparent text-gray-400 hover:text-gray-600'
+                            className={`flex-1 py-2.5 px-4 text-center border-b-2 transition-colors flex items-center justify-center gap-2 cursor-pointer ${step === 1 ? 'border-[#0284C7] text-[#0284C7] dark:text-[#38BDF8] bg-white dark:bg-[#1A2026]' : 'border-transparent text-gray-400 hover:text-gray-600'
                                 }`}
                         >
-                            <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ${step === 1 ? 'bg-[#D97706] text-white' : 'bg-gray-200 text-gray-600'
+                            <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ${step === 1 ? 'bg-[#0284C7] text-white' : 'bg-gray-200 text-gray-600'
                                 }`}>1</span>
                             <span>1. Select Target Department</span>
                         </button>
                         <button
+                            type="button"
                             onClick={() => canProceed && setStep(2)}
                             disabled={!canProceed}
-                            className={`flex-1 py-2.5 px-4 text-center border-b-2 transition-colors flex items-center justify-center gap-2 ${step === 2 ? 'border-[#D97706] text-[#D97706] bg-white' : 'border-transparent text-gray-400 hover:text-gray-600 disabled:opacity-40 disabled:cursor-not-allowed'
+                            className={`flex-1 py-2.5 px-4 text-center border-b-2 transition-colors flex items-center justify-center gap-2 cursor-pointer ${step === 2 ? 'border-[#0284C7] text-[#0284C7] dark:text-[#38BDF8] bg-white dark:bg-[#1A2026]' : 'border-transparent text-gray-400 hover:text-gray-600 disabled:opacity-40 disabled:cursor-not-allowed'
                                 }`}
                         >
-                            <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ${step === 2 ? 'bg-[#D97706] text-white' : 'bg-gray-200 text-gray-600'
+                            <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ${step === 2 ? 'bg-[#0284C7] text-white' : 'bg-gray-200 text-gray-600'
                                 }`}>2</span>
                             <span>2. Review & Confirmation</span>
                         </button>
                     </div>
 
                     {/* ── Body ── */}
-                    <div className="p-6 overflow-y-auto max-h-[calc(85vh-150px)] flex flex-col gap-5">
+                    <div className="p-5 sm:p-6 overflow-y-auto flex-1 min-h-0 bg-white dark:bg-[#1A2026] flex flex-col gap-5">
                         {/* Worker Identity Card */}
                         <div className="rounded-xl border border-gray-100 p-4 flex items-center justify-between gap-4 bg-gray-50/60">
                             <div className="flex items-center gap-3 min-w-0">
@@ -504,13 +490,13 @@ export default function TransferDepartmentModal({ worker, onClose, onConfirm }: 
                     </div>
 
                     {/* ── Footer ── */}
-                    <div className="px-6 py-4 border-t border-gray-100 flex items-center justify-between bg-gray-50/50">
+                    <div className="shrink-0 bg-white dark:bg-[#1A2026] px-5 sm:px-6 py-3.5 border-t border-[#E2E8E5] dark:border-[#2A323D] flex items-center justify-between">
                         {step === 1 ? (
                             <>
                                 <button
                                     type="button"
                                     onClick={onClose}
-                                    className="px-[1.375rem] py-[0.625rem] text-xs font-bold text-[#181F26] dark:text-[#E6EDF3] bg-white dark:bg-[#1A2026] border border-[#E2E8E5] dark:border-[#2A323D] rounded-xl hover:bg-gray-50 dark:hover:bg-[#222933] focus:outline-none focus:ring-4 focus:ring-[#0E5B52]/25 transition-colors cursor-pointer"
+                                    className="px-[1.375rem] py-[0.625rem] text-xs font-bold text-[#181F26] dark:text-[#E6EDF3] bg-white dark:bg-[#1A2026] border border-[#E2E8E5] dark:border-[#2A323D] rounded-xl hover:bg-gray-50 dark:hover:bg-[#222933] focus:outline-none focus:ring-4 focus:ring-[#0284C7]/25 transition-colors cursor-pointer"
                                 >
                                     Cancel
                                 </button>
@@ -518,7 +504,7 @@ export default function TransferDepartmentModal({ worker, onClose, onConfirm }: 
                                     type="button"
                                     onClick={handleNext}
                                     disabled={!canProceed}
-                                    className="px-[1.375rem] py-[0.625rem] text-xs font-bold text-white rounded-xl shadow-sm transition-all bg-[#0E5B52] hover:bg-[#09423B] focus:outline-none focus:ring-4 focus:ring-[#0E5B52]/25 cursor-pointer disabled:bg-[#0E5B52] disabled:opacity-45 disabled:cursor-not-allowed"
+                                    className="px-[1.375rem] py-[0.625rem] text-xs font-bold text-white rounded-xl shadow-sm transition-all bg-[#0284C7] hover:bg-[#0369A1] focus:outline-none focus:ring-4 focus:ring-[#0284C7]/25 cursor-pointer disabled:bg-[#0284C7] disabled:opacity-45 disabled:cursor-not-allowed"
                                 >
                                     Next: Review Transfer →
                                 </button>
@@ -528,7 +514,7 @@ export default function TransferDepartmentModal({ worker, onClose, onConfirm }: 
                                 <button
                                     type="button"
                                     onClick={() => setStep(1)}
-                                    className="px-[1.375rem] py-[0.625rem] text-xs font-bold text-[#181F26] dark:text-[#E6EDF3] bg-white dark:bg-[#1A2026] border border-[#E2E8E5] dark:border-[#2A323D] rounded-xl hover:bg-gray-50 dark:hover:bg-[#222933] focus:outline-none focus:ring-4 focus:ring-[#0E5B52]/25 transition-colors cursor-pointer"
+                                    className="px-[1.375rem] py-[0.625rem] text-xs font-bold text-[#181F26] dark:text-[#E6EDF3] bg-white dark:bg-[#1A2026] border border-[#E2E8E5] dark:border-[#2A323D] rounded-xl hover:bg-gray-50 dark:hover:bg-[#222933] focus:outline-none focus:ring-4 focus:ring-[#0284C7]/25 transition-colors cursor-pointer"
                                 >
                                     ← Back to Edit
                                 </button>
@@ -536,7 +522,7 @@ export default function TransferDepartmentModal({ worker, onClose, onConfirm }: 
                                     type="button"
                                     onClick={handleFinalSubmit}
                                     disabled={isSubmitting}
-                                    className="px-[1.375rem] py-[0.625rem] text-xs font-bold text-white rounded-xl shadow-md transition-all bg-[#0E5B52] hover:bg-[#09423B] focus:outline-none focus:ring-4 focus:ring-[#0E5B52]/25 flex items-center gap-2 cursor-pointer disabled:bg-[#0E5B52] disabled:opacity-45 disabled:cursor-not-allowed"
+                                    className="px-[1.375rem] py-[0.625rem] text-xs font-bold text-white rounded-xl shadow-md transition-all bg-[#0284C7] hover:bg-[#0369A1] focus:outline-none focus:ring-4 focus:ring-[#0284C7]/25 flex items-center gap-2 cursor-pointer disabled:bg-[#0284C7] disabled:opacity-45 disabled:cursor-not-allowed"
                                 >
                                     {isSubmitting ? (
                                         <>

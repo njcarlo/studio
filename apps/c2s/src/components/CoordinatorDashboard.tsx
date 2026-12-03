@@ -4,6 +4,8 @@ import CustomSelect from '@/components/CustomSelect';
 import ModernDatePicker from '@/components/ModernDatePicker';
 import ActionMenu, { ActionIcons } from '@/components/ActionMenu';
 import ConfirmModal from '@/components/ConfirmModal';
+import FormModalHeader from '@/components/FormModalHeader';
+import SideDrawerHeader from '@/components/SideDrawerHeader';
 import MentorProfileModal from '@/components/MentorProfileModal';
 import { useState, useEffect } from 'react';
 import { useAuth } from '@/lib/auth-context';
@@ -73,21 +75,29 @@ function InterviewModal({ name, onClose }: { name: string; onClose: () => void }
     const [done, setDone] = useState(false);
     return (
         <>
-            <div className="fixed inset-0 z-[9999] bg-black/50" onClick={onClose} />
-            <div className="fixed inset-0 z-[10000] flex items-center justify-center p-4" onClick={onClose}>
-                <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-7 flex flex-col gap-5" onClick={e => e.stopPropagation()}>
-                    <div className="flex items-start justify-between">
+            <div className="fixed inset-0 z-[9999] bg-black/55 backdrop-blur-[2px]" onClick={onClose} />
+            <div className="fixed inset-0 z-[10000] flex items-center justify-center p-3 sm:p-4" onClick={onClose}>
+                <div
+                    className="rounded-2xl shadow-2xl w-full max-w-md max-h-[90vh] flex flex-col overflow-hidden border-0"
+                    style={{ backgroundColor: 'transparent', border: 'none' }}
+                    onClick={e => e.stopPropagation()}
+                >
+                    <FormModalHeader
+                        title="Schedule Interview"
+                        subtitle={`For ${name}`}
+                        onClose={onClose}
+                        icon={
+                            <svg className="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                                <line x1="16" y1="2" x2="16" y2="6" />
+                                <line x1="8" y1="2" x2="8" y2="6" />
+                                <line x1="3" y1="10" x2="21" y2="10" />
+                            </svg>
+                        }
+                    />
+                    <div className="overflow-y-auto flex-1 min-h-0 bg-white dark:bg-[#1A2026] p-5 sm:p-6 flex flex-col gap-3.5">
                         <div>
-                            <h2 className="text-lg font-semibold text-gray-900">Schedule Interview</h2>
-                            <p className="text-xs text-gray-400 mt-0.5">For {name}</p>
-                        </div>
-                        <button onClick={onClose} className="text-gray-400 hover:text-gray-700 p-1">
-                            <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" /></svg>
-                        </button>
-                    </div>
-                    <div className="flex flex-col gap-3">
-                        <div>
-                            <label htmlFor="interview-date-picker" className="block text-xs font-semibold text-gray-700 mb-1">Interview Date</label>
+                            <label htmlFor="interview-date-picker" className="block text-xs font-semibold text-[#181F26] dark:text-slate-200 mb-1.5">Interview Date</label>
                             <ModernDatePicker
                                 id="interview-date-picker"
                                 value={date}
@@ -96,23 +106,23 @@ function InterviewModal({ name, onClose }: { name: string; onClose: () => void }
                             />
                         </div>
                         <div>
-                            <label className="block text-xs font-semibold text-gray-700 mb-1">Interview Time</label>
+                            <label className="block text-xs font-semibold text-[#181F26] dark:text-slate-200 mb-1.5">Interview Time</label>
                             <input type="time" value={time} onChange={e => setTime(e.target.value)}
-                                className="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#0E5B52]/25 focus:border-[#0E5B52]" />
+                                className="w-full h-10 bg-white dark:bg-[#222933] border border-[#E2E8E5] dark:border-[#2A323D] rounded-[0.625rem] px-3.5 text-sm text-[#181F26] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0284C7]/25 focus:border-[#0284C7]" />
                         </div>
                         <div>
-                            <label className="block text-xs font-semibold text-gray-700 mb-1">Notes</label>
+                            <label className="block text-xs font-semibold text-[#181F26] dark:text-slate-200 mb-1.5">Notes</label>
                             <textarea rows={3} value={notes} onChange={e => setNotes(e.target.value)}
                                 placeholder="Interview notes or preparation..."
-                                className="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#0E5B52]/25 focus:border-[#0E5B52] resize-none" />
+                                className="w-full bg-white dark:bg-[#222933] border border-[#E2E8E5] dark:border-[#2A323D] rounded-[0.625rem] px-3.5 py-2.5 text-sm text-[#181F26] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0284C7]/25 focus:border-[#0284C7] resize-none" />
                         </div>
                     </div>
-                    <div className="flex gap-3">
-                        <button type="button" onClick={onClose} className="flex-1 text-sm font-bold text-[#181F26] dark:text-[#E6EDF3] bg-white dark:bg-[#1A2026] border border-[#E2E8E5] dark:border-[#2A323D] px-[1.375rem] py-[0.625rem] rounded-xl hover:bg-gray-50 dark:hover:bg-[#222933] focus:outline-none focus:ring-4 focus:ring-[#0E5B52]/25 transition-colors cursor-pointer">Cancel</button>
+                    <div className="shrink-0 bg-white dark:bg-[#1A2026] border-t border-[#E2E8E5] dark:border-[#2A323D] px-5 sm:px-6 py-3.5 flex gap-3">
+                        <button type="button" onClick={onClose} className="flex-1 text-sm font-bold text-[#181F26] dark:text-[#E6EDF3] bg-white dark:bg-[#1A2026] border border-[#E2E8E5] dark:border-[#2A323D] px-[1.375rem] py-[0.625rem] rounded-xl hover:bg-gray-50 dark:hover:bg-[#222933] focus:outline-none focus:ring-4 focus:ring-[#0284C7]/25 transition-colors cursor-pointer">Cancel</button>
                         <button
                             type="button"
                             onClick={() => { setDone(true); setTimeout(onClose, 900); }}
-                            className="flex-1 text-sm font-bold text-white px-[1.375rem] py-[0.625rem] rounded-xl bg-[#0E5B52] hover:bg-[#09423B] focus:outline-none focus:ring-4 focus:ring-[#0E5B52]/25 transition-colors cursor-pointer">
+                            className="flex-1 text-sm font-bold text-white px-[1.375rem] py-[0.625rem] rounded-xl bg-[#0284C7] hover:bg-[#0369A1] focus:outline-none focus:ring-4 focus:ring-[#0284C7]/25 transition-colors cursor-pointer">
                             {done ? 'Scheduled!' : 'Schedule Interview'}
                         </button>
                     </div>
@@ -134,48 +144,50 @@ function AssignMentorModal({ mentee, mentors, onClose, onAssign }: {
 
     return (
         <>
-            <div className="fixed inset-0 z-[9999] bg-black/50" onClick={onClose} />
-            <div className="fixed inset-0 z-[10000] flex items-center justify-center p-4" onClick={onClose}>
-                <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-7 flex flex-col gap-5" onClick={e => e.stopPropagation()}>
-                    <div className="flex items-start justify-between">
-                        <div>
-                            <h2 className="text-lg font-semibold text-gray-900">Assign to Mentor</h2>
-                            <p className="text-xs text-gray-400 mt-0.5">For <span className="font-semibold text-gray-700">{mentee.name}</span></p>
+            <div className="fixed inset-0 z-[9999] bg-black/55 backdrop-blur-[2px]" onClick={onClose} />
+            <div className="fixed inset-0 z-[10000] flex items-center justify-center p-3 sm:p-4" onClick={onClose}>
+                <div
+                    className="rounded-2xl shadow-2xl w-full max-w-md max-h-[90vh] flex flex-col overflow-hidden border-0"
+                    style={{ backgroundColor: 'transparent', border: 'none' }}
+                    onClick={e => e.stopPropagation()}
+                >
+                    <FormModalHeader
+                        title="Assign to Mentor"
+                        subtitle={<>For <span className="font-semibold text-white">{mentee.name}</span></>}
+                        onClose={onClose}
+                    />
+                    <div className="overflow-y-auto flex-1 min-h-0 bg-white dark:bg-[#1A2026] p-5 sm:p-6 flex flex-col gap-4">
+                        <div className="rounded-xl p-4 text-xs text-gray-600 dark:text-slate-300 border border-[#E2E8E5] dark:border-[#2A323D]" style={{ background: 'var(--bg-subtle)' }}>
+                            <p className="font-semibold text-gray-800 dark:text-slate-100 mb-1">Preferred Groups</p>
+                            <p>{mentee.preferredGroups.join(', ')}</p>
                         </div>
-                        <button onClick={onClose} className="text-gray-400 hover:text-gray-700 p-1">
-                            <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" /></svg>
-                        </button>
+                        <div className="flex flex-col gap-2">
+                            <p className="text-xs font-semibold text-[#181F26] dark:text-slate-200">Select Mentor</p>
+                            {available.length === 0 && (
+                                <p className="text-xs text-gray-400 italic">No available mentors with open slots.</p>
+                            )}
+                            {available.map(m => (
+                                <label key={m.id} className={`flex items-center gap-3 p-3 rounded-xl border-2 cursor-pointer transition-colors ${selected === m.name ? 'border-[#0284C7] bg-[#F0F9FF] dark:bg-[#0284C7]/15' : 'border-gray-100 dark:border-[#2A323D] hover:border-gray-200'}`}>
+                                    <input type="radio" name="mentor" value={m.name} checked={selected === m.name} onChange={() => setSelected(m.name)} className="sr-only" />
+                                    <div className="w-8 h-8 rounded-full flex items-center justify-center text-white text-[10px] font-black shrink-0" style={{ background: m.color }}>{m.initials}</div>
+                                    <div className="flex-1 min-w-0">
+                                        <p className="text-sm font-semibold text-gray-900 dark:text-slate-100">{m.name}</p>
+                                        <p className="text-xs text-gray-400">{m.group} · {m.availableSlots} slots left</p>
+                                    </div>
+                                    {selected === m.name && (
+                                        <svg className="w-5 h-5 text-[#0284C7] dark:text-[#38BDF8] shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" /></svg>
+                                    )}
+                                </label>
+                            ))}
+                        </div>
                     </div>
-                    <div className="rounded-xl p-4 text-xs text-gray-600" style={{ background: 'var(--bg-subtle)' }}>
-                        <p className="font-semibold text-gray-800 mb-1">Preferred Groups</p>
-                        <p>{mentee.preferredGroups.join(', ')}</p>
-                    </div>
-                    <div className="flex flex-col gap-2">
-                        <p className="text-xs font-semibold text-gray-700">Select Mentor</p>
-                        {available.length === 0 && (
-                            <p className="text-xs text-gray-400 italic">No available mentors with open slots.</p>
-                        )}
-                        {available.map(m => (
-                            <label key={m.id} className={`flex items-center gap-3 p-3 rounded-xl border-2 cursor-pointer transition-colors ${selected === m.name ? 'border-[#D97706] bg-[#FEF3C7]' : 'border-gray-100 hover:border-gray-200'}`}>
-                                <input type="radio" name="mentor" value={m.name} checked={selected === m.name} onChange={() => setSelected(m.name)} className="sr-only" />
-                                <div className="w-8 h-8 rounded-full flex items-center justify-center text-white text-[10px] font-black shrink-0" style={{ background: m.color }}>{m.initials}</div>
-                                <div className="flex-1 min-w-0">
-                                    <p className="text-sm font-semibold text-gray-900">{m.name}</p>
-                                    <p className="text-xs text-gray-400">{m.group} · {m.availableSlots} slots left</p>
-                                </div>
-                                {selected === m.name && (
-                                    <svg className="w-5 h-5 text-[#D97706] shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" /></svg>
-                                )}
-                            </label>
-                        ))}
-                    </div>
-                    <div className="flex gap-3">
-                        <button type="button" onClick={onClose} className="flex-1 text-sm font-bold text-[#181F26] dark:text-[#E6EDF3] bg-white dark:bg-[#1A2026] border border-[#E2E8E5] dark:border-[#2A323D] px-[1.375rem] py-[0.625rem] rounded-xl hover:bg-gray-50 dark:hover:bg-[#222933] focus:outline-none focus:ring-4 focus:ring-[#0E5B52]/25 transition-colors cursor-pointer">Cancel</button>
+                    <div className="shrink-0 bg-white dark:bg-[#1A2026] border-t border-[#E2E8E5] dark:border-[#2A323D] px-5 sm:px-6 py-3.5 flex gap-3">
+                        <button type="button" onClick={onClose} className="flex-1 text-sm font-bold text-[#181F26] dark:text-[#E6EDF3] bg-white dark:bg-[#1A2026] border border-[#E2E8E5] dark:border-[#2A323D] px-[1.375rem] py-[0.625rem] rounded-xl hover:bg-gray-50 dark:hover:bg-[#222933] focus:outline-none focus:ring-4 focus:ring-[#0284C7]/25 transition-colors cursor-pointer">Cancel</button>
                         <button
                             type="button"
                             onClick={() => { if (selected) { onAssign(mentee.id, selected); onClose(); } }}
                             disabled={!selected}
-                            className="flex-1 text-sm font-bold text-white px-[1.375rem] py-[0.625rem] rounded-xl bg-[#0E5B52] hover:bg-[#09423B] focus:outline-none focus:ring-4 focus:ring-[#0E5B52]/25 transition-all cursor-pointer disabled:bg-[#0E5B52] disabled:opacity-45 disabled:cursor-not-allowed">
+                            className="flex-1 text-sm font-bold text-white px-[1.375rem] py-[0.625rem] rounded-xl bg-[#0284C7] hover:bg-[#0369A1] focus:outline-none focus:ring-4 focus:ring-[#0284C7]/25 transition-all cursor-pointer disabled:bg-[#0284C7] disabled:opacity-45 disabled:cursor-not-allowed">
                             Assign
                         </button>
                     </div>
@@ -194,17 +206,13 @@ function ViewDetailsModal({ mentee, onClose, onAssign, onRecommend }: {
 }) {
     return (
         <>
-            <div className="fixed inset-0 z-[9999] bg-black/50" onClick={onClose} />
-            <div className="fixed top-0 right-0 bottom-0 z-[10000] w-[480px] max-w-full bg-white shadow-2xl flex flex-col overflow-hidden">
-                <div className="px-6 pt-6 pb-4 border-b border-gray-100 flex items-start justify-between">
-                    <div>
-                        <h2 className="text-lg font-semibold text-gray-900">Potential Mentee Details</h2>
-                        <p className="text-xs text-gray-400 mt-0.5">Submitted {mentee.dateSubmitted}</p>
-                    </div>
-                    <button onClick={onClose} className="text-gray-400 hover:text-gray-700 p-1">
-                        <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" /></svg>
-                    </button>
-                </div>
+            <div className="fixed inset-0 z-[9999] bg-black/55 backdrop-blur-[2px]" onClick={onClose} />
+            <div className="fixed top-0 right-0 bottom-0 z-[10000] w-[480px] max-w-full bg-white dark:bg-[#1A2026] border-l border-[#E2E8E5] dark:border-[#2A323D] shadow-2xl flex flex-col overflow-hidden">
+                <SideDrawerHeader
+                    title="Potential Mentee Details"
+                    subtitle={`Submitted ${mentee.dateSubmitted}`}
+                    onClose={onClose}
+                />
                 <div className="flex-1 overflow-y-auto px-6 py-5 flex flex-col gap-4">
                     {/* Identity */}
                     <div className="flex items-center gap-3">
@@ -256,18 +264,18 @@ function ViewDetailsModal({ mentee, onClose, onAssign, onRecommend }: {
                         <p className="text-xs text-gray-600 leading-relaxed">{mentee.notes}</p>
                     </section>
                     {mentee.assignedMentor && (
-                        <section className="rounded-xl bg-[#FEF3C7] border border-[#FDE68A] px-4 py-3">
-                            <p className="text-[9px] font-semibold text-[#D97706] uppercase tracking-widest mb-1">Assigned Mentor</p>
-                            <p className="text-sm font-bold text-gray-900">{mentee.assignedMentor}</p>
+                        <section className="rounded-xl bg-[rgba(2,132,199,0.08)] dark:bg-[rgba(56,189,248,0.14)] border border-[#0284C7]/20 dark:border-[#38BDF8]/30 px-4 py-3">
+                            <p className="text-[9px] font-semibold text-[#0284C7] dark:text-[#38BDF8] uppercase tracking-widest mb-1">Assigned Mentor</p>
+                            <p className="text-sm font-bold text-gray-900 dark:text-[#E6EDF3]">{mentee.assignedMentor}</p>
                         </section>
                     )}
                 </div>
                 {/* Footer */}
-                <div className="px-6 py-4 border-t border-gray-100 flex gap-3">
-                    <button type="button" onClick={onAssign} className="flex-1 text-sm font-bold text-white px-[1.375rem] py-[0.625rem] rounded-xl bg-[#0E5B52] hover:bg-[#09423B] focus:outline-none focus:ring-4 focus:ring-[#0E5B52]/25 transition-colors cursor-pointer">
+                <div className="px-6 py-4 border-t border-[#E2E8E5] dark:border-[#2A323D] bg-[#F8FAFC] dark:bg-[#151A20] flex gap-3 shrink-0">
+                    <button type="button" onClick={onAssign} className="flex-1 text-sm font-bold text-white px-[1.375rem] py-[0.625rem] rounded-xl bg-[#0284C7] hover:bg-[#0369A1] focus:outline-none focus:ring-4 focus:ring-[#0284C7]/25 transition-colors cursor-pointer">
                         Assign to Mentor
                     </button>
-                    <button type="button" onClick={onRecommend} className="flex-1 text-sm font-bold text-[#181F26] dark:text-[#E6EDF3] bg-white dark:bg-[#1A2026] border border-[#E2E8E5] dark:border-[#2A323D] hover:bg-gray-50 dark:hover:bg-[#222933] px-[1.375rem] py-[0.625rem] rounded-xl focus:outline-none focus:ring-4 focus:ring-[#0E5B52]/25 transition-colors cursor-pointer">
+                    <button type="button" onClick={onRecommend} className="flex-1 text-sm font-bold text-[#181F26] dark:text-[#E6EDF3] bg-white dark:bg-[#1F262E] border border-[#E2E8E5] dark:border-[#2A323D] hover:bg-slate-50 dark:hover:bg-[#27303A] px-[1.375rem] py-[0.625rem] rounded-xl focus:outline-none focus:ring-4 focus:ring-[#0284C7]/25 transition-colors cursor-pointer">
                         Recommend Group
                     </button>
                 </div>
@@ -288,32 +296,37 @@ function RecommendGroupModal({ mentee, groups, onClose, onConfirm }: {
     const available = groups.filter(g => g.status === 'Open');
     return (
         <>
-            <div className="fixed inset-0 z-[9999] bg-black/50" onClick={onClose} />
-            <div className="fixed inset-0 z-[10000] flex items-center justify-center p-4" onClick={onClose}>
-                <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-7 flex flex-col gap-5" onClick={e => e.stopPropagation()}>
-                    <div>
-                        <h2 className="text-lg font-semibold text-gray-900">Recommend Another Group</h2>
-                        <p className="text-xs text-gray-400 mt-0.5">For <span className="font-semibold text-gray-700">{mentee.name}</span></p>
-                    </div>
-                    <div className="flex flex-col gap-2 max-h-64 overflow-y-auto pr-1">
+            <div className="fixed inset-0 z-[9999] bg-black/55 backdrop-blur-[2px]" onClick={onClose} />
+            <div className="fixed inset-0 z-[10000] flex items-center justify-center p-3 sm:p-4" onClick={onClose}>
+                <div
+                    className="rounded-2xl shadow-2xl w-full max-w-md max-h-[90vh] flex flex-col overflow-hidden border-0"
+                    style={{ backgroundColor: 'transparent', border: 'none' }}
+                    onClick={e => e.stopPropagation()}
+                >
+                    <FormModalHeader
+                        title="Recommend Another Group"
+                        subtitle={<>For <span className="font-semibold text-white">{mentee.name}</span></>}
+                        onClose={onClose}
+                    />
+                    <div className="overflow-y-auto flex-1 min-h-0 bg-white dark:bg-[#1A2026] p-5 sm:p-6 flex flex-col gap-2.5">
                         {available.map(g => (
-                            <label key={g.id} className={`flex items-center gap-3 p-3 rounded-xl border-2 cursor-pointer transition-colors ${selected === g.name ? 'border-[#D97706] bg-[#FEF3C7]' : 'border-gray-100 hover:border-gray-200'}`}>
+                            <label key={g.id} className={`flex items-center gap-3 p-3 rounded-xl border-2 cursor-pointer transition-colors ${selected === g.name ? 'border-[#0E5B52] bg-[#F0FDFA] dark:bg-[#0E5B52]/15' : 'border-gray-100 dark:border-[#2A323D] hover:border-gray-200'}`}>
                                 <input type="radio" name="group" value={g.name} checked={selected === g.name} onChange={() => setSelected(g.name)} className="sr-only" />
                                 <div className="w-8 h-8 rounded-full flex items-center justify-center text-white text-[10px] font-black shrink-0" style={{ background: g.mentorColor }}>{g.mentorInitials}</div>
                                 <div className="flex-1 min-w-0">
-                                    <p className="text-sm font-semibold text-gray-900">{g.name}</p>
+                                    <p className="text-sm font-semibold text-gray-900 dark:text-slate-100">{g.name}</p>
                                     <p className="text-xs text-gray-400">{g.barangay} · {g.availableSlots} slots · {g.type}</p>
                                 </div>
                             </label>
                         ))}
                     </div>
-                    <div className="flex gap-3">
-                        <button type="button" onClick={onClose} className="flex-1 text-sm font-bold text-[#181F26] dark:text-[#E6EDF3] bg-white dark:bg-[#1A2026] border border-[#E2E8E5] dark:border-[#2A323D] px-[1.375rem] py-[0.625rem] rounded-xl hover:bg-gray-50 dark:hover:bg-[#222933] focus:outline-none focus:ring-4 focus:ring-[#0E5B52]/25 transition-colors cursor-pointer">Cancel</button>
+                    <div className="shrink-0 bg-white dark:bg-[#1A2026] border-t border-[#E2E8E5] dark:border-[#2A323D] px-5 sm:px-6 py-3.5 flex gap-3">
+                        <button type="button" onClick={onClose} className="flex-1 text-sm font-bold text-[#181F26] dark:text-[#E6EDF3] bg-white dark:bg-[#1A2026] border border-[#E2E8E5] dark:border-[#2A323D] px-[1.375rem] py-[0.625rem] rounded-xl hover:bg-gray-50 dark:hover:bg-[#222933] focus:outline-none focus:ring-4 focus:ring-[#0284C7]/25 transition-colors cursor-pointer">Cancel</button>
                         <button
                             type="button"
                             onClick={() => { if (selected) { setDone(true); setTimeout(() => { onConfirm(mentee.id, selected); onClose(); }, 800); } }}
                             disabled={!selected}
-                            className="flex-1 text-sm font-bold text-white px-[1.375rem] py-[0.625rem] rounded-xl bg-[#0E5B52] hover:bg-[#09423B] focus:outline-none focus:ring-4 focus:ring-[#0E5B52]/25 transition-all cursor-pointer disabled:bg-[#0E5B52] disabled:opacity-45 disabled:cursor-not-allowed">
+                            className="flex-1 text-sm font-bold text-white px-[1.375rem] py-[0.625rem] rounded-xl bg-[#0284C7] hover:bg-[#0369A1] focus:outline-none focus:ring-4 focus:ring-[#0284C7]/25 transition-all cursor-pointer disabled:bg-[#0284C7] disabled:opacity-45 disabled:cursor-not-allowed">
                             {done ? 'Recommended!' : 'Confirm'}
                         </button>
                     </div>
@@ -445,12 +458,12 @@ function PotentialMenteesTab({
                     <table className="w-full table-auto text-sm">
                         <colgroup>
                             <col className="w-[20%]" />
-                            <col className="w-[21%]" />
-                            <col className="w-[12%]" />
-                            <col className="w-[13%]" />
+                            <col className="w-[22%]" />
                             <col className="w-[12%]" />
                             <col className="w-[14%]" />
-                            <col className="w-[8%]" />
+                            <col className="w-[11%]" />
+                            <col className="w-[14%]" />
+                            <col className="w-[7%]" />
                         </colgroup>
                         <thead>
                             <tr className="table-header-row">
@@ -700,15 +713,15 @@ function GroupsTab({ groups }: { groups: CoordGroup[] }) {
                 <div className="overflow-x-auto">
                     <table className="w-full table-auto text-sm">
                         <colgroup>
+                            <col className="w-[15%]" />
                             <col className="w-[14%]" />
-                            <col className="w-[14%]" />
-                            <col className="w-[12%]" />
-                            <col className="w-[13%]" />
-                            <col className="w-[12%]" />
-                            <col className="w-[8%]" />
-                            <col className="w-[8%]" />
-                            <col className="w-[8%]" />
                             <col className="w-[11%]" />
+                            <col className="w-[13%]" />
+                            <col className="w-[11%]" />
+                            <col className="w-[7%]" />
+                            <col className="w-[7%]" />
+                            <col className="w-[9%]" />
+                            <col className="w-[13%]" />
                         </colgroup>
                         <thead>
                             <tr className="table-header-row">
@@ -1136,21 +1149,17 @@ function PotentialC2SGroupsTab() {
             {/* Detail slide-over */}
             {viewing && (
                 <>
-                    <div className="fixed inset-0 z-[9999] bg-black/50" onClick={() => setViewing(null)} />
-                    <div className="fixed top-0 right-0 bottom-0 z-[10000] w-[420px] max-w-full bg-white shadow-2xl flex flex-col overflow-hidden">
-                        <div className="px-6 pt-6 pb-4 border-b border-gray-100 flex items-start justify-between">
-                            <div>
-                                <h2 className="text-lg font-semibold text-gray-900">C2S Home Applicants</h2>
-                                <p className="text-xs text-gray-400 mt-0.5">Submitted {viewing.submitted}</p>
-                            </div>
-                            <button onClick={() => setViewing(null)} className="text-gray-400 hover:text-gray-700 p-1">
-                                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" /></svg>
-                            </button>
-                        </div>
+                    <div className="fixed inset-0 z-[9999] bg-black/55 backdrop-blur-[2px]" onClick={() => setViewing(null)} />
+                    <div className="fixed top-0 right-0 bottom-0 z-[10000] w-[420px] max-w-full bg-white dark:bg-[#1A2026] border-l border-[#E2E8E5] dark:border-[#2A323D] shadow-2xl flex flex-col overflow-hidden">
+                        <SideDrawerHeader
+                            title="C2S Home Applicants"
+                            subtitle={`Submitted ${viewing.submitted}`}
+                            onClose={() => setViewing(null)}
+                        />
                         <div className="flex-1 overflow-y-auto px-6 py-5 flex flex-col gap-4">
                             {/* Name + status */}
                             <div className="flex items-center gap-3">
-                                <div className="w-12 h-12 rounded-full bg-[#FEF3C7] flex items-center justify-center text-[#D97706] font-black text-lg shrink-0">
+                                <div className="w-12 h-12 rounded-full bg-[rgba(2,132,199,0.12)] dark:bg-[rgba(56,189,248,0.18)] flex items-center justify-center text-[#0284C7] dark:text-[#38BDF8] font-black text-lg shrink-0">
                                     {viewing.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase()}
                                 </div>
                                 <div>
@@ -1180,26 +1189,27 @@ function PotentialC2SGroupsTab() {
                         </div>
                         {/* Footer actions */}
                         {viewing.status === 'Pending' && (
-                            <div className="px-6 py-4 border-t border-gray-100 flex gap-3">
+                            <div className="px-6 py-4 border-t border-[#E2E8E5] dark:border-[#2A323D] bg-[#F8FAFC] dark:bg-[#151A20] flex gap-3 shrink-0">
                                 <button
                                     type="button"
                                     onClick={() => requestAction(viewing, 'Rejected')}
-                                    className="flex-1 text-sm font-bold text-red-600 border border-red-200 bg-white dark:bg-[#1A2026] hover:bg-red-50 px-[1.375rem] py-[0.625rem] rounded-xl transition-colors cursor-pointer">
+                                    className="flex-1 text-sm font-bold text-red-600 border border-red-200 dark:border-red-900/50 bg-white dark:bg-[#1F262E] hover:bg-red-50 dark:hover:bg-red-950/30 px-[1.375rem] py-[0.625rem] rounded-xl transition-colors cursor-pointer">
                                     Reject
                                 </button>
                                 <button
                                     type="button"
                                     onClick={() => requestAction(viewing, 'Approved')}
-                                    className="flex-1 text-sm font-bold text-white px-[1.375rem] py-[0.625rem] rounded-xl bg-[#0E5B52] hover:bg-[#09423B] focus:outline-none focus:ring-4 focus:ring-[#0E5B52]/25 transition-colors cursor-pointer">
+                                    className="flex-1 text-sm font-bold text-white px-[1.375rem] py-[0.625rem] rounded-xl bg-[#0284C7] hover:bg-[#0369A1] focus:outline-none focus:ring-4 focus:ring-[#0284C7]/25 transition-colors cursor-pointer">
                                     Approve
                                 </button>
                             </div>
                         )}
                         {viewing.status !== 'Pending' && (
-                            <div className="px-6 py-4 border-t border-gray-100">
+                            <div className="px-6 py-4 border-t border-[#E2E8E5] dark:border-[#2A323D] bg-[#F8FAFC] dark:bg-[#151A20] shrink-0">
                                 <button
+                                    type="button"
                                     onClick={() => updateStatus(viewing.id, 'Pending')}
-                                    className="w-full text-sm font-semibold text-gray-600 border border-gray-200 py-2.5 rounded-lg hover:bg-gray-50">
+                                    className="w-full text-sm font-semibold text-[#181F26] dark:text-[#E6EDF3] bg-white dark:bg-[#1F262E] border border-[#E2E8E5] dark:border-[#2A323D] py-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-[#27303A] transition-colors cursor-pointer">
                                     Reset to Pending
                                 </button>
                             </div>
@@ -1280,13 +1290,13 @@ function PotentialC2SGroupsTab() {
                         <div className="overflow-x-auto">
                             <table className="w-full table-auto text-sm">
                                 <colgroup>
-                                    <col className="w-[22%]" />
-                                    <col className="w-[13%]" />
-                                    <col className="w-[19%]" />
-                                    <col className="w-[10%]" />
-                                    <col className="w-[13%]" />
+                                    <col className="w-[25%]" />
+                                    <col className="w-[14%]" />
                                     <col className="w-[14%]" />
                                     <col className="w-[9%]" />
+                                    <col className="w-[14%]" />
+                                    <col className="w-[17%]" />
+                                    <col className="w-[7%]" />
                                 </colgroup>
                                 <thead>
                                     <tr className="table-header-row">

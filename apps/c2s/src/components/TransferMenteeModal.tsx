@@ -2,6 +2,7 @@
 
 import CustomSelect from '@/components/CustomSelect';
 import ConfirmModal from '@/components/ConfirmModal';
+import FormModalHeader from '@/components/FormModalHeader';
 import { useState } from 'react';
 import { DEPARTMENTS, MINISTRY_DEPARTMENTS } from '@/lib/admin-data';
 
@@ -67,18 +68,22 @@ export default function TransferMenteeModal({ menteeName, menteeInitials, onClos
 
     return (
         <>
-            <div className="fixed inset-0 z-[9999] bg-black/50" onClick={onClose} />
-            <div className="fixed inset-0 z-[10000] flex items-center justify-center p-4" onClick={onClose}>
-                <div className="bg-white rounded-2xl shadow-2xl w-full max-w-xl flex flex-col" onClick={e => e.stopPropagation()}>
-
+            <div className="fixed inset-0 z-[9999] bg-black/55 backdrop-blur-[2px]" onClick={onClose} />
+            <div className="fixed inset-0 z-[10000] flex items-center justify-center p-3 sm:p-4" onClick={onClose}>
+                <div
+                    className="rounded-2xl shadow-2xl w-full max-w-xl max-h-[90vh] flex flex-col overflow-hidden border-0"
+                    style={{ backgroundColor: 'transparent', border: 'none' }}
+                    onClick={e => e.stopPropagation()}
+                >
                     {/* ── Step 2: Transfer Details ── */}
                     {step === 2 && (
-                        <div className="p-8 flex flex-col gap-5">
-                            <div>
-                                <h2 className="text-2xl font-semibold text-gray-900">Transfer Details</h2>
-                                <p className="text-xs text-gray-400 mt-1">Select the new department, ministry, cluster, and assigned mentor for the mentee.</p>
-                            </div>
-                            <hr className="border-gray-100" />
+                        <>
+                            <FormModalHeader
+                                title="Transfer Details"
+                                subtitle="Select the new department, ministry, cluster, and assigned mentor for the mentee."
+                                onClose={onClose}
+                            />
+                            <div className="overflow-y-auto flex-1 min-h-0 bg-white dark:bg-[#1A2026] p-5 sm:p-6 flex flex-col gap-5">
 
                             {/* Currently Assigned */}
                             <div className="border border-gray-200 rounded-xl px-5 py-4" style={{ background: 'var(--bg-subtle)' }}>
@@ -164,20 +169,21 @@ export default function TransferMenteeModal({ menteeName, menteeInitials, onClos
                                 </div>
                             )}
 
-                            <div className="flex items-center justify-between pt-1">
+                            </div>
+                            <div className="shrink-0 bg-white dark:bg-[#1A2026] border-t border-[#E2E8E5] dark:border-[#2A323D] px-5 sm:px-6 py-3.5 flex items-center justify-between">
                                 <button type="button" onClick={() => setStep(1)}
-                                    className="px-[1.375rem] py-[0.625rem] text-sm font-bold text-[#181F26] dark:text-[#E6EDF3] bg-white dark:bg-[#1A2026] border border-[#E2E8E5] dark:border-[#2A323D] rounded-xl hover:bg-gray-50 dark:hover:bg-[#222933] focus:outline-none focus:ring-4 focus:ring-[#0E5B52]/25 transition-colors cursor-pointer">
+                                    className="px-[1.375rem] py-[0.625rem] text-sm font-bold text-[#181F26] dark:text-[#E6EDF3] bg-white dark:bg-[#1A2026] border border-[#E2E8E5] dark:border-[#2A323D] rounded-xl hover:bg-gray-50 dark:hover:bg-[#222933] focus:outline-none focus:ring-4 focus:ring-[#0284C7]/25 transition-colors cursor-pointer">
                                     Back
                                 </button>
                                 <button
                                     type="button"
                                     onClick={() => { if (canNext) { onConfirm(); onClose(); } }}
                                     disabled={!canNext}
-                                    className="px-[1.375rem] py-[0.625rem] text-sm font-bold text-white rounded-xl bg-[#0E5B52] hover:bg-[#09423B] focus:outline-none focus:ring-4 focus:ring-[#0E5B52]/25 transition-all cursor-pointer disabled:bg-[#0E5B52] disabled:opacity-45 disabled:cursor-not-allowed">
+                                    className="px-[1.375rem] py-[0.625rem] text-sm font-bold text-white rounded-xl bg-[#0284C7] hover:bg-[#0369A1] focus:outline-none focus:ring-4 focus:ring-[#0284C7]/25 transition-all cursor-pointer disabled:bg-[#0284C7] disabled:opacity-45 disabled:cursor-not-allowed">
                                     {canNext ? 'Submit' : 'Next'}
                                 </button>
                             </div>
-                        </div>
+                        </>
                     )}
                 </div>
             </div>

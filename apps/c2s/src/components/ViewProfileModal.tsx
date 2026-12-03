@@ -1,6 +1,7 @@
 'use client';
 
 import type { GroupMember } from '@/lib/data';
+import SideDrawerHeader from '@/components/SideDrawerHeader';
 
 interface Props {
     member: GroupMember;
@@ -26,40 +27,30 @@ export default function ViewProfileModal({ member, groupName, onClose }: Props) 
     return (
         <>
             {/* Backdrop */}
-            <div className="fixed inset-0 z-[9999] bg-black/50" onClick={onClose} />
+            <div className="fixed inset-0 z-[9999] bg-black/55 backdrop-blur-[2px]" onClick={onClose} />
 
             {/* Slide-in panel */}
-            <div className="fixed top-0 right-0 bottom-0 z-[10000] w-[480px] max-w-full bg-white shadow-2xl flex flex-col overflow-hidden">
+            <div className="fixed top-0 right-0 bottom-0 z-[10000] w-[480px] max-w-full bg-white dark:bg-[#1A2026] border-l border-[#E2E8E5] dark:border-[#2A323D] shadow-2xl flex flex-col overflow-hidden">
 
-                {/* Header */}
-                <div className="px-6 pt-6 pb-4 border-b border-gray-100">
-                    <div className="flex items-start justify-between">
-                        <div className="flex items-center gap-3">
-                            <div
-                                className="w-10 h-10 rounded-full flex items-center justify-center text-white text-sm font-black shrink-0"
-                                style={{ background: avatarColor(member.name) }}
-                            >
-                                {member.initials}
-                            </div>
-                            <div>
-                                <div className="flex items-center gap-2">
-                                    <h2 className="text-xl font-black text-gray-900">{member.name}</h2>
-                                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#D97706] text-white">
-                                        {groupName}
-                                    </span>
-                                </div>
-                                <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full inline-block mt-0.5 ${STATUS_STYLE[member.status] ?? 'bg-gray-100 text-gray-500'}`}>
-                                    {member.status}
-                                </span>
-                            </div>
+                <SideDrawerHeader
+                    leading={
+                        <div className="w-10 h-10 rounded-full bg-white/16 border border-white/25 flex items-center justify-center text-white text-sm font-black">
+                            {member.initials}
                         </div>
-                        <button onClick={onClose} className="text-gray-400 hover:text-gray-700 p-1 transition-colors">
-                            <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
-                            </svg>
-                        </button>
-                    </div>
-                </div>
+                    }
+                    title={member.name}
+                    badge={
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/18 text-white border border-white/20">
+                            {groupName}
+                        </span>
+                    }
+                    subtitle={
+                        <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full inline-block mt-0.5 ${STATUS_STYLE[member.status] ?? 'bg-white/20 text-white'}`}>
+                            {member.status}
+                        </span>
+                    }
+                    onClose={onClose}
+                />
 
                 {/* Scrollable body */}
                 <div className="flex-1 overflow-y-auto px-6 pb-8 flex flex-col gap-4 mt-4">
@@ -90,12 +81,12 @@ export default function ViewProfileModal({ member, groupName, onClose }: Props) 
                         {/* Overall progress */}
                         <div className="flex items-center justify-between mb-1.5">
                             <span className="text-xs text-gray-500">Overall progress</span>
-                            <span className="text-xs font-bold text-[#D97706]">{member.progress}%</span>
+                            <span className="text-xs font-bold text-[#0284C7] dark:text-[#38BDF8]">{member.progress}%</span>
                         </div>
-                        <div className="w-full h-2 bg-gray-200 rounded-full overflow-hidden mb-3">
+                        <div className="w-full h-2 bg-gray-200 dark:bg-[#2A323D] rounded-full overflow-hidden mb-3">
                             <div
-                                className="h-full rounded-full"
-                                style={{ width: `${member.progress}%`, background: '#D97706' }}
+                                className="h-full rounded-full bg-[#0284C7] dark:bg-[#38BDF8]"
+                                style={{ width: `${member.progress}%` }}
                             />
                         </div>
 

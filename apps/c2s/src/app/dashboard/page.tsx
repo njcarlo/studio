@@ -22,6 +22,7 @@ import DevotionalProgressModal from '@/components/DevotionalProgressModal';
 import EndorsedViewMembersModal from '@/components/EndorsedViewMembersModal';
 import EndorsedEditGroupModal from '@/components/EndorsedEditGroupModal';
 import EndorsedCreateGroupModal from '@/components/EndorsedCreateGroupModal';
+import SideDrawerHeader from '@/components/SideDrawerHeader';
 import { HUB_APPLICATIONS_KEY } from '@/components/C2SHubModal';
 import { SidebarCollapseButton, SidebarNavList, SidebarSettingsDropdown, SettingsPageView, useScrollToTop, type MySettingsSection, type SidebarNavEntry } from '@/components/SettingsModal';
 import { SidebarBrandHeader, DashboardTopHeader } from '@/components/DashboardHeader';
@@ -643,12 +644,12 @@ function MenteesTab({
                                 <div className="hidden sm:block overflow-x-auto">
                                     <table className="w-full table-auto text-sm">
                                         <colgroup>
-                                            <col className="w-[20%]" />
-                                            <col className="w-[17%]" />
-                                            <col className="w-[15%]" />
                                             <col className="w-[22%]" />
+                                            <col className="w-[18%]" />
+                                            <col className="w-[14%]" />
+                                            <col className="w-[23%]" />
                                             <col className="w-[16%]" />
-                                            <col className="w-[10%]" />
+                                            <col className="w-[7%]" />
                                         </colgroup>
                                         <thead>
                                             <tr className="table-header-row">
@@ -756,12 +757,12 @@ function MenteesTab({
                         <div className="hidden sm:block overflow-x-auto">
                             <table className="w-full table-auto text-sm">
                                 <colgroup>
+                                    <col className="w-[21%]" />
                                     <col className="w-[19%]" />
-                                    <col className="w-[18%]" />
-                                    <col className="w-[17%]" />
-                                    <col className="w-[22%]" />
-                                    <col className="w-[14%]" />
-                                    <col className="w-[10%]" />
+                                    <col className="w-[15%]" />
+                                    <col className="w-[23%]" />
+                                    <col className="w-[15%]" />
+                                    <col className="w-[7%]" />
                                 </colgroup>
                                 <thead>
                                     <tr className="table-header-row">
@@ -993,20 +994,16 @@ function MentorPotentialC2STab() {
             {/* Detail slide-over */}
             {viewing && (
                 <>
-                    <div className="fixed inset-0 z-[9999] bg-black/50" onClick={() => setViewing(null)} />
-                    <div className="fixed top-0 right-0 bottom-0 z-[10000] w-[420px] max-w-full bg-white shadow-2xl flex flex-col overflow-hidden">
-                        <div className="px-6 pt-6 pb-4 border-b border-gray-100 flex items-start justify-between">
-                            <div>
-                                <h2 className="text-lg font-semibold text-gray-900">C2S Home Applicants</h2>
-                                <p className="text-xs text-gray-400 mt-0.5">Submitted {viewing.submitted}</p>
-                            </div>
-                            <button onClick={() => setViewing(null)} className="text-gray-400 hover:text-gray-700 p-1">
-                                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" /></svg>
-                            </button>
-                        </div>
+                    <div className="fixed inset-0 z-[9999] bg-black/55 backdrop-blur-[2px]" onClick={() => setViewing(null)} />
+                    <div className="fixed top-0 right-0 bottom-0 z-[10000] w-[420px] max-w-full bg-white dark:bg-[#1A2026] border-l border-[#E2E8E5] dark:border-[#2A323D] shadow-2xl flex flex-col overflow-hidden">
+                        <SideDrawerHeader
+                            title="C2S Home Applicants"
+                            subtitle={`Submitted ${viewing.submitted}`}
+                            onClose={() => setViewing(null)}
+                        />
                         <div className="flex-1 overflow-y-auto px-6 py-5 flex flex-col gap-4">
                             <div className="flex items-center gap-3">
-                                <div className="w-12 h-12 rounded-full bg-[#FEF3C7] flex items-center justify-center text-[#D97706] font-black text-lg shrink-0">
+                                <div className="w-12 h-12 rounded-full bg-[rgba(2,132,199,0.12)] dark:bg-[rgba(56,189,248,0.18)] flex items-center justify-center text-[#0284C7] dark:text-[#38BDF8] font-black text-lg shrink-0">
                                     {viewing.name.split(' ').map((w: string) => w[0]).join('').slice(0, 2).toUpperCase()}
                                 </div>
                                 <div>
@@ -1108,13 +1105,13 @@ function MentorPotentialC2STab() {
                         <div className="overflow-x-auto">
                             <table className="w-full table-auto text-sm">
                                 <colgroup>
-                                    <col className="w-[22%]" />
-                                    <col className="w-[13%]" />
-                                    <col className="w-[19%]" />
-                                    <col className="w-[10%]" />
-                                    <col className="w-[13%]" />
+                                    <col className="w-[25%]" />
+                                    <col className="w-[14%]" />
                                     <col className="w-[14%]" />
                                     <col className="w-[9%]" />
+                                    <col className="w-[14%]" />
+                                    <col className="w-[17%]" />
+                                    <col className="w-[7%]" />
                                 </colgroup>
                                 <thead>
                                     <tr className="table-header-row">

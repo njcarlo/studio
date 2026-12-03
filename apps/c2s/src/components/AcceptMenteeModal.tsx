@@ -24,7 +24,7 @@ export default function AcceptMenteeModal({ menteeName, groupName, onCancel, onC
             }
             extra={
                 <div className="flex items-start gap-2.5 rounded-xl px-3.5 py-3 bg-[#FAF8F5] dark:bg-[#222933] border border-[#E2E8E5] dark:border-[#2A323D]">
-                    <svg className="w-4 h-4 text-[#0E5B52] dark:text-[#2A9D8F] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <svg className="w-4 h-4 text-[#0284C7] dark:text-[#38BDF8] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z" />
                     </svg>
                     <p className="text-xs text-[#475569] dark:text-[#9BA7B4] leading-relaxed">

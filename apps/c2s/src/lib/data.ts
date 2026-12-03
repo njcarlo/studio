@@ -41,12 +41,12 @@ export const LIVE_SCHEDULE: LiveScheduleItem[] = [
 
 export const YOUTUBE_LIVE_ID = 'O0WewzcECwg';
 
-const TEAL   = 'bg-[#0284C7] text-white';
+const TEAL   = 'bg-[#15803D] text-white';
 const PINK   = 'bg-[#e6184d] text-white';
 const BLUE   = 'bg-[#1971c2] text-white';
-const GREEN  = 'bg-[#0284C7] text-white';
+const GREEN  = 'bg-[#15803D] text-white';
 const YELLOW = 'bg-[#b45309] text-white';
-const PURPLE = 'bg-[#0284C7] text-white';
+const PURPLE = 'bg-[#15803D] text-white';
 
 // Dasmariñas City center: 14.3294, 120.9367
 export const C2S_GROUPS: C2SGroup[] = [

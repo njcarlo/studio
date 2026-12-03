@@ -15,44 +15,40 @@ const HEADER_ROLE_LABELS: Record<string, string> = {
 
 export function SidebarBrandHeader({ collapsed }: { collapsed: boolean }) {
     return (
-        <div
-            style={{
-                height: '64px',
-                minHeight: '64px',
-                paddingLeft: collapsed ? undefined : '12px',
-                paddingRight: collapsed ? undefined : '12px',
-            }}
-            className={`sidebar-brand-header border-b flex items-center shrink-0 transition-all duration-200 cursor-default pointer-events-none select-none ${
-                collapsed ? 'px-3 md:px-0 md:justify-center' : ''
-            }`}
-        >
+        <div className="sidebar-brand-header shrink-0 transition-all duration-200 cursor-default pointer-events-none select-none">
             <div
-                style={{ gap: collapsed ? undefined : '10px' }}
-                className={`flex items-center min-w-0 cursor-default pointer-events-none ${collapsed ? 'gap-[10px] md:gap-0 md:justify-center' : ''}`}
+                style={{
+                    paddingTop: collapsed ? '16px' : '20px',
+                    paddingBottom: collapsed ? '16px' : '20px',
+                    paddingLeft: collapsed ? undefined : '18px',
+                    paddingRight: collapsed ? undefined : '18px',
+                    gap: collapsed ? undefined : '14px',
+                }}
+                className={`flex items-center min-w-0 cursor-default pointer-events-none ${collapsed ? 'px-3 md:px-0 md:justify-center gap-[14px] md:gap-0' : ''}`}
             >
                 <div
                     data-logo-badge="true"
                     style={{
                         backgroundColor: '#FFFFFF',
-                        width: collapsed ? '44px' : '48px',
-                        height: collapsed ? '44px' : '48px',
-                        minWidth: collapsed ? '44px' : '48px',
-                        minHeight: collapsed ? '44px' : '48px',
+                        width: collapsed ? '46px' : '58px',
+                        height: collapsed ? '46px' : '58px',
+                        minWidth: collapsed ? '46px' : '58px',
+                        minHeight: collapsed ? '46px' : '58px',
                         padding: '4px',
                     }}
-                    className="sidebar-logo-badge !bg-white rounded-full shadow-sm flex items-center justify-center shrink-0 relative transition-all duration-200"
+                    className="sidebar-logo-badge !bg-white rounded-full shadow-sm overflow-hidden flex items-center justify-center shrink-0 relative transition-all duration-200"
                 >
-                    <Image src="/c2s.png" alt="Connect2Souls Logo" width={48} height={48} className="w-full h-full object-contain" priority />
+                    <Image src="/c2s.png" alt="Connect2Souls Logo" width={58} height={58} className="w-full h-full object-contain" priority />
                 </div>
                 <div
-                    style={{ gap: '2px' }}
-                    className={`flex flex-col leading-tight min-w-0 ${collapsed ? 'md:hidden' : ''}`}
+                    style={{ gap: '3px' }}
+                    className={`flex flex-col justify-center leading-tight min-w-0 ${collapsed ? 'md:hidden' : ''}`}
                 >
                     <p
                         className="sidebar-brand-title font-extrabold whitespace-nowrap"
                         style={{
-                            fontSize: '18px',
-                            lineHeight: '22px',
+                            fontSize: '22px',
+                            lineHeight: '26px',
                             letterSpacing: '-0.02em',
                         }}
                     >
@@ -61,7 +57,7 @@ export function SidebarBrandHeader({ collapsed }: { collapsed: boolean }) {
                     <p
                         className="sidebar-brand-sub font-medium whitespace-nowrap"
                         style={{
-                            fontSize: '14px',
+                            fontSize: '13.5px',
                             lineHeight: '18px',
                             letterSpacing: '-0.015em',
                         }}
@@ -70,6 +66,10 @@ export function SidebarBrandHeader({ collapsed }: { collapsed: boolean }) {
                     </p>
                 </div>
             </div>
+            <div
+                className={`sidebar-brand-divider h-px transition-all duration-200 ${collapsed ? 'mx-3 md:mx-2.5' : 'mx-[18px]'}`}
+                aria-hidden="true"
+            />
         </div>
     );
 }

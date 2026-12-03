@@ -99,153 +99,242 @@ export default function JoinGroupModal({ group, onClose, onSuccess }: Props) {
 
     return (
         <div
-            className="fixed inset-0 z-[9999] bg-black/50 flex items-center justify-center p-4"
+            className="force-light fixed inset-0 z-[9999] bg-black/55 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-4"
             style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0 }}
             onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
         >
-            <div className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto relative"
+            <div
+                className="rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden relative border-0"
+                style={{ backgroundColor: 'transparent', border: 'none' }}
                 onClick={(e) => e.stopPropagation()}
             >
-                {/* Close */}
-                <button
-                    onClick={onClose}
-                    className="absolute top-4 right-4 text-gray-400 hover:text-gray-700 text-xl font-light leading-none z-10 p-1"
-                    aria-label="Close"
-                >×</button>
-
-                <form onSubmit={handleSubmit} className="p-5 sm:p-6">
-                    {/* Header */}
-                    <h2 className="text-xl font-black text-gray-900 mb-1">Sign Up</h2>
-                    <p className="text-sm text-gray-500 mb-5">
-                        You&apos;re signing up for{' '}
-                        <span style={{ color: '#D97706' }} className="font-semibold">{group.name}</span>
-                        {' '}in {group.location}.
-                    </p>
-
-                    {/* First Name + Last Name */}
-                    <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 gap-5 mb-5">
-                        <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-2">
-                                First Name <span className="text-[#D97706]">*</span>
-                            </label>
-                            <input required type="text" value={firstName} onChange={(e) => setFirstName(e.target.value)}
-                                className="w-full border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#D97706]" />
+                {/* Flush Colored Header Band (no margin, no border) */}
+                <div className="w-full m-0 border-0 bg-gradient-to-r from-[#0284C7] via-[#0369A1] to-[#075985] px-5 sm:px-7 py-4 sm:py-5 flex items-center justify-between gap-3 shrink-0">
+                    <div className="flex items-center gap-3.5 min-w-0">
+                        <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center shrink-0">
+                            <svg className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                                <circle cx="9" cy="7" r="4" />
+                                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                            </svg>
                         </div>
-                        <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-2">
-                                Last Name <span className="text-[#D97706]">*</span>
-                            </label>
-                            <input required type="text" value={lastName} onChange={(e) => setLastName(e.target.value)}
-                                className="w-full border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#D97706]" />
+                        <div className="min-w-0">
+                            <h2 className="text-base sm:text-lg font-extrabold text-white leading-tight">Sign Up</h2>
+                            <p className="text-xs text-white/90 mt-0.5 leading-snug">
+                                You&apos;re signing up for{' '}
+                                <span className="font-semibold text-[#FEF08A]">{group.name}</span>
+                                {' '}in {group.location}.
+                            </p>
+                        </div>
+                    </div>
+                    <button
+                        type="button"
+                        onClick={onClose}
+                        className="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white/90 hover:text-white inline-flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                        aria-label="Close"
+                    >
+                        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                            <path d="M18 6 6 18" />
+                            <path d="m6 6 12 12" />
+                        </svg>
+                    </button>
+                </div>
+
+                {/* Pure White Scrollable Form Body */}
+                <form id="join-group-form" onSubmit={handleSubmit} className="overflow-y-auto flex-1 min-h-0 bg-white p-5 sm:p-7 text-left space-y-6">
+                    {/* ── PERSONAL INFORMATION ── */}
+                    <div className="space-y-4">
+                        <div className="flex items-center gap-2 pb-2 border-b border-[#E2E8E5]">
+                            <span className="w-1 h-4 rounded-full bg-[#0284C7]" aria-hidden="true" />
+                            <p className="text-xs font-bold text-[#0369A1] tracking-[0.06em] uppercase">
+                                Personal Information
+                            </p>
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label className="block text-xs font-semibold text-[#181F26] mb-1.5">
+                                    First Name <span className="text-[#DC2626]">*</span>
+                                </label>
+                                <input
+                                    required
+                                    type="text"
+                                    value={firstName}
+                                    onChange={(e) => setFirstName(e.target.value)}
+                                    placeholder="e.g. Juan"
+                                    className="w-full h-10 bg-white border border-[#E2E8E5] hover:border-[#CBD5E1] rounded-[0.625rem] px-3.5 text-sm text-[#181F26] placeholder:text-gray-400 focus:outline-none focus:border-[#0284C7] focus:ring-2 focus:ring-[#0284C7]/20 transition-all"
+                                />
+                            </div>
+                            <div>
+                                <label className="block text-xs font-semibold text-[#181F26] mb-1.5">
+                                    Last Name <span className="text-[#DC2626]">*</span>
+                                </label>
+                                <input
+                                    required
+                                    type="text"
+                                    value={lastName}
+                                    onChange={(e) => setLastName(e.target.value)}
+                                    placeholder="e.g. Dela Cruz"
+                                    className="w-full h-10 bg-white border border-[#E2E8E5] hover:border-[#CBD5E1] rounded-[0.625rem] px-3.5 text-sm text-[#181F26] placeholder:text-gray-400 focus:outline-none focus:border-[#0284C7] focus:ring-2 focus:ring-[#0284C7]/20 transition-all"
+                                />
+                            </div>
+                            <div>
+                                <label className="block text-xs font-semibold text-[#181F26] mb-1.5">
+                                    Email Address <span className="text-[#DC2626]">*</span>
+                                </label>
+                                <input
+                                    required
+                                    type="email"
+                                    value={email}
+                                    onChange={(e) => setEmail(e.target.value)}
+                                    placeholder="juan@example.com"
+                                    className="w-full h-10 bg-white border border-[#E2E8E5] hover:border-[#CBD5E1] rounded-[0.625rem] px-3.5 text-sm text-[#181F26] placeholder:text-gray-400 focus:outline-none focus:border-[#0284C7] focus:ring-2 focus:ring-[#0284C7]/20 transition-all"
+                                />
+                            </div>
+                            <div>
+                                <label className="block text-xs font-semibold text-[#181F26] mb-1.5">
+                                    Phone Number <span className="text-[#DC2626]">*</span>
+                                </label>
+                                <input
+                                    required
+                                    type="tel"
+                                    value={phone}
+                                    onChange={(e) => setPhone(e.target.value)}
+                                    placeholder="+63 9XX XXX XXXX"
+                                    className="w-full h-10 bg-white border border-[#E2E8E5] hover:border-[#CBD5E1] rounded-[0.625rem] px-3.5 text-sm text-[#181F26] placeholder:text-gray-400 focus:outline-none focus:border-[#0284C7] focus:ring-2 focus:ring-[#0284C7]/20 transition-all"
+                                />
+                            </div>
+                            <div>
+                                <label htmlFor="join-group-birthday" className="block text-xs font-semibold text-[#181F26] mb-1.5">
+                                    Birthday <span className="text-[#DC2626]">*</span>
+                                </label>
+                                <ModernDatePicker
+                                    id="join-group-birthday"
+                                    name="birthday"
+                                    value={birthday}
+                                    onChange={setBirthday}
+                                    placeholder="Select birthday"
+                                    max={formatIsoDate({
+                                        year: new Date().getFullYear(),
+                                        month: new Date().getMonth() + 1,
+                                        day: new Date().getDate(),
+                                    })}
+                                    required
+                                />
+                            </div>
+                            <div>
+                                <label className="block text-xs font-semibold text-[#181F26] mb-1.5">
+                                    Gender <span className="text-[#DC2626]">*</span>
+                                </label>
+                                <CustomSelect
+                                    required
+                                    value={gender}
+                                    onChange={(e) => setGender(e.target.value)}
+                                    className="w-full h-10 bg-white border border-[#E2E8E5] hover:border-[#CBD5E1] rounded-[0.625rem] px-3.5 text-sm text-[#181F26]"
+                                >
+                                    <option value="" disabled>Select</option>
+                                    <option>Male</option>
+                                    <option>Female</option>
+                                    <option>Prefer not to say</option>
+                                </CustomSelect>
+                            </div>
                         </div>
                     </div>
 
-                    {/* Email + Phone */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
-                        <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-2">
-                                Email Address <span className="text-[#D97706]">*</span>
-                            </label>
-                            <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)}
-                                className="w-full border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#D97706]" />
+                    {/* ── ADDITIONAL DETAILS ── */}
+                    <div className="space-y-4">
+                        <div className="flex items-center gap-2 pb-2 border-b border-[#E2E8E5]">
+                            <span className="w-1 h-4 rounded-full bg-[#0284C7]" aria-hidden="true" />
+                            <p className="text-xs font-bold text-[#0369A1] tracking-[0.06em] uppercase">
+                                Connect &amp; Background
+                            </p>
                         </div>
-                        <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-2">
-                                Phone Number <span className="text-[#D97706]">*</span>
-                            </label>
-                            <input required type="tel" value={phone} onChange={(e) => setPhone(e.target.value)}
-                                className="w-full border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#D97706]" />
-                        </div>
-                    </div>
 
-                    {/* Birthday + Gender */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
-                        <div>
-                            <label htmlFor="join-group-birthday" className="block text-sm font-medium text-gray-700 mb-2">
-                                Birthday <span className="text-[#0E5B52] dark:text-[#5EEAD4]">*</span>
-                            </label>
-                            <ModernDatePicker
-                                id="join-group-birthday"
-                                name="birthday"
-                                value={birthday}
-                                onChange={setBirthday}
-                                placeholder="Select birthday"
-                                max={formatIsoDate({
-                                    year: new Date().getFullYear(),
-                                    month: new Date().getMonth() + 1,
-                                    day: new Date().getDate(),
-                                })}
-                                required
-                            />
-                        </div>
-                        <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-2">
-                                Gender <span className="text-[#0E5B52] dark:text-[#5EEAD4]">*</span>
-                            </label>
-                            <CustomSelect required value={gender} onChange={(e) => setGender(e.target.value)} className="w-full">
-                                <option value="" disabled>Select</option>
-                                <option>Male</option>
-                                <option>Female</option>
-                                <option>Prefer not to say</option>
-                            </CustomSelect>
-                        </div>
-                    </div>
+                        <div className="space-y-4">
+                            <div>
+                                <label className="block text-xs font-semibold text-[#181F26] mb-1.5">Facebook Link</label>
+                                <input
+                                    type="text"
+                                    placeholder="Facebook profile URL"
+                                    value={facebook}
+                                    onChange={(e) => setFacebook(e.target.value)}
+                                    className="w-full h-10 bg-white border border-[#E2E8E5] hover:border-[#CBD5E1] rounded-[0.625rem] px-3.5 text-sm text-[#181F26] placeholder:text-gray-400 focus:outline-none focus:border-[#0284C7] focus:ring-2 focus:ring-[#0284C7]/20 transition-all"
+                                />
+                            </div>
 
-                    {/* Facebook Link */}
-                    <div className="mb-5">
-                        <label className="block text-sm font-medium text-gray-700 mb-2">Facebook Link</label>
-                        <input type="text" placeholder="Facebook URL" value={facebook} onChange={(e) => setFacebook(e.target.value)}
-                            className="w-full border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#D97706] placeholder:text-gray-300" />
-                    </div>
+                            <div>
+                                <label className="block text-xs font-semibold text-[#181F26] mb-1.5">
+                                    First Time Attended Church Of God (Month &amp; Year)
+                                </label>
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <CustomSelect
+                                        value={attendedMonth}
+                                        onChange={(e) => setAttendedMonth(e.target.value)}
+                                        className="w-full h-10 bg-white border border-[#E2E8E5] hover:border-[#CBD5E1] rounded-[0.625rem] px-3.5 text-sm text-[#181F26]"
+                                    >
+                                        <option value="">Select Month</option>
+                                        {MONTHS.map((m) => <option key={m}>{m}</option>)}
+                                    </CustomSelect>
+                                    <CustomSelect
+                                        value={attendedYear}
+                                        onChange={(e) => setAttendedYear(e.target.value)}
+                                        className="w-full h-10 bg-white border border-[#E2E8E5] hover:border-[#CBD5E1] rounded-[0.625rem] px-3.5 text-sm text-[#181F26]"
+                                    >
+                                        <option value="">Select Year</option>
+                                        {YEARS.map((y) => <option key={y}>{y}</option>)}
+                                    </CustomSelect>
+                                </div>
+                            </div>
 
-                    {/* First Time Attended */}
-                    <div className="mb-5">
-                        <label className="block text-sm font-medium text-gray-700 mb-2">
-                            First Time Attended Church Of God (Month &amp; Year)
-                        </label>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                            <CustomSelect value={attendedMonth} onChange={(e) => setAttendedMonth(e.target.value)} className="w-full">
-                                <option value="">Select Month</option>
-                                {MONTHS.map((m) => <option key={m}>{m}</option>)}
-                            </CustomSelect>
-                            <CustomSelect value={attendedYear} onChange={(e) => setAttendedYear(e.target.value)} className="w-full">
-                                <option value="">Select Year</option>
-                                {YEARS.map((y) => <option key={y}>{y}</option>)}
-                            </CustomSelect>
+                            <div>
+                                <label className="block text-xs font-semibold text-[#181F26] mb-1.5">Notes / Questions</label>
+                                <textarea
+                                    rows={3}
+                                    value={notes}
+                                    onChange={(e) => setNotes(e.target.value)}
+                                    placeholder="Any questions, prayer requests, or notes (optional)"
+                                    className="w-full bg-white border border-[#E2E8E5] hover:border-[#CBD5E1] rounded-[0.625rem] px-3.5 py-2.5 text-sm text-[#181F26] placeholder:text-gray-400 focus:outline-none focus:border-[#0284C7] focus:ring-2 focus:ring-[#0284C7]/20 resize-none transition-all"
+                                />
+                            </div>
                         </div>
-                    </div>
-
-                    {/* Notes */}
-                    <div className="mb-6">
-                        <label className="block text-sm font-medium text-gray-700 mb-2">Notes / Questions</label>
-                        <textarea rows={3} value={notes} onChange={(e) => setNotes(e.target.value)}
-                            className="w-full border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#0E5B52]/25 focus:border-[#0E5B52] resize-none" />
                     </div>
 
                     {/* Privacy checkbox */}
-                    <div className="flex items-start gap-3 mb-7 bg-[#F8FAFC] dark:bg-[#222933] p-4 rounded-xl border border-[#E2E8E5] dark:border-[#2A323D]">
-                        <input id="join-privacy" type="checkbox" checked={agreed}
+                    <div className="flex items-start gap-3 bg-[#F8FAFC] p-4 rounded-xl border border-[#E2E8E5]">
+                        <input
+                            id="join-privacy"
+                            type="checkbox"
+                            checked={agreed}
                             onChange={(e) => setAgreed(e.target.checked)}
-                            className="mt-0.5 w-4 h-4 accent-[#0E5B52] cursor-pointer shrink-0 rounded" />
-                        <label htmlFor="join-privacy" className="text-xs text-[#64748B] dark:text-[#9BA7B4] cursor-pointer">
+                            className="mt-0.5 w-4 h-4 accent-[#0284C7] cursor-pointer shrink-0 rounded"
+                        />
+                        <label htmlFor="join-privacy" className="text-xs text-[#64748B] leading-relaxed cursor-pointer">
                             I agree to the{' '}
-                            <span className="text-[#0E5B52] dark:text-[#5EEAD4] font-semibold underline">Data privacy Policy</span>
+                            <span className="text-[#0369A1] font-semibold underline cursor-pointer">Data privacy Policy</span>
                             {' '}of Church of God Dasmariñas.
                         </label>
                     </div>
-
-                    {/* Footer */}
-                    <div className="flex justify-end gap-3.5 pt-2">
-                        <button type="button" onClick={onClose}
-                            className="px-[1.375rem] py-[0.625rem] rounded-xl border border-[#E2E8E5] dark:border-[#2A323D] bg-white dark:bg-[#1A2026] text-sm font-bold text-[#181F26] dark:text-[#E6EDF3] hover:bg-gray-50 dark:hover:bg-[#222933] focus:outline-none focus:ring-4 focus:ring-[#0E5B52]/25 transition-colors cursor-pointer">
-                            Cancel
-                        </button>
-                        <button type="submit" disabled={!agreed}
-                            className="px-[1.375rem] py-[0.625rem] rounded-xl text-sm font-bold text-white bg-[#0E5B52] hover:bg-[#09423B] focus:outline-none focus:ring-4 focus:ring-[#0E5B52]/25 transition-all cursor-pointer disabled:bg-[#0E5B52] disabled:opacity-45 disabled:cursor-not-allowed">
-                            Sign Up
-                        </button>
-                    </div>
                 </form>
+
+                {/* Fixed Footer Bar */}
+                <div className="shrink-0 bg-white border-t border-[#E2E8E5] px-5 sm:px-7 py-3.5 sm:py-4 flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 sm:gap-3">
+                    <button
+                        type="button"
+                        onClick={onClose}
+                        className="w-full sm:w-auto px-[1.375rem] py-[0.625rem] rounded-xl border border-[#E2E8E5] bg-white text-sm font-bold text-[#181F26] hover:bg-gray-50 focus:outline-none focus:ring-4 focus:ring-[#0284C7]/25 transition-colors cursor-pointer"
+                    >
+                        Cancel
+                    </button>
+                    <button
+                        type="submit"
+                        form="join-group-form"
+                        disabled={!agreed}
+                        className="w-full sm:w-auto px-[1.375rem] py-[0.625rem] rounded-xl text-sm font-bold text-white bg-[#0284C7] hover:bg-[#0369A1] focus:outline-none focus:ring-4 focus:ring-[#0284C7]/25 transition-all shadow-sm cursor-pointer disabled:bg-[#0284C7] disabled:opacity-45 disabled:cursor-not-allowed"
+                    >
+                        Sign Up
+                    </button>
+                </div>
             </div>
         </div>
     );

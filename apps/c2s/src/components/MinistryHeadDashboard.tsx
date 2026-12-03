@@ -786,12 +786,12 @@ function CoordinatorsTab() {
                 <div className="overflow-x-auto">
                     <table className="w-full table-auto text-xs">
                         <colgroup>
-                            <col className="w-[22%]" />
-                            <col className="w-[21%]" />
+                            <col className="w-[27%]" />
+                            <col className="w-[13%]" />
                             <col className="w-[14%]" />
-                            <col className="w-[17%]" />
-                            <col className="w-[13%]" />
-                            <col className="w-[13%]" />
+                            <col className="w-[20%]" />
+                            <col className="w-[15%]" />
+                            <col className="w-[11%]" />
                         </colgroup>
                         <thead>
                             <tr className="table-header-row">{['Coordinator Name', 'Worker ID', 'Cluster', 'Assigned Potential Mentees', 'Active Mentors', 'Status'].map((h, idx, arr) => (<th key={h} className={`text-[12px] font-bold uppercase tracking-widest px-6 py-4 ${idx === arr.length - 1 ? 'table-col-center text-center' : 'text-left'}`}>{h}</th>))}</tr>
@@ -872,12 +872,12 @@ function MentorsTab() {
                 <div className="overflow-x-auto">
                     <table className="w-full table-auto text-xs">
                         <colgroup>
-                            <col className="w-[22%]" />
-                            <col className="w-[21%]" />
-                            <col className="w-[14%]" />
-                            <col className="w-[14%]" />
-                            <col className="w-[16%]" />
+                            <col className="w-[27%]" />
                             <col className="w-[13%]" />
+                            <col className="w-[14%]" />
+                            <col className="w-[17%]" />
+                            <col className="w-[18%]" />
+                            <col className="w-[11%]" />
                         </colgroup>
                         <thead>
                             <tr className="table-header-row">{['Name', 'Worker ID', 'Cluster', 'Total Groups', 'Active Mentees', 'Status'].map((h, idx, arr) => (<th key={h} className={`text-[12px] font-bold uppercase tracking-widest px-6 py-4 ${idx === arr.length - 1 ? 'table-col-center text-center' : 'text-left'}`}>{h}</th>))}</tr>
@@ -970,10 +970,10 @@ function PotentialMenteesTab() {
                             <col className="w-[15%]" />
                             <col className="w-[5%]" />
                             <col className="w-[7%]" />
-                            <col className="w-[8%]" />
+                            <col className="w-[9%]" />
                             <col className="w-[11%]" />
                             <col className="w-[11%]" />
-                            <col className="w-[10%]" />
+                            <col className="w-[9%]" />
                             <col className="w-[10%]" />
                             <col className="w-[14%]" />
                             <col className="w-[9%]" />
@@ -1060,11 +1060,11 @@ function ActiveMenteesTab() {
                 <div className="overflow-x-auto">
                     <table className="w-full table-auto text-xs">
                         <colgroup>
-                            <col className="w-[19%]" />
-                            <col className="w-[12%]" />
+                            <col className="w-[20%]" />
+                            <col className="w-[11%]" />
                             <col className="w-[16%]" />
-                            <col className="w-[15%]" />
-                            <col className="w-[13%]" />
+                            <col className="w-[16%]" />
+                            <col className="w-[12%]" />
                             <col className="w-[11%]" />
                             <col className="w-[14%]" />
                         </colgroup>
@@ -1287,15 +1287,15 @@ function ReportsTab({ reportType }: { reportType: ReportType }) {
                     <div className="hidden sm:block overflow-x-auto">
                         <table className="w-full table-auto text-sm">
                             <colgroup>
-                                <col className="w-[12%]" />
+                                <col className="w-[11%]" />
                                 <col className="w-[8%]" />
                                 <col className="w-[8%]" />
-                                <col className="w-[10%]" />
+                                <col className="w-[11%]" />
                                 <col className="w-[8%]" />
                                 <col className="w-[9%]" />
-                                <col className="w-[9%]" />
                                 <col className="w-[10%]" />
-                                <col className="w-[16%]" />
+                                <col className="w-[10%]" />
+                                <col className="w-[15%]" />
                                 <col className="w-[10%]" />
                             </colgroup>
                             <thead>

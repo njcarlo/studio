@@ -23,7 +23,10 @@ export function WorkerIdStack({
     return (
         <div className={`text-left flex flex-col items-start ${className}`}>
             <div className="flex items-center gap-1.5 flex-wrap">
-                <span className="font-bold text-[#181F26] dark:text-[#E6EDF3] tabular-nums tracking-[0.01em] text-[0.8125rem] leading-tight">
+                <span
+                    data-worker-id="true"
+                    className="font-mono font-medium text-[#181F26] dark:text-[#E6EDF3] tabular-nums tracking-[0.01em] text-[0.8125rem] leading-tight"
+                >
                     {workerId ?? '—'}
                 </span>
                 {badge}

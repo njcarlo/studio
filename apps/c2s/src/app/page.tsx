@@ -66,7 +66,7 @@ export default function HomePage() {
                 <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap gap-4 justify-center">
                     {[
                         { label: '🔴 Watch Live', href: '/' },
-                        { label: '🙏 C2S Finder', href: '/c2s-finder' },
+                        { label: '🙏 Join a C2S', href: '/c2s-finder' },
                         { label: '📖 About', href: '/about' },
                         { label: '💌 Contact Us', href: '/contact' },
                         { label: '💰 Give', href: '/give' },

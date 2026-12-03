@@ -8,7 +8,7 @@ import Image from 'next/image';
 const NAV_LINKS = [
     { label: 'Live', href: '/' },
     { label: 'About', href: '/about' },
-    { label: 'C2S Finder', href: '/c2s-finder' },
+    { label: 'Join a C2S', href: '/c2s-finder' },
     { label: 'Contact Us', href: '/contact' },
     { label: 'Give', href: '/give' },
 ];

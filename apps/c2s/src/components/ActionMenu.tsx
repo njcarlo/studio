@@ -239,13 +239,13 @@ export default function ActionMenu({ items, ariaLabel = 'Actions', align = 'righ
                     padding: 0,
                     backgroundColor: open
                         ? isDark
-                            ? 'rgba(14, 91, 82, 0.22)'
-                            : 'rgba(14, 91, 82, 0.08)'
+                            ? 'rgba(255, 255, 255, 0.10)'
+                            : 'rgba(24, 31, 38, 0.08)'
                         : undefined,
                     color: open
                         ? isDark
-                            ? '#2DD4BF'
-                            : '#0E5B52'
+                            ? '#FFFFFF'
+                            : '#181F26'
                         : undefined,
                     transition: 'all 150ms ease',
                 }}
@@ -291,45 +291,35 @@ export default function ActionMenu({ items, ariaLabel = 'Actions', align = 'righ
                             const isDestructive = item.tone === 'destructive';
                             const isPositive = item.tone === 'positive';
 
-                            const color = isDestructive
-                                ? isDark
-                                    ? '#F87171'
-                                    : '#DC2626'
-                                : isPositive
-                                    ? isHovered
+                            const color = isHovered
+                                ? '#FFFFFF'
+                                : isDestructive
+                                    ? isDark
+                                        ? '#F87171'
+                                        : '#DC2626'
+                                    : isPositive
                                         ? isDark
-                                            ? '#2DD4BF'
-                                            : '#0E5B52'
-                                        : isDark
-                                            ? '#5EEAD4'
-                                            : '#0E5B52'
-                                    : isHovered
-                                        ? isDark
-                                            ? '#2DD4BF'
-                                            : '#0E5B52'
+                                            ? '#38BDF8'
+                                            : '#0284C7'
                                         : isDark
                                             ? '#E6EDF3'
                                             : '#181F26';
 
-                            const iconColor = isDestructive
-                                ? isDark
-                                    ? '#F87171'
-                                    : '#DC2626'
-                                : isPositive || isHovered
+                            const iconColor = isHovered
+                                ? '#FFFFFF'
+                                : isDestructive
                                     ? isDark
-                                        ? '#2DD4BF'
-                                        : '#0E5B52'
-                                    : isDark
-                                        ? '#94A3B8'
-                                        : '#64748B';
+                                        ? '#F87171'
+                                        : '#DC2626'
+                                    : isPositive
+                                        ? isDark
+                                            ? '#38BDF8'
+                                            : '#0284C7'
+                                        : isDark
+                                            ? '#94A3B8'
+                                            : '#64748B';
 
-                            const hoverBg = isDestructive
-                                ? isDark
-                                    ? 'rgba(220, 38, 38, 0.14)'
-                                    : 'rgba(220, 38, 38, 0.08)'
-                                : isDark
-                                    ? 'rgba(14, 91, 82, 0.22)'
-                                    : 'rgba(14, 91, 82, 0.08)';
+                            const hoverBg = isDark ? '#2B3542' : '#181F26';
 
                             return (
                                 <React.Fragment key={item.key ?? `${item.label}-${idx}`}>

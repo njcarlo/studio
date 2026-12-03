@@ -1,6 +1,7 @@
 'use client';
 
 import CustomSelect from '@/components/CustomSelect';
+import FormModalHeader from '@/components/FormModalHeader';
 import { useState } from 'react';
 import { BARANGAYS, C2S_GROUPS } from '@/lib/data';
 
@@ -46,22 +47,21 @@ export default function RecommendGroupModal({ menteeName, onClose, onConfirm }: 
 
     return (
         <>
-            <div className="fixed inset-0 z-[9999] bg-black/50" onClick={onClose} />
-            <div className="fixed inset-0 z-[10000] flex items-center justify-center p-4" onClick={onClose}>
+            <div className="fixed inset-0 z-[9999] bg-black/55 backdrop-blur-[2px]" onClick={onClose} />
+            <div className="fixed inset-0 z-[10000] flex items-center justify-center p-3 sm:p-4" onClick={onClose}>
                 <div
-                    className="bg-white rounded-2xl shadow-2xl w-full max-w-xl flex flex-col max-h-[90vh]"
+                    className="rounded-2xl shadow-2xl w-full max-w-xl flex flex-col max-h-[90vh] overflow-hidden border-0"
+                    style={{ backgroundColor: 'transparent', border: 'none' }}
                     onClick={(e) => e.stopPropagation()}
                 >
-                    {/* Header */}
-                    <div className="px-5 sm:px-8 pt-6 sm:pt-8 pb-4 sm:pb-5 border-b border-gray-100">
-                        <h2 className="text-xl sm:text-2xl font-semibold text-gray-900">Recommend Another Group</h2>
-                        <p className="text-sm text-gray-400 mt-1">
-                            For {menteeName} · Step {step === 3 && selectedGroup ? '3' : step} of 3
-                        </p>
-                    </div>
+                    <FormModalHeader
+                        title="Recommend Another Group"
+                        subtitle={`For ${menteeName} · Step ${step === 3 && selectedGroup ? '3' : step} of 3`}
+                        onClose={onClose}
+                    />
 
                     {/* Body */}
-                    <div className="flex-1 overflow-y-auto px-5 sm:px-8 py-5 sm:py-6">
+                    <div className="flex-1 min-h-0 overflow-y-auto bg-white dark:bg-[#1A2026] px-5 sm:px-6 py-5 sm:py-6">
 
                         {/* ── Step 1: Select reason ── */}
                         {step === 1 && (
@@ -160,7 +160,7 @@ export default function RecommendGroupModal({ menteeName, onClose, onConfirm }: 
                     </div>
 
                     {/* Footer */}
-                    <div className="px-5 sm:px-8 py-4 sm:py-5 border-t border-gray-100 flex items-center justify-between gap-3">
+                    <div className="shrink-0 bg-white dark:bg-[#1A2026] px-5 sm:px-6 py-3.5 border-t border-[#E2E8E5] dark:border-[#2A323D] flex items-center justify-between gap-3">
                         {/* Back / Cancel */}
                         {step === 1 && (
                             <button onClick={onClose}
@@ -189,7 +189,7 @@ export default function RecommendGroupModal({ menteeName, onClose, onConfirm }: 
                                 type="button"
                                 onClick={() => setStep(2)}
                                 disabled={!canNext1}
-                                className="flex items-center gap-2 px-[1.375rem] py-[0.625rem] text-sm font-bold text-white rounded-xl bg-[#0E5B52] hover:bg-[#09423B] focus:outline-none focus:ring-4 focus:ring-[#0E5B52]/25 transition-all cursor-pointer disabled:bg-[#0E5B52] disabled:opacity-45 disabled:cursor-not-allowed"
+                                className="flex items-center gap-2 px-[1.375rem] py-[0.625rem] text-sm font-bold text-white rounded-xl bg-[#0284C7] hover:bg-[#0369A1] focus:outline-none focus:ring-4 focus:ring-[#0284C7]/25 transition-all cursor-pointer disabled:bg-[#0284C7] disabled:opacity-45 disabled:cursor-not-allowed"
                             >
                                 Next
                                 <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
@@ -200,7 +200,7 @@ export default function RecommendGroupModal({ menteeName, onClose, onConfirm }: 
                                 type="button"
                                 onClick={() => setStep(3)}
                                 disabled={!canNext2}
-                                className="flex items-center gap-2 px-[1.375rem] py-[0.625rem] text-sm font-bold text-white rounded-xl bg-[#0E5B52] hover:bg-[#09423B] focus:outline-none focus:ring-4 focus:ring-[#0E5B52]/25 transition-all cursor-pointer disabled:bg-[#0E5B52] disabled:opacity-45 disabled:cursor-not-allowed"
+                                className="flex items-center gap-2 px-[1.375rem] py-[0.625rem] text-sm font-bold text-white rounded-xl bg-[#0284C7] hover:bg-[#0369A1] focus:outline-none focus:ring-4 focus:ring-[#0284C7]/25 transition-all cursor-pointer disabled:bg-[#0284C7] disabled:opacity-45 disabled:cursor-not-allowed"
                             >
                                 Next
                                 <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
@@ -210,7 +210,7 @@ export default function RecommendGroupModal({ menteeName, onClose, onConfirm }: 
                             <button
                                 type="button"
                                 onClick={() => { onConfirm(); onClose(); }}
-                                className="flex items-center gap-2 px-[1.375rem] py-[0.625rem] text-sm font-bold text-white rounded-xl bg-[#0E5B52] hover:bg-[#09423B] focus:outline-none focus:ring-4 focus:ring-[#0E5B52]/25 transition-all cursor-pointer"
+                                className="flex items-center gap-2 px-[1.375rem] py-[0.625rem] text-sm font-bold text-white rounded-xl bg-[#0284C7] hover:bg-[#0369A1] focus:outline-none focus:ring-4 focus:ring-[#0284C7]/25 transition-all cursor-pointer"
                             >
                                 <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
                                 Confirm transfer

@@ -515,8 +515,8 @@ export default function DevotionalProgressModal({ mentee, onClose, onSave }: Pro
                     disabled={isSelectedLocked}
                     onClick={() => toggleLesson(selectedLesson.moduleId, selectedLesson.lessonId)}
                     className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold transition-colors shrink-0 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${isLessonCompleted
-                        ? 'bg-white dark:bg-[#1A2026] border border-[#0E5B52]/40 dark:border-[#2A9D8F]/50 text-[#0E5B52] dark:text-[#5EEAD4] hover:bg-[#0E5B52]/5'
-                        : 'bg-[#0E5B52] hover:bg-[#0A463F] dark:bg-[#0E5B52] dark:hover:bg-[#147468] text-white shadow-sm'
+                        ? 'bg-white dark:bg-[#1A2026] border border-[#0284C7]/40 dark:border-[#38BDF8]/50 text-[#0284C7] dark:text-[#38BDF8] hover:bg-[#0284C7]/5'
+                        : 'bg-[#0284C7] hover:bg-[#0369A1] dark:bg-[#0284C7] dark:hover:bg-[#0369A1] text-white shadow-sm'
                         }`}
                 >
                     <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -745,7 +745,7 @@ export default function DevotionalProgressModal({ mentee, onClose, onSave }: Pro
                             type="button"
                             data-confirm-modal-btn="true"
                             onClick={handleSave}
-                            className="inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm font-semibold text-white bg-[#0E5B52] hover:bg-[#0A463F] dark:bg-[#0E5B52] dark:hover:bg-[#147468] px-6 py-2.5 rounded-xl transition-colors shadow-sm cursor-pointer"
+                            className="inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm font-semibold text-white bg-[#0284C7] hover:bg-[#0369A1] dark:bg-[#0284C7] dark:hover:bg-[#0369A1] px-6 py-2.5 rounded-xl transition-colors shadow-sm cursor-pointer"
                         >
                             <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                                 <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />

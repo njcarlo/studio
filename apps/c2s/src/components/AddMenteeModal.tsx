@@ -2,6 +2,7 @@
 
 import CustomSelect from '@/components/CustomSelect';
 import ModernDatePicker, { formatIsoDate, parseIsoDate } from '@/components/ModernDatePicker';
+import FormModalHeader from '@/components/FormModalHeader';
 import { useState } from 'react';
 import type { Mentee } from '@/lib/data';
 
@@ -164,34 +165,24 @@ export default function AddMenteeModal({ onClose, onSuccess, defaultGroup = 'Orc
             }}
         >
             <div
-                className={`bg-white rounded-2xl shadow-2xl w-full max-w-xl max-h-[90vh] overflow-y-auto relative animate-in fade-in zoom-in-95 duration-200 ${showPrivacyPolicy ? 'hidden' : ''}`}
+                className={`rounded-2xl shadow-2xl w-full max-w-xl max-h-[90vh] flex flex-col overflow-hidden relative animate-in fade-in zoom-in-95 duration-200 border-0 ${showPrivacyPolicy ? 'hidden' : ''}`}
+                style={{ backgroundColor: 'transparent', border: 'none' }}
                 onClick={(e) => e.stopPropagation()}
             >
-                {/* Close Button */}
-                <button
-                    type="button"
-                    onClick={onClose}
-                    disabled={isSubmitting}
-                    className="absolute top-4 right-4 text-gray-400 hover:text-gray-700 text-2xl font-light leading-none z-10 w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors"
-                    aria-label="Close"
-                >
-                    ×
-                </button>
+                <FormModalHeader
+                    title="Add Mentee"
+                    subtitle="Add a new mentee to your mentoring group."
+                    onClose={onClose}
+                    closeDisabled={isSubmitting}
+                />
 
-                <form onSubmit={handleSubmit} className="p-5 sm:p-6">
-                    {/* Header */}
-                    <div className="mb-4">
-                        <h2 className="text-xl font-black text-gray-900 mb-1.5">Add Mentee</h2>
-                        <p className="text-sm text-gray-500">
-                            Add a new mentee to your mentoring group.
-                        </p>
-                    </div>
+                <form id="add-mentee-form" onSubmit={handleSubmit} className="overflow-y-auto flex-1 min-h-0 bg-white dark:bg-[#1A2026] p-5 sm:p-6">
 
                     {/* First Name + Last Name */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
                         <div>
                             <label className="block text-sm font-medium text-gray-700 mb-1">
-                                First Name <span className="text-[#0E5B52] dark:text-[#5EEAD4]">*</span>
+                                First Name <span className="text-[#0284C7] dark:text-[#38BDF8]">*</span>
                             </label>
                             <input
                                 type="text"
@@ -202,7 +193,7 @@ export default function AddMenteeModal({ onClose, onSuccess, defaultGroup = 'Orc
                                 className={`w-full border rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 transition-colors ${
                                     touched.firstName && !isFirstNameValid
                                         ? 'border-red-400 focus:ring-red-400 bg-red-50/20'
-                                        : 'border-gray-200 focus:ring-[#0E5B52]/25 focus:border-[#0E5B52]'
+                                        : 'border-gray-200 focus:ring-[#0284C7]/25 focus:border-[#0284C7]'
                                 }`}
                             />
                             {touched.firstName && !isFirstNameValid && (
@@ -211,7 +202,7 @@ export default function AddMenteeModal({ onClose, onSuccess, defaultGroup = 'Orc
                         </div>
                         <div>
                             <label className="block text-sm font-medium text-gray-700 mb-1">
-                                Last Name <span className="text-[#0E5B52] dark:text-[#5EEAD4]">*</span>
+                                Last Name <span className="text-[#0284C7] dark:text-[#38BDF8]">*</span>
                             </label>
                             <input
                                 type="text"
@@ -222,7 +213,7 @@ export default function AddMenteeModal({ onClose, onSuccess, defaultGroup = 'Orc
                                 className={`w-full border rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 transition-colors ${
                                     touched.lastName && !isLastNameValid
                                         ? 'border-red-400 focus:ring-red-400 bg-red-50/20'
-                                        : 'border-gray-200 focus:ring-[#0E5B52]/25 focus:border-[#0E5B52]'
+                                        : 'border-gray-200 focus:ring-[#0284C7]/25 focus:border-[#0284C7]'
                                 }`}
                             />
                             {touched.lastName && !isLastNameValid && (
@@ -235,7 +226,7 @@ export default function AddMenteeModal({ onClose, onSuccess, defaultGroup = 'Orc
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                         <div>
                             <label className="block text-sm font-medium text-gray-700 mb-1">
-                                Email Address <span className="text-[#0E5B52] dark:text-[#5EEAD4]">*</span>
+                                Email Address <span className="text-[#0284C7] dark:text-[#38BDF8]">*</span>
                             </label>
                             <input
                                 type="email"
@@ -246,7 +237,7 @@ export default function AddMenteeModal({ onClose, onSuccess, defaultGroup = 'Orc
                                 className={`w-full border rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 transition-colors ${
                                     touched.email && !isEmailFieldValid
                                         ? 'border-red-400 focus:ring-red-400 bg-red-50/20'
-                                        : 'border-gray-200 focus:ring-[#0E5B52]/25 focus:border-[#0E5B52]'
+                                        : 'border-gray-200 focus:ring-[#0284C7]/25 focus:border-[#0284C7]'
                                 }`}
                             />
                             {touched.email && !isEmailFieldValid && (
@@ -257,7 +248,7 @@ export default function AddMenteeModal({ onClose, onSuccess, defaultGroup = 'Orc
                         </div>
                         <div>
                             <label className="block text-sm font-medium text-gray-700 mb-1">
-                                Phone Number <span className="text-[#0E5B52] dark:text-[#5EEAD4]">*</span>
+                                Phone Number <span className="text-[#0284C7] dark:text-[#38BDF8]">*</span>
                             </label>
                             <input
                                 type="tel"
@@ -268,7 +259,7 @@ export default function AddMenteeModal({ onClose, onSuccess, defaultGroup = 'Orc
                                 className={`w-full border rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 transition-colors ${
                                     touched.phone && !isPhoneValid
                                         ? 'border-red-400 focus:ring-red-400 bg-red-50/20'
-                                        : 'border-gray-200 focus:ring-[#0E5B52]/25 focus:border-[#0E5B52]'
+                                        : 'border-gray-200 focus:ring-[#0284C7]/25 focus:border-[#0284C7]'
                                 }`}
                             />
                             {touched.phone && !isPhoneValid && (
@@ -281,7 +272,7 @@ export default function AddMenteeModal({ onClose, onSuccess, defaultGroup = 'Orc
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                         <div>
                             <label htmlFor="add-mentee-birthday" className="block text-sm font-medium text-gray-700 mb-1">
-                                Birthday <span className="text-[#0E5B52] dark:text-[#5EEAD4]">*</span>
+                                Birthday <span className="text-[#0284C7] dark:text-[#38BDF8]">*</span>
                             </label>
                             <ModernDatePicker
                                 id="add-mentee-birthday"
@@ -304,7 +295,7 @@ export default function AddMenteeModal({ onClose, onSuccess, defaultGroup = 'Orc
                         </div>
                         <div>
                             <label className="block text-sm font-medium text-gray-700 mb-1">
-                                Gender <span className="text-[#0E5B52] dark:text-[#5EEAD4]">*</span>
+                                Gender <span className="text-[#0284C7] dark:text-[#38BDF8]">*</span>
                             </label>
                             <CustomSelect
                                 value={gender}
@@ -332,14 +323,14 @@ export default function AddMenteeModal({ onClose, onSuccess, defaultGroup = 'Orc
                             placeholder="Facebook URL"
                             value={facebook}
                             onChange={(e) => setFacebook(e.target.value)}
-                            className="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#0E5B52]/25 focus:border-[#0E5B52] placeholder:text-gray-400 text-gray-800"
+                            className="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#0284C7]/25 focus:border-[#0284C7] placeholder:text-gray-400 text-gray-800"
                         />
                     </div>
 
                     {/* First Time Attended Church Of God (Month & Year) */}
                     <div className="mb-4">
                         <label className="block text-sm font-medium text-gray-700 mb-1">
-                            First Time Attended Church Of God (Month &amp; Year) <span className="text-[#0E5B52] dark:text-[#5EEAD4]">*</span>
+                            First Time Attended Church Of God (Month &amp; Year) <span className="text-[#0284C7] dark:text-[#38BDF8]">*</span>
                         </label>
                         <div className="grid grid-cols-2 gap-4">
                             <CustomSelect
@@ -380,12 +371,12 @@ export default function AddMenteeModal({ onClose, onSuccess, defaultGroup = 'Orc
                             value={notes}
                             onChange={(e) => setNotes(e.target.value)}
                             placeholder="Add any initial notes or questions about this mentee..."
-                            className="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#0E5B52]/25 focus:border-[#0E5B52] resize-none text-gray-800 placeholder:text-gray-400"
+                            className="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#0284C7]/25 focus:border-[#0284C7] resize-none text-gray-800 placeholder:text-gray-400"
                         />
                     </div>
 
                     {/* Privacy Agreement */}
-                    <div className="mb-6">
+                    <div>
                         <div className="flex items-start gap-2.5 bg-[#F8FAFC] dark:bg-[#222933] p-3.5 rounded-xl border border-[#E2E8E5] dark:border-[#2A323D]">
                             <input
                                 id="add-mentee-privacy"
@@ -395,7 +386,7 @@ export default function AddMenteeModal({ onClose, onSuccess, defaultGroup = 'Orc
                                     setAgreed(e.target.checked);
                                     markTouched('agreed');
                                 }}
-                                className="mt-0.5 w-4 h-4 accent-[#0E5B52] cursor-pointer shrink-0 rounded"
+                                className="mt-0.5 w-4 h-4 accent-[#0284C7] cursor-pointer shrink-0 rounded"
                             />
                             <label htmlFor="add-mentee-privacy" className="text-xs text-[#64748B] dark:text-[#9BA7B4] cursor-pointer select-none leading-relaxed">
                                 I agree to the{' '}
@@ -405,7 +396,7 @@ export default function AddMenteeModal({ onClose, onSuccess, defaultGroup = 'Orc
                                         e.preventDefault();
                                         setShowPrivacyPolicy(true);
                                     }}
-                                    className="text-[#0E5B52] dark:text-[#5EEAD4] font-semibold underline hover:opacity-80 transition-opacity cursor-pointer"
+                                    className="text-[#0284C7] dark:text-[#38BDF8] font-semibold underline hover:opacity-80 transition-opacity cursor-pointer"
                                 >
                                     Data privacy Policy
                                 </button>
@@ -416,36 +407,37 @@ export default function AddMenteeModal({ onClose, onSuccess, defaultGroup = 'Orc
                             <p className="text-xs text-red-500 mt-1.5 px-1">You must agree to the Data Privacy Policy.</p>
                         )}
                     </div>
-
-                    {/* Footer Actions */}
-                    <div className="flex items-center justify-end gap-3 pt-2">
-                        <button
-                            type="button"
-                            onClick={onClose}
-                            disabled={isSubmitting}
-                            className="h-[2.375rem] px-5 py-2 rounded-[0.625rem] border border-[#E2E8E5] dark:border-[#2A323D] bg-white dark:bg-[#1A2026] text-[0.8125rem] font-semibold text-[#181F26] dark:text-[#E6EDF3] hover:bg-[#F8FAFC] dark:hover:bg-[#222933] focus:outline-none focus:ring-4 focus:ring-[#0E5B52]/25 transition-colors disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer inline-flex items-center justify-center leading-none"
-                        >
-                            Cancel
-                        </button>
-                        <button
-                            type="submit"
-                            disabled={!isFormValid || isSubmitting}
-                            className="h-[2.375rem] px-5 py-2 rounded-[0.625rem] text-[0.8125rem] font-semibold text-white transition-all shadow-sm inline-flex items-center justify-center leading-none bg-[#0E5B52] hover:bg-[#09423B] focus:outline-none focus:ring-4 focus:ring-[#0E5B52]/25 cursor-pointer disabled:bg-[#0E5B52] disabled:opacity-45 disabled:cursor-not-allowed"
-                        >
-                            {isSubmitting ? (
-                                <span className="flex items-center gap-2">
-                                    <svg className="animate-spin h-4 w-4 text-white" viewBox="0 0 24 24" fill="none">
-                                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                                    </svg>
-                                    Adding...
-                                </span>
-                            ) : (
-                                'Add Mentee'
-                            )}
-                        </button>
-                    </div>
                 </form>
+
+                {/* Fixed Footer Actions */}
+                <div className="shrink-0 bg-white dark:bg-[#1A2026] border-t border-[#E2E8E5] dark:border-[#2A323D] px-5 sm:px-6 py-3.5 flex items-center justify-end gap-3">
+                    <button
+                        type="button"
+                        onClick={onClose}
+                        disabled={isSubmitting}
+                        className="h-[2.375rem] px-5 py-2 rounded-[0.625rem] border border-[#E2E8E5] dark:border-[#2A323D] bg-white dark:bg-[#1A2026] text-[0.8125rem] font-semibold text-[#181F26] dark:text-[#E6EDF3] hover:bg-[#F8FAFC] dark:hover:bg-[#222933] focus:outline-none focus:ring-4 focus:ring-[#0284C7]/25 transition-colors disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer inline-flex items-center justify-center leading-none"
+                    >
+                        Cancel
+                    </button>
+                    <button
+                        type="submit"
+                        form="add-mentee-form"
+                        disabled={!isFormValid || isSubmitting}
+                        className="h-[2.375rem] px-5 py-2 rounded-[0.625rem] text-[0.8125rem] font-semibold text-white transition-all shadow-sm inline-flex items-center justify-center leading-none bg-[#0284C7] hover:bg-[#0369A1] focus:outline-none focus:ring-4 focus:ring-[#0284C7]/25 cursor-pointer disabled:bg-[#0284C7] disabled:opacity-45 disabled:cursor-not-allowed"
+                    >
+                        {isSubmitting ? (
+                            <span className="flex items-center gap-2">
+                                <svg className="animate-spin h-4 w-4 text-white" viewBox="0 0 24 24" fill="none">
+                                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                </svg>
+                                Adding...
+                            </span>
+                        ) : (
+                            'Add Mentee'
+                        )}
+                    </button>
+                </div>
             </div>
 
             {/* Privacy Policy Modal (swaps inside single active backdrop) */}
@@ -487,7 +479,7 @@ export default function AddMenteeModal({ onClose, onSuccess, defaultGroup = 'Orc
                                 setAgreed(true);
                                 setShowPrivacyPolicy(false);
                             }}
-                            className="px-[1.375rem] py-[0.625rem] rounded-xl text-xs font-bold text-white bg-[#0E5B52] hover:bg-[#09423B] focus:outline-none focus:ring-4 focus:ring-[#0E5B52]/25 transition-colors cursor-pointer"
+                            className="px-[1.375rem] py-[0.625rem] rounded-xl text-xs font-bold text-white bg-[#0284C7] hover:bg-[#0369A1] focus:outline-none focus:ring-4 focus:ring-[#0284C7]/25 transition-colors cursor-pointer"
                         >
                             I Understand &amp; Agree
                         </button>

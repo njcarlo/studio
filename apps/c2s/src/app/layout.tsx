@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
+import { IBM_Plex_Mono, IBM_Plex_Sans, Inter, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 import { AuthProvider } from '@/lib/auth-context';
 import { FontSizeProvider } from '@/lib/font-size-context';
@@ -21,6 +21,20 @@ const inter = Inter({
     display: 'swap',
 });
 
+const ibmPlexSans = IBM_Plex_Sans({
+    subsets: ['latin'],
+    weight: ['300', '400', '500', '600', '700'],
+    variable: '--font-ibm-plex-sans',
+    display: 'swap',
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+    subsets: ['latin'],
+    weight: ['400', '500', '600'],
+    variable: '--font-ibm-plex-mono',
+    display: 'swap',
+});
+
 export const metadata: Metadata = {
     title: 'Church of God Dasmarinas',
     description: 'Church Online — Live, Worship, and Connect',
@@ -38,7 +52,7 @@ const FONT_SIZE_INIT_SCRIPT = `(function(){try{var s=Number(localStorage.getItem
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
     return (
-        <html lang="en" className={`${plusJakarta.variable} ${inter.variable}`} suppressHydrationWarning>
+        <html lang="en" className={`${plusJakarta.variable} ${inter.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable}`} suppressHydrationWarning>
             <head>
                 <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT + FONT_SIZE_INIT_SCRIPT }} />
             </head>

@@ -2,6 +2,7 @@
 
 import type { Mentee } from '@/lib/data';
 import { WorkerSinceValue } from '@/components/WorkerIdentityBits';
+import SideDrawerHeader from '@/components/SideDrawerHeader';
 
 interface Props {
     mentee: Mentee & { workerId?: string; workerIdCreatedAt?: string; endorsedSince?: string };
@@ -17,23 +18,14 @@ function avatarColor(id: string) {
 export default function MenteeProfileModal({ mentee, onClose }: Props) {
     return (
         <>
-            <div className="fixed inset-0 z-[9999] bg-black/50" onClick={onClose} />
-            <div className="fixed top-0 right-0 bottom-0 z-[10000] w-[480px] max-w-full bg-white shadow-2xl flex flex-col overflow-hidden">
+            <div className="fixed inset-0 z-[9999] bg-black/55 backdrop-blur-[2px]" onClick={onClose} />
+            <div className="fixed top-0 right-0 bottom-0 z-[10000] w-[480px] max-w-full bg-white dark:bg-[#1A2026] border-l border-[#E2E8E5] dark:border-[#2A323D] shadow-2xl flex flex-col overflow-hidden">
 
-                {/* Header */}
-                <div className="px-6 pt-6 pb-4 border-b border-gray-100">
-                    <div className="flex items-start justify-between">
-                        <div>
-                            <h2 className="text-lg font-semibold text-gray-900">Mentee Profile</h2>
-                            <p className="text-xs text-gray-400 mt-0.5">{mentee.assignedGroup}</p>
-                        </div>
-                        <button onClick={onClose} className="text-gray-400 hover:text-gray-700 p-1 transition-colors">
-                            <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
-                            </svg>
-                        </button>
-                    </div>
-                </div>
+                <SideDrawerHeader
+                    title="Mentee Profile"
+                    subtitle={mentee.assignedGroup}
+                    onClose={onClose}
+                />
 
                 {/* Scrollable body */}
                 <div className="flex-1 overflow-y-auto px-6 pb-8 flex flex-col gap-4 mt-5">
@@ -88,10 +80,10 @@ export default function MenteeProfileModal({ mentee, onClose }: Props) {
                         <p className="text-[9px] font-semibold text-gray-400 uppercase tracking-widest mb-3">Devotional Timeline</p>
                         <div className="flex items-center justify-between mb-1.5">
                             <span className="text-xs text-gray-500">Overall progress</span>
-                            <span className="text-xs font-semibold text-[#D97706]">{mentee.progress}%</span>
+                            <span className="text-xs font-semibold text-[#0284C7] dark:text-[#38BDF8]">{mentee.progress}%</span>
                         </div>
-                        <div className="w-full h-2 bg-gray-200 rounded-full overflow-hidden mb-3">
-                            <div className="h-full rounded-full" style={{ width: `${mentee.progress}%`, background: '#D97706' }} />
+                        <div className="w-full h-2 bg-gray-200 dark:bg-[#2A323D] rounded-full overflow-hidden mb-3">
+                            <div className="h-full rounded-full bg-[#0284C7] dark:bg-[#38BDF8]" style={{ width: `${mentee.progress}%` }} />
                         </div>
                         <p className="text-[10px] text-gray-400 mb-0.5">Current</p>
                         <p className="text-sm font-semibold text-gray-800">{mentee.currentModule}</p>

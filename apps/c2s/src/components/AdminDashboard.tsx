@@ -5,6 +5,8 @@ import DashboardWelcomeBanner from '@/components/DashboardWelcomeBanner';
 import ActionMenu, { ActionIcons } from '@/components/ActionMenu';
 import { WorkerSinceValue } from '@/components/WorkerIdentityBits';
 import ConfirmModal from '@/components/ConfirmModal';
+import FormModalHeader from '@/components/FormModalHeader';
+import SideDrawerHeader from '@/components/SideDrawerHeader';
 import { useEffect, useState } from 'react';
 import { useConfirm } from '@/lib/confirm-context';
 import TransferDepartmentModal, { type TransferDepartmentResult } from '@/components/TransferDepartmentModal';
@@ -258,30 +260,28 @@ function WorkerDetailPanel({
 
     return (
         <>
-            <div className="fixed inset-0 z-[9999] bg-black/50" onClick={onClose} />
-            <div className="fixed top-0 right-0 bottom-0 z-[10000] w-[500px] max-w-full bg-white shadow-2xl flex flex-col overflow-hidden">
+            <div className="fixed inset-0 z-[9999] bg-black/55 backdrop-blur-[2px]" onClick={onClose} />
+            <div className="fixed top-0 right-0 bottom-0 z-[10000] w-[500px] max-w-full bg-white dark:bg-[#1A2026] border-l border-[#E2E8E5] dark:border-[#2A323D] shadow-2xl flex flex-col overflow-hidden">
 
-                {/* Header */}
-                <div className="px-6 pt-5 pb-4 border-b border-gray-100 flex items-start justify-between">
-                    <div className="flex items-center gap-3">
-                        <div className="w-12 h-12 rounded-full flex items-center justify-center text-white text-sm font-black shrink-0" style={{ background: worker.color }}>
+                <SideDrawerHeader
+                    leading={
+                        <div className="w-11 h-11 rounded-full bg-white/16 border border-white/25 flex items-center justify-center text-white text-sm font-black">
                             {worker.initials}
                         </div>
-                        <div>
-                            <h2 className="text-base font-bold text-gray-900">{worker.name}</h2>
-                            <p className="text-xs text-gray-400 mt-0.5">{worker.email}</p>
-                        </div>
-                    </div>
-                    <button onClick={onClose} className="text-gray-400 hover:text-gray-700 p-1 mt-0.5">
-                        <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" /></svg>
-                    </button>
-                </div>
+                    }
+                    title={worker.name}
+                    subtitle={worker.email}
+                    onClose={onClose}
+                />
 
                 {/* Tab switcher */}
-                <div className="flex border-b border-gray-100 shrink-0">
+                <div className="flex border-b border-[#E2E8E5] dark:border-[#2A323D] bg-[#F8FAFC] dark:bg-[#151A20] shrink-0">
                     {(['info', 'permissions'] as const).map(t => (
                         <button key={t} onClick={() => setActiveTab(t)}
-                            className={`flex-1 py-3 text-sm font-semibold transition-colors ${activeTab === t ? 'text-[#D97706] border-b-2 border-[#D97706]' : 'text-gray-400 hover:text-gray-700'}`}>
+                            className={`flex-1 py-3 text-sm font-semibold transition-colors cursor-pointer ${activeTab === t
+                                ? 'text-[#0284C7] dark:text-[#38BDF8] border-b-2 border-[#0284C7] dark:border-[#38BDF8] bg-white dark:bg-[#1A2026]'
+                                : 'text-[#64748B] dark:text-[#9BA7B4] hover:text-[#181F26] dark:hover:text-[#E6EDF3]'
+                                }`}>
                             {t === 'info' ? 'Worker Info' : 'Manage Permissions'}
                         </button>
                     ))}
@@ -348,7 +348,7 @@ function WorkerDetailPanel({
                                         <button
                                             type="button"
                                             onClick={() => onOpenTransfer(worker)}
-                                            className="text-[11px] font-bold px-3.5 py-1.5 rounded-xl bg-[#0E5B52] text-white hover:bg-[#09423B] focus:outline-none focus:ring-4 focus:ring-[#0E5B52]/25 transition-all flex items-center gap-1.5 shadow-2xs cursor-pointer"
+                                            className="text-[11px] font-bold px-3.5 py-1.5 rounded-xl bg-[#0284C7] text-white hover:bg-[#0369A1] focus:outline-none focus:ring-4 focus:ring-[#0284C7]/25 transition-all flex items-center gap-1.5 shadow-2xs cursor-pointer"
                                         >
                                             <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
                                                 <path d="M6.99 11L3 15l3.99 4v-3H14v-2H6.99v-3zM21 9l-3.99-4v3H10v2h7.01v3L21 9z" />
@@ -380,8 +380,12 @@ function WorkerDetailPanel({
                                 <div className="flex items-center justify-between px-4 py-3" style={{ background: 'var(--bg-subtle)' }}>
                                     <p className="text-xs font-bold text-gray-700 uppercase tracking-widest">C2S Role</p>
                                     <button
+                                        type="button"
                                         onClick={() => setEditingRole(!editingRole)}
-                                        className={`text-[11px] font-bold px-3 py-1 rounded-full transition-colors ${editingRole ? 'bg-gray-200 text-gray-600' : 'bg-[#FEF3C7] text-[#D97706] hover:bg-[#FDE68A]'}`}>
+                                        className={`text-[11px] font-bold px-3 py-1 rounded-full transition-colors cursor-pointer ${editingRole
+                                            ? 'bg-gray-200 text-gray-700 dark:bg-[#2A323D] dark:text-[#E6EDF3]'
+                                            : 'bg-[rgba(2,132,199,0.10)] text-[#0284C7] hover:bg-[rgba(2,132,199,0.16)] dark:bg-[rgba(56,189,248,0.16)] dark:text-[#38BDF8]'
+                                            }`}>
                                         {editingRole ? 'Cancel' : 'Edit Role'}
                                     </button>
                                 </div>
@@ -414,8 +418,9 @@ function WorkerDetailPanel({
                                         {ALL_ROLES.map(r => (
                                             <button
                                                 key={r.value}
+                                                type="button"
                                                 onClick={() => handleRoleSelect(r.value)}
-                                                className={`flex items-center gap-3 p-3 rounded-xl border-2 text-left transition-colors ${draftRole === r.value ? 'border-[#D97706] bg-[#FEF3C7]' : 'border-gray-100 bg-white hover:border-gray-200'}`}>
+                                                className={`flex items-center gap-3 p-3 rounded-xl border-2 text-left transition-colors cursor-pointer ${draftRole === r.value ? 'border-[#0284C7] bg-[rgba(2,132,199,0.08)] dark:border-[#38BDF8] dark:bg-[rgba(56,189,248,0.14)]' : 'border-gray-100 bg-white dark:bg-[#1A2026] hover:border-gray-200'}`}>
                                                 <div className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0" style={{ background: r.color + '18' }}>
                                                     <svg width="14" height="14" viewBox="0 0 24 24" fill={r.color}><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z" /></svg>
                                                 </div>
@@ -429,13 +434,14 @@ function WorkerDetailPanel({
                                                     </p>
                                                 </div>
                                                 {draftRole === r.value && (
-                                                    <svg className="w-4 h-4 text-[#D97706] shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" /></svg>
+                                                    <svg className="w-4 h-4 text-[#0284C7] dark:text-[#38BDF8] shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" /></svg>
                                                 )}
                                             </button>
                                         ))}
                                         <button
+                                            type="button"
                                             onClick={() => handleRoleSelect(undefined)}
-                                            className={`flex items-center gap-3 p-3 rounded-xl border-2 text-left transition-colors ${draftRole === undefined ? 'border-[#D97706] bg-[#FEF3C7]' : 'border-gray-100 bg-white hover:border-gray-200'}`}>
+                                            className={`flex items-center gap-3 p-3 rounded-xl border-2 text-left transition-colors cursor-pointer ${draftRole === undefined ? 'border-[#0284C7] bg-[rgba(2,132,199,0.08)] dark:border-[#38BDF8] dark:bg-[rgba(56,189,248,0.14)]' : 'border-gray-100 bg-white dark:bg-[#1A2026] hover:border-gray-200'}`}>
                                             <div className="w-8 h-8 rounded-xl bg-gray-100 flex items-center justify-center shrink-0">
                                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="#9ca3af"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5 11H7v-2h10v2z" /></svg>
                                             </div>
@@ -480,10 +486,11 @@ function WorkerDetailPanel({
                             {/* Apply template strip */}
                             <div className="rounded-xl border border-gray-100 overflow-hidden">
                                 <button
+                                    type="button"
                                     onClick={() => setApplyingTemplate(!applyingTemplate)}
-                                    className="w-full flex items-center justify-between px-4 py-3 hover:bg-gray-100 transition-colors" style={{ background: 'var(--bg-subtle)' }}>
+                                    className="w-full flex items-center justify-between px-4 py-3 hover:bg-gray-100 transition-colors cursor-pointer" style={{ background: 'var(--bg-subtle)' }}>
                                     <div className="flex items-center gap-2">
-                                        <svg className="w-4 h-4 text-[#D97706]" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z" /></svg>
+                                        <svg className="w-4 h-4 text-[#0284C7] dark:text-[#38BDF8]" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z" /></svg>
                                         <p className="text-xs font-bold text-gray-700">Apply Role Template</p>
                                     </div>
                                     <svg className={`w-4 h-4 text-gray-400 transition-transform ${applyingTemplate ? 'rotate-180' : ''}`} viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z" /></svg>
@@ -494,11 +501,11 @@ function WorkerDetailPanel({
                                         {ROLE_TEMPLATES.map(rt => {
                                             const checked = selectedTemplates.includes(rt.id);
                                             return (
-                                                <button key={rt.id} onClick={() => toggleTemplateSelection(rt.id)}
-                                                    className={`flex items-center justify-between px-3 py-2.5 rounded-xl border transition-colors text-left ${checked ? 'border-[#D97706]/40 bg-[#FEF3C7]' : 'border-gray-100 hover:border-[#D97706]/30 hover:bg-[#FEF3C7]'}`}>
+                                                <button key={rt.id} type="button" onClick={() => toggleTemplateSelection(rt.id)}
+                                                    className={`flex items-center justify-between px-3 py-2.5 rounded-xl border transition-colors text-left cursor-pointer ${checked ? 'border-[#0284C7]/40 bg-[rgba(2,132,199,0.08)] dark:border-[#38BDF8]/50 dark:bg-[rgba(56,189,248,0.14)]' : 'border-gray-100 hover:border-[#0284C7]/30 hover:bg-[rgba(2,132,199,0.05)]'}`}>
                                                     <div className="flex items-center gap-2.5">
                                                         {/* Checkbox indicator */}
-                                                        <div className={`w-4 h-4 rounded flex items-center justify-center shrink-0 border transition-colors ${checked ? 'bg-[#D97706] border-[#D97706]' : 'border-gray-300 bg-white'}`}>
+                                                        <div className={`w-4 h-4 rounded flex items-center justify-center shrink-0 border transition-colors ${checked ? 'bg-[#0284C7] border-[#0284C7]' : 'border-gray-300 bg-white'}`}>
                                                             {checked && <svg className="w-2.5 h-2.5 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" /></svg>}
                                                         </div>
                                                         <div className="w-6 h-6 rounded-lg flex items-center justify-center shrink-0" style={{ background: rt.color + '18' }}>
@@ -538,7 +545,7 @@ function WorkerDetailPanel({
                                                             setDraftPerms(prev => [...new Set([...prev, ...perms.map(p => p.key)])]);
                                                         }
                                                     }}
-                                                    className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full transition-colors ${allEnabled ? 'bg-[#FEF3C7] text-[#D97706] hover:bg-[#FDE68A]' : 'bg-[#f3f4f6] text-gray-500 hover:bg-gray-200'}`}>
+                                                    className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full transition-colors cursor-pointer ${allEnabled ? 'bg-[rgba(2,132,199,0.12)] text-[#0284C7] hover:bg-[rgba(2,132,199,0.18)] dark:bg-[rgba(56,189,248,0.18)] dark:text-[#38BDF8]' : 'bg-[#f3f4f6] text-gray-500 hover:bg-gray-200 dark:bg-[#222933] dark:text-[#9BA7B4]'}`}>
                                                     {allEnabled ? 'Deselect all' : 'Select all'}
                                                 </button>
                                             </div>
@@ -549,13 +556,14 @@ function WorkerDetailPanel({
                                                 return (
                                                     <button
                                                         key={p.key}
+                                                        type="button"
                                                         onClick={() => togglePerm(p.key)}
-                                                        className={`flex items-start gap-3 p-3 rounded-xl border text-left transition-all ${enabled ? 'border-[#D97706]/30 bg-[#FEF3C7]' : 'border-gray-100 bg-white hover:border-gray-200'}`}>
-                                                        <div className={`w-4 h-4 rounded flex items-center justify-center shrink-0 mt-0.5 border transition-colors ${enabled ? 'bg-[#D97706] border-[#D97706]' : 'border-gray-300 bg-white'}`}>
+                                                        className={`flex items-start gap-3 p-3 rounded-xl border text-left transition-all cursor-pointer ${enabled ? 'border-[#0284C7]/35 bg-[rgba(2,132,199,0.07)] dark:border-[#38BDF8]/45 dark:bg-[rgba(56,189,248,0.14)]' : 'border-gray-100 bg-white dark:bg-[#1A2026] hover:border-gray-200'}`}>
+                                                        <div className={`w-4 h-4 rounded flex items-center justify-center shrink-0 mt-0.5 border transition-colors ${enabled ? 'bg-[#0284C7] border-[#0284C7]' : 'border-gray-300 bg-white'}`}>
                                                             {enabled && <svg className="w-2.5 h-2.5 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" /></svg>}
                                                         </div>
                                                         <div className="flex-1 min-w-0">
-                                                            <p className={`text-[11px] font-mono font-semibold ${enabled ? 'text-[#92400E]' : 'text-gray-600'}`}>{p.label}</p>
+                                                            <p className={`text-[11px] font-mono font-semibold ${enabled ? 'text-[#0284C7] dark:text-[#38BDF8]' : 'text-gray-600 dark:text-[#9BA7B4]'}`}>{p.label}</p>
                                                             <p className="text-[10px] text-gray-400 mt-0.5">{p.description}</p>
                                                         </div>
                                                     </button>
@@ -570,17 +578,18 @@ function WorkerDetailPanel({
                 </div>
 
                 {/* Footer */}
-                <div className="px-6 py-4 border-t border-gray-100 flex gap-3 shrink-0">
-                    <button onClick={onClose}
-                        className="flex-1 text-sm font-semibold text-gray-600 border border-gray-200 py-2.5 rounded-xl hover:bg-gray-50 transition-colors">
+                <div className="px-6 py-4 border-t border-[#E2E8E5] dark:border-[#2A323D] bg-[#F8FAFC] dark:bg-[#151A20] flex gap-3 shrink-0">
+                    <button
+                        type="button"
+                        onClick={onClose}
+                        className="flex-1 text-sm font-semibold text-[#181F26] dark:text-[#E6EDF3] bg-white dark:bg-[#1F262E] border border-[#E2E8E5] dark:border-[#2A323D] py-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-[#27303A] transition-colors cursor-pointer">
                         Cancel
                     </button>
                     <button
                         type="button"
                         disabled={!hasChanges}
                         onClick={handleSave}
-                        className={`flex-1 text-sm font-semibold text-white py-2.5 rounded-xl transition-colors ${!hasChanges ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}
-                        style={{ background: saved ? '#22c55e' : '#D97706' }}>
+                        className={`flex-1 text-sm font-semibold text-white py-2.5 rounded-xl transition-colors ${saved ? 'bg-[#15803D] hover:bg-[#166534]' : 'bg-[#0284C7] hover:bg-[#0369A1]'} ${!hasChanges ? 'opacity-45 cursor-not-allowed' : 'cursor-pointer'}`}>
                         {saved ? '✓ Saved!' : 'Save Changes'}
                     </button>
                 </div>
@@ -1050,12 +1059,12 @@ function DashboardTab({
                     <div className="overflow-x-auto">
                         <table className="w-full table-auto text-xs">
                             <colgroup>
-                                <col className="w-[22%]" />
-                                <col className="w-[16%]" />
+                                <col className="w-[24%]" />
+                                <col className="w-[15%]" />
                                 <col className="w-[20%]" />
+                                <col className="w-[17%]" />
                                 <col className="w-[16%]" />
-                                <col className="w-[14%]" />
-                                <col className="w-[12%]" />
+                                <col className="w-[8%]" />
                             </colgroup>
                             <thead>
                                 <tr className="table-header-row">
@@ -1549,120 +1558,121 @@ function OrgStructureTab({
             {/* Inline Quick Action Modal */}
             {modalState && (
                 <>
-                    <div className="fixed inset-0 z-[9998] bg-black/50" onClick={() => setModalState(null)} />
-                    <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4" onClick={() => setModalState(null)}>
-                        <form
-                            data-no-confirm
-                            onSubmit={handleModalSubmit}
+                    <div className="fixed inset-0 z-[9998] bg-black/55 backdrop-blur-[2px]" onClick={() => setModalState(null)} />
+                    <div className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-4" onClick={() => setModalState(null)}>
+                        <div
                             onClick={(e) => e.stopPropagation()}
-                            className="w-full max-w-md bg-white rounded-2xl border border-[#E7E5E4] p-6 shadow-2xl space-y-4"
+                            className="w-full max-w-md max-h-[90vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden border-0"
+                            style={{ backgroundColor: 'transparent', border: 'none' }}
                         >
-                            <div className="flex items-start justify-between gap-3">
-                                <div>
-                                    <h3 className="text-base font-bold text-[#292524]">
-                                        {modalState.kind === 'dept-head' && `Change Department Head`}
-                                        {modalState.kind === 'add-cluster' && `Add Ministry / Cluster`}
+                            <FormModalHeader
+                                title={
+                                    <>
+                                        {modalState.kind === 'dept-head' && 'Change Department Head'}
+                                        {modalState.kind === 'add-cluster' && 'Add Ministry / Cluster'}
                                         {modalState.kind === 'cluster-head' && `Assign ${modalState.roleLabel}`}
-                                        {modalState.kind === 'cluster-coord' && `Assign C2S Coordinator`}
-                                    </h3>
-                                    <p className="text-xs text-[#6B665F] mt-0.5">
-                                        {'clusterName' in modalState
-                                            ? `Unit: ${modalState.clusterName}`
-                                            : `Department: ${modalState.ministryName}`}
-                                    </p>
-                                </div>
+                                        {modalState.kind === 'cluster-coord' && 'Assign C2S Coordinator'}
+                                    </>
+                                }
+                                subtitle={
+                                    'clusterName' in modalState
+                                        ? `Unit: ${modalState.clusterName}`
+                                        : `Department: ${modalState.ministryName}`
+                                }
+                                onClose={() => setModalState(null)}
+                            />
+
+                            <form
+                                id="admin-quick-modal-form"
+                                data-no-confirm
+                                onSubmit={handleModalSubmit}
+                                className="overflow-y-auto flex-1 min-h-0 bg-white dark:bg-[#1A2026] p-5 sm:p-6 space-y-4"
+                            >
+                                {modalState.kind === 'add-cluster' ? (
+                                    <div className="space-y-3.5">
+                                        <div>
+                                            <label className="block text-xs font-semibold text-[#181F26] dark:text-slate-200 mb-1.5">Cluster / Ministry Name</label>
+                                            <input
+                                                type="text"
+                                                required
+                                                value={newClusterName}
+                                                onChange={(e) => setNewClusterName(e.target.value)}
+                                                placeholder="e.g. Media & Production"
+                                                className="w-full h-10 border border-[#E2E8E5] dark:border-[#2A323D] rounded-[0.625rem] px-3.5 text-sm text-[#181F26] dark:text-[#E6EDF3] bg-white dark:bg-[#222933] focus:outline-none focus:border-[#0284C7] focus:ring-2 focus:ring-[#0284C7]/20 transition-all"
+                                            />
+                                        </div>
+                                        <div>
+                                            <label className="block text-xs font-semibold text-[#181F26] dark:text-slate-200 mb-1.5">Cluster / Ministry Head</label>
+                                            <input
+                                                type="text"
+                                                value={newClusterHead}
+                                                onChange={(e) => setNewClusterHead(e.target.value)}
+                                                placeholder="Full name"
+                                                className="w-full h-10 border border-[#E2E8E5] dark:border-[#2A323D] rounded-[0.625rem] px-3.5 text-sm text-[#181F26] dark:text-[#E6EDF3] bg-white dark:bg-[#222933] focus:outline-none focus:border-[#0284C7] focus:ring-2 focus:ring-[#0284C7]/20 transition-all"
+                                            />
+                                        </div>
+                                        <div>
+                                            <label className="block text-xs font-semibold text-[#181F26] dark:text-slate-200 mb-1.5">C2S Coordinator</label>
+                                            <input
+                                                type="text"
+                                                value={newClusterCoord}
+                                                onChange={(e) => setNewClusterCoord(e.target.value)}
+                                                placeholder="Full name"
+                                                className="w-full h-10 border border-[#E2E8E5] dark:border-[#2A323D] rounded-[0.625rem] px-3.5 text-sm text-[#181F26] dark:text-[#E6EDF3] bg-white dark:bg-[#222933] focus:outline-none focus:border-[#0284C7] focus:ring-2 focus:ring-[#0284C7]/20 transition-all"
+                                            />
+                                        </div>
+                                    </div>
+                                ) : (
+                                    <div className="space-y-3.5">
+                                        <div>
+                                            <label className="block text-xs font-semibold text-[#181F26] dark:text-slate-200 mb-1.5">Select Existing Worker (optional)</label>
+                                            <CustomSelect
+                                                value=""
+                                                onChange={(e) => {
+                                                    if (e.target.value) setDraftPerson(e.target.value);
+                                                }}
+                                                className="w-full h-10 text-sm border border-[#E2E8E5] dark:border-[#2A323D] rounded-[0.625rem] px-3.5 bg-white dark:bg-[#222933] text-[#181F26] dark:text-[#E6EDF3]"
+                                            >
+                                                <option value="">Choose from active C2S workers...</option>
+                                                {workers.map((w) => (
+                                                    <option key={w.id} value={w.name}>
+                                                        {w.name} ({w.ministry})
+                                                    </option>
+                                                ))}
+                                            </CustomSelect>
+                                        </div>
+                                        <div>
+                                            <label className="block text-xs font-semibold text-[#181F26] dark:text-slate-200 mb-1.5">Assigned Leader Name</label>
+                                            <input
+                                                type="text"
+                                                required
+                                                value={draftPerson}
+                                                onChange={(e) => setDraftPerson(e.target.value)}
+                                                placeholder="Enter full name"
+                                                className="w-full h-10 border border-[#E2E8E5] dark:border-[#2A323D] rounded-[0.625rem] px-3.5 text-sm text-[#181F26] dark:text-[#E6EDF3] bg-white dark:bg-[#222933] focus:outline-none focus:border-[#0284C7] focus:ring-2 focus:ring-[#0284C7]/20 transition-all"
+                                            />
+                                        </div>
+                                    </div>
+                                )}
+                            </form>
+
+                            <div className="shrink-0 bg-white dark:bg-[#1A2026] border-t border-[#E2E8E5] dark:border-[#2A323D] px-5 sm:px-6 py-3.5 flex items-center justify-end gap-2.5">
                                 <button
                                     type="button"
                                     onClick={() => setModalState(null)}
-                                    className="w-8 h-8 rounded-lg flex items-center justify-center text-gray-400 hover:text-gray-700 hover:bg-[#F5F2EC]"
-                                >
-                                    ✕
-                                </button>
-                            </div>
-
-                            {modalState.kind === 'add-cluster' ? (
-                                <div className="space-y-3">
-                                    <div>
-                                        <label className="block text-xs font-semibold text-[#292524] mb-1">Cluster / Ministry Name</label>
-                                        <input
-                                            type="text"
-                                            required
-                                            value={newClusterName}
-                                            onChange={(e) => setNewClusterName(e.target.value)}
-                                            placeholder="e.g. Media & Production"
-                                            className="w-full border border-[#E7E5E4] rounded-xl px-3 py-2 text-sm text-[#292524] bg-white focus:outline-none focus:border-[#D97706] focus:ring-2 focus:ring-[#FEF3C7]"
-                                        />
-                                    </div>
-                                    <div>
-                                        <label className="block text-xs font-semibold text-[#292524] mb-1">Cluster / Ministry Head</label>
-                                        <input
-                                            type="text"
-                                            value={newClusterHead}
-                                            onChange={(e) => setNewClusterHead(e.target.value)}
-                                            placeholder="Full name"
-                                            className="w-full border border-[#E7E5E4] rounded-xl px-3 py-2 text-sm text-[#292524] bg-white focus:outline-none focus:border-[#D97706] focus:ring-2 focus:ring-[#FEF3C7]"
-                                        />
-                                    </div>
-                                    <div>
-                                        <label className="block text-xs font-semibold text-[#292524] mb-1">C2S Coordinator</label>
-                                        <input
-                                            type="text"
-                                            value={newClusterCoord}
-                                            onChange={(e) => setNewClusterCoord(e.target.value)}
-                                            placeholder="Full name"
-                                            className="w-full border border-[#E7E5E4] rounded-xl px-3 py-2 text-sm text-[#292524] bg-white focus:outline-none focus:border-[#D97706] focus:ring-2 focus:ring-[#FEF3C7]"
-                                        />
-                                    </div>
-                                </div>
-                            ) : (
-                                <div className="space-y-3">
-                                    <div>
-                                        <label className="block text-xs font-semibold text-[#292524] mb-1">Select Existing Worker (optional)</label>
-                                        <CustomSelect
-                                            value=""
-                                            onChange={(e) => {
-                                                if (e.target.value) setDraftPerson(e.target.value);
-                                            }}
-                                            className="w-full text-sm border border-[#E7E5E4] rounded-xl px-3 py-2 bg-white text-[#292524]"
-                                        >
-                                            <option value="">Choose from active C2S workers...</option>
-                                            {workers.map((w) => (
-                                                <option key={w.id} value={w.name}>
-                                                    {w.name} ({w.ministry})
-                                                </option>
-                                            ))}
-                                        </CustomSelect>
-                                    </div>
-                                    <div>
-                                        <label className="block text-xs font-semibold text-[#292524] mb-1">Assigned Leader Name</label>
-                                        <input
-                                            type="text"
-                                            required
-                                            value={draftPerson}
-                                            onChange={(e) => setDraftPerson(e.target.value)}
-                                            placeholder="Enter full name"
-                                            className="w-full border border-[#E7E5E4] rounded-xl px-3 py-2 text-sm text-[#292524] bg-white focus:outline-none focus:border-[#D97706] focus:ring-2 focus:ring-[#FEF3C7]"
-                                        />
-                                    </div>
-                                </div>
-                            )}
-
-                            <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#E2E8E5] dark:border-[#2A323D]">
-                                <button
-                                    type="button"
-                                    onClick={() => setModalState(null)}
-                                    className="px-[1.375rem] py-[0.625rem] rounded-xl border border-[#E2E8E5] dark:border-[#2A323D] bg-white dark:bg-[#1A2026] text-xs font-bold text-[#181F26] dark:text-[#E6EDF3] hover:bg-gray-50 dark:hover:bg-[#222933] focus:outline-none focus:ring-4 focus:ring-[#0E5B52]/25 transition-colors cursor-pointer"
+                                    className="px-[1.375rem] py-[0.625rem] rounded-xl border border-[#E2E8E5] dark:border-[#2A323D] bg-white dark:bg-[#1A2026] text-xs font-bold text-[#181F26] dark:text-[#E6EDF3] hover:bg-gray-50 dark:hover:bg-[#222933] focus:outline-none focus:ring-4 focus:ring-[#0284C7]/25 transition-colors cursor-pointer"
                                 >
                                     Cancel
                                 </button>
                                 <button
                                     type="submit"
-                                    className="px-[1.375rem] py-[0.625rem] rounded-xl bg-[#0E5B52] hover:bg-[#09423B] focus:outline-none focus:ring-4 focus:ring-[#0E5B52]/25 text-white text-xs font-bold shadow-sm transition-colors cursor-pointer"
+                                    form="admin-quick-modal-form"
+                                    className="px-[1.375rem] py-[0.625rem] rounded-xl bg-[#0284C7] hover:bg-[#0369A1] focus:outline-none focus:ring-4 focus:ring-[#0284C7]/25 text-white text-xs font-bold shadow-sm transition-colors cursor-pointer"
                                 >
                                     Save Assignment
                                 </button>
                             </div>
-                        </form>
+                        </div>
                     </div>
                 </>
             )}
@@ -1679,25 +1689,14 @@ function OrgStructureTab({
 
                 return (
                     <>
-                        <div className="fixed inset-0 z-[9998] bg-black/50" onClick={() => setDrawerCluster(null)} />
-                        <div className="fixed top-0 right-0 bottom-0 z-[9999] w-[520px] max-w-full bg-white shadow-2xl flex flex-col overflow-hidden border-l border-[#E7E5E4]">
-                            <div className="px-6 py-5 border-b border-[#E7E5E4] flex items-start justify-between gap-3">
-                                <div className="flex items-center gap-3 min-w-0">
-                                    <div className="w-2 h-10 rounded-full shrink-0" style={{ background: deptColor }} />
-                                    <div className="min-w-0">
-                                        <p className="text-[11px] font-bold uppercase tracking-wider text-[#6B665F]">{ministryName}</p>
-                                        <h2 className="text-lg font-bold text-[#292524] truncate">{cluster.name}</h2>
-                                    </div>
-                                </div>
-                                <button
-                                    type="button"
-                                    onClick={() => setDrawerCluster(null)}
-                                    className="w-8 h-8 rounded-lg flex items-center justify-center text-gray-400 hover:text-gray-700 hover:bg-[#F5F2EC]"
-                                    aria-label="Close drawer"
-                                >
-                                    ✕
-                                </button>
-                            </div>
+                        <div className="fixed inset-0 z-[9998] bg-black/55 backdrop-blur-[2px]" onClick={() => setDrawerCluster(null)} />
+                        <div className="fixed top-0 right-0 bottom-0 z-[9999] w-[520px] max-w-full bg-white dark:bg-[#1A2026] shadow-2xl flex flex-col overflow-hidden border-l border-[#E2E8E5] dark:border-[#2A323D]">
+                            <SideDrawerHeader
+                                leading={<div className="w-2 h-10 rounded-full shrink-0" style={{ background: deptColor }} />}
+                                title={cluster.name}
+                                subtitle={<span className="text-[11px] font-semibold uppercase tracking-wider text-white/85">{ministryName}</span>}
+                                onClose={() => setDrawerCluster(null)}
+                            />
 
                             <div className="flex-1 overflow-y-auto p-6 space-y-5">
                                 {/* Leadership strip */}
@@ -1712,7 +1711,7 @@ function OrgStructureTab({
                                         </div>
                                     </div>
                                     <div className="flex items-center gap-2.5">
-                                        <div className="w-8 h-8 rounded-full bg-[#D97706] text-white flex items-center justify-center text-xs font-bold shrink-0">
+                                        <div className="w-8 h-8 rounded-full bg-[#0284C7] text-white flex items-center justify-center text-xs font-bold shrink-0">
                                             {cluster.coordinatorInitials}
                                         </div>
                                         <div className="min-w-0">
@@ -1735,7 +1734,7 @@ function OrgStructureTab({
                                                     setDrawerCluster(null);
                                                     onNavigate('groups');
                                                 }}
-                                                className="text-xs font-semibold text-[#D97706] hover:underline"
+                                                className="text-xs font-semibold text-[#0284C7] dark:text-[#38BDF8] hover:underline cursor-pointer"
                                             >
                                                 Open All C2S Groups →
                                             </button>
@@ -1772,7 +1771,7 @@ function OrgStructureTab({
                                                                 <span className="text-[#292524]">{g.members} / {g.capacity} Mentees</span>
                                                             </div>
                                                             <div className="w-full h-1.5 rounded-full bg-[#E7E5E4] overflow-hidden">
-                                                                <div className="h-full rounded-full bg-[#D97706]" style={{ width: `${pct}%` }} />
+                                                                <div className="h-full rounded-full bg-[#0284C7]" style={{ width: `${pct}%` }} />
                                                             </div>
                                                         </div>
                                                     </div>
@@ -2330,13 +2329,13 @@ function WorkersTab({
                 <div className="overflow-x-auto">
                     <table className="w-full table-auto text-xs">
                         <colgroup>
-                            <col className="w-[24%]" />
+                            <col className="w-[25%]" />
+                            <col className="w-[12%]" />
+                            <col className="w-[12%]" />
+                            <col className="w-[15%]" />
                             <col className="w-[11%]" />
-                            <col className="w-[14%]" />
-                            <col className="w-[13%]" />
-                            <col className="w-[10%]" />
-                            <col className="w-[20%]" />
-                            <col className="w-[8%]" />
+                            <col className="w-[18%]" />
+                            <col className="w-[7%]" />
                         </colgroup>
                         <thead>
                             <tr className="table-header-row">{['Worker', 'Department', 'Ministry / Cluster', 'C2S Role', 'Status', 'Worker ID', 'Actions'].map((h, idx, arr) => (
@@ -2610,14 +2609,14 @@ function GroupsTab() {
                 <div className="overflow-x-auto">
                     <table className="w-full table-auto text-xs">
                         <colgroup>
-                            <col className="w-[13%]" />
+                            <col className="w-[15%]" />
                             <col className="w-[14%]" />
-                            <col className="w-[12%]" />
+                            <col className="w-[11%]" />
                             <col className="w-[13%]" />
                             <col className="w-[11%]" />
-                            <col className="w-[8%]" />
-                            <col className="w-[8%]" />
-                            <col className="w-[8%]" />
+                            <col className="w-[7%]" />
+                            <col className="w-[7%]" />
+                            <col className="w-[9%]" />
                             <col className="w-[13%]" />
                         </colgroup>
                         <thead>
@@ -2780,10 +2779,10 @@ function PotentialMenteesTab() {
                             <col className="w-[15%]" />
                             <col className="w-[5%]" />
                             <col className="w-[7%]" />
-                            <col className="w-[8%]" />
+                            <col className="w-[9%]" />
                             <col className="w-[11%]" />
                             <col className="w-[11%]" />
-                            <col className="w-[10%]" />
+                            <col className="w-[9%]" />
                             <col className="w-[10%]" />
                             <col className="w-[14%]" />
                             <col className="w-[9%]" />
@@ -2977,11 +2976,11 @@ function ActiveMenteesTab() {
                 <div className="overflow-x-auto">
                     <table className="w-full table-auto text-xs">
                         <colgroup>
-                            <col className="w-[19%]" />
-                            <col className="w-[12%]" />
+                            <col className="w-[20%]" />
+                            <col className="w-[11%]" />
                             <col className="w-[16%]" />
-                            <col className="w-[15%]" />
-                            <col className="w-[13%]" />
+                            <col className="w-[16%]" />
+                            <col className="w-[12%]" />
                             <col className="w-[11%]" />
                             <col className="w-[14%]" />
                         </colgroup>
@@ -3153,14 +3152,14 @@ function C2SHomeTab({
                 <div className="overflow-x-auto">
                     <table className="w-full table-auto text-xs">
                         <colgroup>
-                            <col className="w-[16%]" />
+                            <col className="w-[19%]" />
                             <col className="w-[12%]" />
-                            <col className="w-[18%]" />
-                            <col className="w-[9%]" />
-                            <col className="w-[15%]" />
-                            <col className="w-[11%]" />
-                            <col className="w-[11%]" />
+                            <col className="w-[13%]" />
                             <col className="w-[8%]" />
+                            <col className="w-[16%]" />
+                            <col className="w-[13%]" />
+                            <col className="w-[12%]" />
+                            <col className="w-[7%]" />
                         </colgroup>
                         <thead>
                             <tr className="table-header-row">{['Home Group', 'Barangay', 'Schedule', 'Potential', 'Coordinator', 'Submitted', 'Status', 'Actions'].map((h, idx, arr) => (
@@ -4274,50 +4273,53 @@ function SatellitesSection({ onSave, saved }: { onSave: () => void; saved: boole
 
             {/* Add / Edit Modal — with Municipality / City */}
             {(showAddModal || editingSat) && (
-                <div className="fixed inset-0 z-[9999] bg-black/50 flex items-center justify-center p-4"
+                <div className="fixed inset-0 z-[9999] bg-black/55 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-4"
                     onClick={() => { if (!editingSat) setShowAddModal(false); else setEditingSat(null); }}>
-                    <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 sm:p-7 relative"
-                        onClick={e => e.stopPropagation()}>
-                        <button
-                            type="button"
-                            onClick={() => { if (!editingSat) setShowAddModal(false); else setEditingSat(null); }}
-                            className="absolute top-4 right-4 text-gray-400 hover:text-gray-700 text-2xl font-light w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100"
-                        >×</button>
+                    <div
+                        className="rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden relative border-0"
+                        style={{ backgroundColor: 'transparent', border: 'none' }}
+                        onClick={e => e.stopPropagation()}
+                    >
+                        <FormModalHeader
+                            title={editingSat ? 'Edit Satellite Church' : 'Add Satellite Church'}
+                            subtitle={
+                                editingSat
+                                    ? 'Update satellite details. Added municipality/city will sync to System Settings Barangays.'
+                                    : 'New satellite and its municipality/city will automatically sync to Barangays and Mentor group creation.'
+                            }
+                            onClose={() => { if (!editingSat) setShowAddModal(false); else setEditingSat(null); }}
+                            icon={
+                                <svg className="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M12 2L8 6v2H4v14h16V8h-4V6l-4-4zm0 2.83L14 6.83V8h-4V6.83l2-2zM6 10h12v10h-4v-5h-4v5H6V10z" />
+                                </svg>
+                            }
+                        />
 
-                        <div className="mb-5">
-                            <h3 className="text-lg font-bold text-gray-900">
-                                {editingSat ? 'Edit Satellite Church' : 'Add Satellite Church'}
-                            </h3>
-                            <p className="text-xs text-gray-400 mt-0.5">
-                                {editingSat ? 'Update satellite details. Added municipality/city will sync to System Settings Barangays.' : 'New satellite and its municipality/city will automatically sync to Barangays and Mentor group creation.'}
-                            </p>
-                        </div>
+                        <form id="admin-satellite-form" onSubmit={handleSaveSatellite} className="overflow-y-auto flex-1 min-h-0 bg-white dark:bg-[#1A2026] p-5 sm:p-6 flex flex-col gap-4">
+                            {formError && (
+                                <div className="p-3 rounded-xl bg-red-50 border border-red-200">
+                                    <FieldError msg={formError} />
+                                </div>
+                            )}
 
-                        {formError && (
-                            <div className="mb-4 p-3 rounded-xl bg-red-50 border border-red-200">
-                                <FieldError msg={formError} />
-                            </div>
-                        )}
-
-                        <form onSubmit={handleSaveSatellite} className="flex flex-col gap-4">
                             {/* Satellite Name */}
-                            <div className="flex flex-col gap-1">
-                                <label className="text-xs font-semibold text-gray-700">
-                                    Satellite Name <span className="text-[#D97706]">*</span>
+                            <div className="flex flex-col gap-1.5">
+                                <label className="text-xs font-semibold text-[#181F26] dark:text-slate-200">
+                                    Satellite Name <span className="text-[#DC2626]">*</span>
                                 </label>
                                 <input
                                     type="text"
                                     value={formName}
                                     onChange={e => { setFormName(e.target.value); if (formError) setFormError(''); }}
                                     placeholder="e.g. COG TAGAYTAY"
-                                    className="border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#D97706]"
+                                    className="h-10 border border-[#E2E8E5] dark:border-[#2A323D] bg-white dark:bg-[#222933] rounded-[0.625rem] px-3.5 text-sm text-[#181F26] dark:text-[#E6EDF3] focus:outline-none focus:border-[#0284C7] focus:ring-2 focus:ring-[#0284C7]/20 transition-all"
                                 />
                             </div>
 
                             {/* Municipality / City */}
-                            <div className="flex flex-col gap-1">
-                                <label className="text-xs font-semibold text-gray-700">
-                                    Municipality / City <span className="text-[#D97706]">*</span>
+                            <div className="flex flex-col gap-1.5">
+                                <label className="text-xs font-semibold text-[#181F26] dark:text-slate-200">
+                                    Municipality / City <span className="text-[#DC2626]">*</span>
                                 </label>
                                 <input
                                     type="text"
@@ -4325,7 +4327,7 @@ function SatellitesSection({ onSave, saved }: { onSave: () => void; saved: boole
                                     value={formCity}
                                     onChange={e => { setFormCity(e.target.value); if (formError) setFormError(''); }}
                                     placeholder="e.g. Tagaytay City, Dasmariñas City, Silang..."
-                                    className="border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#D97706]"
+                                    className="h-10 border border-[#E2E8E5] dark:border-[#2A323D] bg-white dark:bg-[#222933] rounded-[0.625rem] px-3.5 text-sm text-[#181F26] dark:text-[#E6EDF3] focus:outline-none focus:border-[#0284C7] focus:ring-2 focus:ring-[#0284C7]/20 transition-all"
                                 />
                                 <datalist id="known-cities-list">
                                     {knownCities.map(c => <option key={c} value={c} />)}
@@ -4333,47 +4335,48 @@ function SatellitesSection({ onSave, saved }: { onSave: () => void; saved: boole
                             </div>
 
                             {/* Barangay */}
-                            <div className="flex flex-col gap-1">
-                                <label className="text-xs font-semibold text-gray-700">
-                                    Barangay <span className="text-[#D97706]">*</span>
+                            <div className="flex flex-col gap-1.5">
+                                <label className="text-xs font-semibold text-[#181F26] dark:text-slate-200">
+                                    Barangay <span className="text-[#DC2626]">*</span>
                                 </label>
                                 <input
                                     type="text"
                                     value={formBarangay}
                                     onChange={e => { setFormBarangay(e.target.value); if (formError) setFormError(''); }}
                                     placeholder="e.g. Tagaytay, Kaybagal, Burol Main..."
-                                    className="border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#D97706]"
+                                    className="h-10 border border-[#E2E8E5] dark:border-[#2A323D] bg-white dark:bg-[#222933] rounded-[0.625rem] px-3.5 text-sm text-[#181F26] dark:text-[#E6EDF3] focus:outline-none focus:border-[#0284C7] focus:ring-2 focus:ring-[#0284C7]/20 transition-all"
                                 />
                             </div>
 
                             {/* Address / Location */}
-                            <div className="flex flex-col gap-1">
-                                <label className="text-xs font-semibold text-gray-700">Address / Location</label>
+                            <div className="flex flex-col gap-1.5">
+                                <label className="text-xs font-semibold text-[#181F26] dark:text-slate-200">Address / Location</label>
                                 <input
                                     type="text"
                                     value={formAddress}
                                     onChange={e => setFormAddress(e.target.value)}
                                     placeholder="e.g. Tagaytay Rotonda, Aguinaldo Hwy"
-                                    className="border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#D97706]"
+                                    className="h-10 border border-[#E2E8E5] dark:border-[#2A323D] bg-white dark:bg-[#222933] rounded-[0.625rem] px-3.5 text-sm text-[#181F26] dark:text-[#E6EDF3] focus:outline-none focus:border-[#0284C7] focus:ring-2 focus:ring-[#0284C7]/20 transition-all"
                                 />
                             </div>
-
-                            <div className="flex items-center justify-end gap-3 pt-4 border-t border-gray-100 mt-2">
-                                <button
-                                    type="button"
-                                    onClick={() => { if (!editingSat) setShowAddModal(false); else setEditingSat(null); }}
-                                    className="px-[1.375rem] py-[0.625rem] text-sm font-bold text-[#181F26] dark:text-[#E6EDF3] bg-white dark:bg-[#1A2026] border border-[#E2E8E5] dark:border-[#2A323D] rounded-xl hover:bg-gray-50 dark:hover:bg-[#222933] focus:outline-none focus:ring-4 focus:ring-[#0E5B52]/25 transition-colors cursor-pointer"
-                                >
-                                    Cancel
-                                </button>
-                                <button
-                                    type="submit"
-                                    className="px-[1.375rem] py-[0.625rem] text-sm font-bold text-white rounded-xl bg-[#0E5B52] hover:bg-[#09423B] focus:outline-none focus:ring-4 focus:ring-[#0E5B52]/25 transition-colors cursor-pointer"
-                                >
-                                    {editingSat ? 'Save Changes' : 'Add Satellite'}
-                                </button>
-                            </div>
                         </form>
+
+                        <div className="shrink-0 bg-white dark:bg-[#1A2026] border-t border-[#E2E8E5] dark:border-[#2A323D] px-5 sm:px-6 py-3.5 flex items-center justify-end gap-3">
+                            <button
+                                type="button"
+                                onClick={() => { if (!editingSat) setShowAddModal(false); else setEditingSat(null); }}
+                                className="px-[1.375rem] py-[0.625rem] text-sm font-bold text-[#181F26] dark:text-[#E6EDF3] bg-white dark:bg-[#1A2026] border border-[#E2E8E5] dark:border-[#2A323D] rounded-xl hover:bg-gray-50 dark:hover:bg-[#222933] focus:outline-none focus:ring-4 focus:ring-[#0284C7]/25 transition-colors cursor-pointer"
+                            >
+                                Cancel
+                            </button>
+                            <button
+                                type="submit"
+                                form="admin-satellite-form"
+                                className="px-[1.375rem] py-[0.625rem] text-sm font-bold text-white rounded-xl bg-[#0284C7] hover:bg-[#0369A1] focus:outline-none focus:ring-4 focus:ring-[#0284C7]/25 transition-colors cursor-pointer"
+                            >
+                                {editingSat ? 'Save Changes' : 'Add Satellite'}
+                            </button>
+                        </div>
                     </div>
                 </div>
             )}
@@ -4919,7 +4922,7 @@ function RolesSection({ onSave, saved }: { onSave: () => void; saved: boolean })
                                 type="button"
                                 data-confirm-modal-btn="true"
                                 onClick={saveRolePermissions}
-                                className="px-5 py-2 rounded-[0.625rem] bg-[#0E5B52] hover:bg-[#09423B] text-white text-[0.8125rem] font-semibold leading-none transition-colors cursor-pointer inline-flex items-center justify-center"
+                                className="px-5 py-2 rounded-[0.625rem] bg-[#0284C7] hover:bg-[#0369A1] text-white text-[0.8125rem] font-semibold leading-none transition-colors cursor-pointer inline-flex items-center justify-center"
                                 style={{ height: '2.375rem' }}
                             >
                                 Save Permissions

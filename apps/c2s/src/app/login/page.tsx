@@ -43,13 +43,13 @@ export default function LoginPage() {
 
     return (
         <div className="force-light relative min-h-screen-dvh flex flex-col overflow-x-hidden">
-            {/* 2-Color Top Accent Bar (Coral Pink & Cyan Teal) */}
+            {/* 2-Color Top Accent Bar (Coral Pink & Ocean Blue) */}
             <div
                 aria-hidden="true"
                 className="fixed top-0 left-0 right-0 z-50 h-[7px] grid grid-cols-2"
             >
                 <div className="bg-[#E11D48]" />
-                <div className="bg-[#14B8A6]" />
+                <div className="bg-[#0284C7]" />
             </div>
 
             {/* Full-screen background photo */}
@@ -106,7 +106,7 @@ export default function LoginPage() {
                             <p
                                 className="font-bold uppercase mb-2"
                                 style={{
-                                    color: '#5EEAD4',
+                                    color: '#38BDF8',
                                     fontSize: '11px',
                                     letterSpacing: '0.08em',
                                     lineHeight: 1.4,
@@ -147,7 +147,7 @@ export default function LoginPage() {
                                     Worker ID
                                 </label>
                                 <div className="relative group">
-                                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 group-hover:text-slate-700 group-focus-within:text-[#0F766E] transition-colors duration-200 pointer-events-none">
+                                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 group-hover:text-slate-700 group-focus-within:text-[#0284C7] transition-colors duration-200 pointer-events-none">
                                         <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
                                         </svg>
@@ -169,7 +169,7 @@ export default function LoginPage() {
                                             fontSize: '1rem',
                                             boxShadow: '0 2px 6px rgba(0, 0, 0, 0.14)',
                                         }}
-                                        className="w-full border pl-9 pr-3.5 placeholder:text-slate-400 transition-all duration-200 hover:bg-white hover:border-[#14B8A6]/70 focus:outline-none focus:bg-white focus:border-[#14B8A6] focus:ring-4 focus:ring-[#14B8A6]/25"
+                                        className="w-full border pl-9 pr-3.5 placeholder:text-slate-400 transition-all duration-200 hover:bg-white hover:border-[#0284C7]/70 focus:outline-none focus:bg-white focus:border-[#0284C7] focus:ring-4 focus:ring-[#0284C7]/25"
                                     />
                                 </div>
                             </div>
@@ -188,13 +188,13 @@ export default function LoginPage() {
                                         type="button"
                                         onClick={() => setShowPwHelp((prev) => !prev)}
                                         className="font-semibold hover:underline transition-colors"
-                                        style={{ color: '#5EEAD4', fontSize: '0.75rem' }}
+                                        style={{ color: '#38BDF8', fontSize: '0.75rem' }}
                                     >
                                         Forgot Password?
                                     </button>
                                 </div>
                                 <div className="relative group">
-                                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 group-hover:text-slate-700 group-focus-within:text-[#0F766E] transition-colors duration-200 pointer-events-none">
+                                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 group-hover:text-slate-700 group-focus-within:text-[#0284C7] transition-colors duration-200 pointer-events-none">
                                         <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
                                         </svg>
@@ -216,7 +216,7 @@ export default function LoginPage() {
                                             fontSize: '1rem',
                                             boxShadow: '0 2px 6px rgba(0, 0, 0, 0.14)',
                                         }}
-                                        className="w-full border pl-9 pr-10 placeholder:text-slate-400 transition-all duration-200 hover:bg-white hover:border-[#14B8A6]/70 focus:outline-none focus:bg-white focus:border-[#14B8A6] focus:ring-4 focus:ring-[#14B8A6]/25"
+                                        className="w-full border pl-9 pr-10 placeholder:text-slate-400 transition-all duration-200 hover:bg-white hover:border-[#0284C7]/70 focus:outline-none focus:bg-white focus:border-[#0284C7] focus:ring-4 focus:ring-[#0284C7]/25"
                                     />
                                     <button
                                         type="button"
@@ -250,7 +250,7 @@ export default function LoginPage() {
                                         type="checkbox"
                                         checked={keepSigned}
                                         onChange={(e) => setKeepSigned(e.target.checked)}
-                                        className="w-4 h-4 rounded border-white/30 bg-white/95 accent-[#0E5B52] cursor-pointer"
+                                        className="w-4 h-4 rounded border-white/30 bg-white/95 accent-[#0284C7] cursor-pointer"
                                     />
                                     <span
                                         className="font-medium transition-colors duration-150 group-hover:text-white"
@@ -271,19 +271,19 @@ export default function LoginPage() {
                                 </div>
                             )}
 
-                            {/* Full-width vibrant teal gradient submit button */}
+                            {/* Full-width vibrant blue gradient submit button */}
                             <button
                                 type="submit"
                                 disabled={loading}
                                 style={{
-                                    background: 'linear-gradient(90deg, #14B8A6, #0D9488)',
+                                    background: 'linear-gradient(90deg, #0EA5E9, #0284C7)',
                                     borderRadius: '8px',
                                 }}
-                                className="group relative w-full h-[44px] text-white font-bold text-base overflow-hidden shadow-md shadow-[#0D9488]/25 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#0D9488]/35 active:translate-y-0 active:scale-[0.99] transition-all duration-200 disabled:opacity-70 disabled:cursor-not-allowed disabled:hover:translate-y-0"
+                                className="group relative w-full h-[44px] text-white font-bold text-base overflow-hidden shadow-md shadow-[#0284C7]/25 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#0284C7]/35 active:translate-y-0 active:scale-[0.99] transition-all duration-200 disabled:opacity-70 disabled:cursor-not-allowed disabled:hover:translate-y-0"
                             >
                                 <span
                                     className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-200"
-                                    style={{ background: 'linear-gradient(90deg, #0D9488, #0F6E4C)' }}
+                                    style={{ background: 'linear-gradient(90deg, #0284C7, #0369A1)' }}
                                 />
                                 <span className="relative z-10 flex items-center justify-center gap-2">
                                     {loading && (
@@ -310,7 +310,7 @@ export default function LoginPage() {
                         className="text-white/90 font-medium flex items-center gap-1.5 drop-shadow-sm"
                         style={{ fontSize: '0.75rem' }}
                     >
-                        <svg className="w-3.5 h-3.5 text-[#5EEAD4]" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+                        <svg className="w-3.5 h-3.5 text-[#38BDF8]" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
                         </svg>
                         Secure sign-in for authorized C2S workers

@@ -1,6 +1,7 @@
 'use client';
 
 import type { PotentialMentee } from '@/lib/data';
+import SideDrawerHeader from '@/components/SideDrawerHeader';
 
 interface Props {
     mentee: PotentialMentee;
@@ -29,25 +30,16 @@ export default function MenteeDetailsModal({ mentee, onClose, onAccept, onRecomm
     return (
         <>
             {/* Backdrop */}
-            <div className="fixed inset-0 z-[9999] bg-black/50" onClick={onClose} />
+            <div className="fixed inset-0 z-[9999] bg-black/55 backdrop-blur-[2px]" onClick={onClose} />
 
             {/* Slide-in panel */}
-            <div className="fixed top-0 right-0 bottom-0 z-[10000] w-[480px] max-w-full bg-white shadow-2xl flex flex-col overflow-hidden">
+            <div className="fixed top-0 right-0 bottom-0 z-[10000] w-[480px] max-w-full bg-white dark:bg-[#1A2026] border-l border-[#E2E8E5] dark:border-[#2A323D] shadow-2xl flex flex-col overflow-hidden">
 
-                {/* Header */}
-                <div className="px-6 pt-6 pb-4 border-b border-gray-100">
-                    <div className="flex items-start justify-between">
-                        <div>
-                            <h2 className="text-lg font-semibold text-gray-900">Mentee Request Details</h2>
-                            <p className="text-xs text-gray-400 mt-0.5">Submitted {SUBMITTED}</p>
-                        </div>
-                        <button onClick={onClose} className="text-gray-400 hover:text-gray-700 p-1 transition-colors">
-                            <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
-                            </svg>
-                        </button>
-                    </div>
-                </div>
+                <SideDrawerHeader
+                    title="Mentee Request Details"
+                    subtitle={`Submitted ${SUBMITTED}`}
+                    onClose={onClose}
+                />
 
                 {/* Scrollable body */}
                 <div className="flex-1 overflow-y-auto px-6 pb-6 flex flex-col gap-4 mt-4">
@@ -95,10 +87,11 @@ export default function MenteeDetailsModal({ mentee, onClose, onAccept, onRecomm
                 </div>
 
                 {/* Footer actions */}
-                <div className="px-6 py-4 border-t border-gray-100 flex items-center gap-3 shrink-0">
+                <div className="px-6 py-4 border-t border-[#E2E8E5] dark:border-[#2A323D] bg-[#F8FAFC] dark:bg-[#151A20] flex items-center gap-3 shrink-0">
                     <button
+                        type="button"
                         onClick={() => { onAccept(); }}
-                        className="flex-1 flex items-center justify-center gap-2 py-2.5 text-sm font-semibold text-white rounded-lg bg-[#0E5B52] hover:bg-[#0A463F] transition-colors cursor-pointer"
+                        className="flex-1 flex items-center justify-center gap-2 py-2.5 text-sm font-semibold text-white rounded-xl bg-[#0284C7] hover:bg-[#0369A1] transition-colors cursor-pointer"
                     >
                         <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
                             <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
@@ -106,8 +99,9 @@ export default function MenteeDetailsModal({ mentee, onClose, onAccept, onRecomm
                         Accept Mentee
                     </button>
                     <button
+                        type="button"
                         onClick={() => { onRecommend(); onClose(); }}
-                        className="flex-1 flex items-center justify-center gap-2 py-2.5 text-sm font-semibold text-gray-700 border border-gray-200 hover:border-gray-300 rounded-lg transition-colors"
+                        className="flex-1 flex items-center justify-center gap-2 py-2.5 text-sm font-semibold text-[#181F26] dark:text-[#E6EDF3] bg-white dark:bg-[#1F262E] border border-[#E2E8E5] dark:border-[#2A323D] hover:bg-slate-50 dark:hover:bg-[#27303A] rounded-xl transition-colors cursor-pointer"
                     >
                         <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
                             <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>

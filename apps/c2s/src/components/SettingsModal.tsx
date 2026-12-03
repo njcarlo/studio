@@ -8,7 +8,7 @@ import { useAuth } from '@/lib/auth-context';
 import { useTheme } from '@/lib/theme-context';
 import { useFontSize, FONT_SIZE_MIN, FONT_SIZE_MAX, FONT_SIZE_DEFAULT, FONT_SIZE_PRESETS } from '@/lib/font-size-context';
 
-export type MySettingsSection = 'profile' | 'display' | 'change-password' | 'login-security' | 'help' | 'report';
+export type MySettingsSection = 'profile' | 'display' | 'change-password' | 'login-security' | 'help';
 
 const ROLE_DISPLAY_LABEL: Record<string, string> = {
     admin: 'C2S Admin',
@@ -30,7 +30,6 @@ export const MY_SETTINGS_ITEMS: { key: MySettingsSection; label: string; sub: st
     { key: 'change-password', label: 'Change Password', sub: 'Update your account password to keep your account secure.' },
     { key: 'login-security', label: 'Login Security', sub: 'Review active sessions and manage logged-in devices.' },
     { key: 'help', label: 'Help & Support', sub: 'Frequently asked questions and support contact.' },
-    { key: 'report', label: 'Report a Problem', sub: 'Let our team know about bugs, errors, or feedback.' },
 ];
 
 export function scrollDashboardToTop() {
@@ -441,13 +440,6 @@ export function SettingsPageView({ section }: { section: MySettingsSection }) {
     const [pwSuccess, setPwSuccess] = useState(false);
     const [pwError, setPwError] = useState('');
 
-    // Report state
-    const [reportCategory, setReportCategory] = useState<'Bug / Error' | 'Feature Request' | 'Incorrect Data' | 'Other'>('Bug / Error');
-    const [reportText, setReportText] = useState('');
-    const [reportError, setReportError] = useState('');
-    const [reportSent, setReportSent] = useState(false);
-    const [showReportConfirm, setShowReportConfirm] = useState(false);
-
     // Login security state
     const [devices, setDevices] = useState(MOCK_DEVICES);
     const [confirmDeviceLogout, setConfirmDeviceLogout] = useState<
@@ -472,23 +464,6 @@ export function SettingsPageView({ section }: { section: MySettingsSection }) {
         setPwSuccess(true);
         setCurrentPw(''); setNewPw(''); setConfirmPw('');
         setVisiblePw({ current: false, next: false, confirm: false });
-    }
-
-    function handleReport(e: React.FormEvent) {
-        e.preventDefault();
-        if (reportText.trim().length < 10) {
-            setReportError('Please describe the problem in detail (at least 10 characters).');
-            return;
-        }
-        setReportError('');
-        setShowReportConfirm(true);
-    }
-
-    function confirmReportSubmit() {
-        setShowReportConfirm(false);
-        setReportSent(true);
-        setReportText('');
-        setReportError('');
     }
 
     function logOutDevice(id: string, name?: string) {
@@ -1146,124 +1121,6 @@ export function SettingsPageView({ section }: { section: MySettingsSection }) {
                             onCancel={() => setShowEmailConfirm(false)}
                             onConfirm={() => setShowEmailConfirm(false)}
                         />
-                    </div>
-                )}
-
-                {/* ── 5. Report a Problem ── */}
-                {section === 'report' && (
-                    <div className="w-full">
-                        {reportSent ? (
-                            <div
-                                data-settings-card="true"
-                                className="flex flex-col items-center gap-3 py-10 px-6 rounded-2xl border border-[#99F6E4] dark:border-[#14B8A6]/30 bg-[#F0FDFA] dark:bg-[#14B8A6]/10"
-                            >
-                                <div className="w-12 h-12 rounded-full bg-[#0D9488] text-white flex items-center justify-center">
-                                    <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
-                                        <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
-                                    </svg>
-                                </div>
-                                <p className="font-bold text-[#0F4C45] dark:text-slate-100">Report submitted!</p>
-                                <p className="text-xs text-[#6B665F] dark:text-slate-400 text-center">Thank you. We&apos;ll look into this as soon as possible.</p>
-                                <button type="button" onClick={() => setReportSent(false)} className="mt-1 text-xs font-bold text-[#0D9488] hover:underline">
-                                    Submit another
-                                </button>
-                            </div>
-                        ) : (
-                            <form data-no-confirm onSubmit={handleReport} className="w-full">
-                                <ConfirmModal
-                                    open={showReportConfirm}
-                                    variant="default"
-                                    icon="check"
-                                    title="Submit Report?"
-                                    description={
-                                        <>
-                                            Send your <strong className="font-semibold text-[#181F26] dark:text-[#E6EDF3]">{reportCategory}</strong> report to the Connect2Souls support team?
-                                        </>
-                                    }
-                                    cancelLabel="Cancel"
-                                    confirmLabel="Yes, Submit"
-                                    onCancel={() => setShowReportConfirm(false)}
-                                    onConfirm={confirmReportSubmit}
-                                />
-                                {renderSectionHeader(
-                                    'CATEGORY',
-                                    'Select Report Category',
-                                    'Choose the option that best matches the issue or feedback you are sending.'
-                                )}
-
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
-                                    {([
-                                        { value: 'Bug / Error' as const, desc: 'Something failed to load, save, or respond properly.' },
-                                        { value: 'Feature Request' as const, desc: 'Suggest an improvement for ministry workflows.' },
-                                        { value: 'Incorrect Data' as const, desc: 'Group, barangay, or member record needs correction.' },
-                                        { value: 'Other' as const, desc: 'General feedback or account inquiry for support.' },
-                                    ]).map((cat) => {
-                                        const selected = reportCategory === cat.value;
-                                        return (
-                                            <button
-                                                key={cat.value}
-                                                type="button"
-                                                onClick={() => setReportCategory(cat.value)}
-                                                className={`relative text-left rounded-2xl p-5 transition-all flex items-start justify-between gap-3 cursor-pointer ${
-                                                    selected
-                                                        ? 'border-2 border-[#0E5B52] ring-4 ring-[#0E5B52]/15 bg-[#F0FDFA]/50 dark:bg-[#14B8A6]/10'
-                                                        : 'border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#0F172A]/40 hover:border-[#0E5B52]/50'
-                                                }`}
-                                            >
-                                                <div className="min-w-0">
-                                                    <p className="text-sm font-bold text-[#181F26] dark:text-slate-100">{cat.value}</p>
-                                                    <p className="text-xs text-[#64748B] dark:text-slate-400 mt-1">{cat.desc}</p>
-                                                </div>
-                                                <span
-                                                    data-pill="true"
-                                                    className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
-                                                        selected
-                                                            ? 'bg-[#0E5B52] text-white'
-                                                            : 'border border-[#CBD5E1] dark:border-[#475569] text-transparent'
-                                                    }`}
-                                                >
-                                                    ✓
-                                                </span>
-                                            </button>
-                                        );
-                                    })}
-                                </div>
-
-                                <hr className="my-8 border-[#E2E8F0] dark:border-[#334155]" />
-
-                                {renderSectionHeader(
-                                    'DETAILS',
-                                    'Describe the Problem',
-                                    'Share clear steps or details so our team can resolve the issue quickly.'
-                                )}
-
-                                <div className="mt-6">
-                                    <label className="block text-xs font-semibold text-[#181F26] dark:text-slate-200 mb-1.5">Description</label>
-                                    <textarea
-                                        rows={4}
-                                        value={reportText}
-                                        onChange={e => {
-                                            setReportText(e.target.value);
-                                            if (reportError && e.target.value.trim().length >= 10) setReportError('');
-                                        }}
-                                        placeholder="Describe the problem in detail…"
-                                        className={`w-full bg-transparent border rounded-xl px-4 py-3 text-sm text-[#181F26] dark:text-slate-100 focus:outline-none focus:ring-2 resize-none transition-colors ${reportError ? 'border-red-400 focus:border-red-500 focus:ring-red-300/30' : 'border-[#E2E8F0] dark:border-[#334155] focus:border-[#0E5B52] focus:ring-[#0E5B52]/20'}`}
-                                    />
-                                    {reportError && <p className="text-xs font-semibold text-red-500 mt-1.5">{reportError}</p>}
-                                </div>
-
-                                <hr className="my-8 border-[#E2E8F0] dark:border-[#334155]" />
-
-                                <div className="flex justify-end">
-                                    <button
-                                        type="submit"
-                                        className="bg-[#0E5B52] hover:bg-[#0A463F] dark:bg-[#0E5B52] dark:hover:bg-[#147468] text-white font-semibold px-6 py-2.5 rounded-xl text-sm transition-colors shadow-sm cursor-pointer"
-                                    >
-                                        Submit Report
-                                    </button>
-                                </div>
-                            </form>
-                        )}
                     </div>
                 )}
             </div>

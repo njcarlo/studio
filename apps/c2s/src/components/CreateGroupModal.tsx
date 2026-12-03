@@ -1,6 +1,7 @@
 'use client';
 
 import CustomSelect from '@/components/CustomSelect';
+import FormModalHeader from '@/components/FormModalHeader';
 import { useState } from 'react';
 import { SUBDIVISIONS_BY_BARANGAY, BARANGAYS_BY_SATELLITE } from '@/lib/data';
 import { useSatellites } from '@/lib/satellite-context';
@@ -120,27 +121,21 @@ export default function CreateGroupModal({ onClose, onCreate }: Props) {
 
     return (
         <>
-            <div className="fixed inset-0 z-[9999] bg-black/50" onClick={onClose} />
-            <div className="fixed inset-0 z-[10000] flex items-center justify-center p-4" onClick={onClose}>
+            <div className="fixed inset-0 z-[9999] bg-black/55 backdrop-blur-[2px]" onClick={onClose} />
+            <div className="fixed inset-0 z-[10000] flex items-center justify-center p-3 sm:p-4" onClick={onClose}>
                 <div
-                    className="bg-white rounded-2xl shadow-2xl w-full max-w-xl max-h-[90vh] flex flex-col"
+                    className="rounded-2xl shadow-2xl w-full max-w-xl max-h-[90vh] flex flex-col overflow-hidden border-0"
+                    style={{ backgroundColor: 'transparent', border: 'none' }}
                     onClick={(e) => e.stopPropagation()}
                 >
-                    {/* Header */}
-                    <div className="px-5 sm:px-6 pt-5 pb-4 border-b border-gray-100 flex items-start justify-between">
-                        <div>
-                            <h2 className="text-xl font-semibold text-gray-900">Create New Group</h2>
-                            <p className="text-xs text-gray-400 mt-0.5">Changes automatically sync with the C2S Group Finder.</p>
-                        </div>
-                        <button onClick={onClose} className="text-gray-400 hover:text-gray-700 p-1 transition-colors mt-0.5" aria-label="Close">
-                            <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
-                            </svg>
-                        </button>
-                    </div>
+                    <FormModalHeader
+                        title="Create New Group"
+                        subtitle="Changes automatically sync with the C2S Group Finder."
+                        onClose={onClose}
+                    />
 
                     {/* Body */}
-                    <div className="flex-1 overflow-y-auto px-5 sm:px-6 py-5 flex flex-col gap-5">
+                    <div className="flex-1 min-h-0 overflow-y-auto bg-white dark:bg-[#1A2026] px-5 sm:px-6 py-5 flex flex-col gap-5">
 
                         {/* ── Basic Information ── */}
                         <section>
@@ -306,13 +301,13 @@ export default function CreateGroupModal({ onClose, onCreate }: Props) {
                     </div>
 
                     {/* Footer */}
-                    <div className="px-5 sm:px-8 py-5 border-t border-gray-100 flex items-center justify-end gap-3">
+                    <div className="shrink-0 bg-white dark:bg-[#1A2026] px-5 sm:px-6 py-3.5 border-t border-[#E2E8E5] dark:border-[#2A323D] flex items-center justify-end gap-3">
                         <button type="button" onClick={onClose}
-                            className="px-[1.375rem] py-[0.625rem] text-sm font-bold text-[#181F26] dark:text-[#E6EDF3] bg-white dark:bg-[#1A2026] border border-[#E2E8E5] dark:border-[#2A323D] rounded-xl hover:bg-gray-50 dark:hover:bg-[#222933] focus:outline-none focus:ring-4 focus:ring-[#0E5B52]/25 transition-colors cursor-pointer">
+                            className="px-[1.375rem] py-[0.625rem] text-sm font-bold text-[#181F26] dark:text-[#E6EDF3] bg-white dark:bg-[#1A2026] border border-[#E2E8E5] dark:border-[#2A323D] rounded-xl hover:bg-gray-50 dark:hover:bg-[#222933] focus:outline-none focus:ring-4 focus:ring-[#0284C7]/25 transition-colors cursor-pointer">
                             Cancel
                         </button>
                         <button type="button" onClick={handleCreate} disabled={!name.trim() || activeSatellites.length === 0}
-                            className="px-[1.375rem] py-[0.625rem] text-sm font-bold text-white rounded-xl bg-[#0E5B52] hover:bg-[#09423B] focus:outline-none focus:ring-4 focus:ring-[#0E5B52]/25 transition-all cursor-pointer disabled:bg-[#0E5B52] disabled:opacity-45 disabled:cursor-not-allowed">
+                            className="px-[1.375rem] py-[0.625rem] text-sm font-bold text-white rounded-xl bg-[#0284C7] hover:bg-[#0369A1] focus:outline-none focus:ring-4 focus:ring-[#0284C7]/25 transition-all cursor-pointer disabled:bg-[#0284C7] disabled:opacity-45 disabled:cursor-not-allowed">
                             Create Group
                         </button>
                     </div>

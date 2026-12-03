@@ -5,6 +5,7 @@ import type { EndorsedGroup } from '@/lib/data';
 import { ACTIVE_MENTEES } from '@/lib/data';
 import MenteeProfileModal from './MenteeProfileModal';
 import DevotionalProgressModal from './DevotionalProgressModal';
+import SideDrawerHeader from './SideDrawerHeader';
 
 interface Props {
     group: EndorsedGroup;
@@ -41,23 +42,14 @@ export default function EndorsedViewMembersModal({ group, onClose }: Props) {
 
     return (
         <>
-            <div className="fixed inset-0 z-[9999] bg-black/50" onClick={onClose} />
-            <div className="fixed top-0 right-0 bottom-0 z-[10000] w-[480px] max-w-full bg-white shadow-2xl flex flex-col overflow-hidden">
+            <div className="fixed inset-0 z-[9999] bg-black/55 backdrop-blur-[2px]" onClick={onClose} />
+            <div className="fixed top-0 right-0 bottom-0 z-[10000] w-[480px] max-w-full bg-white dark:bg-[#1A2026] border-l border-[#E2E8E5] dark:border-[#2A323D] shadow-2xl flex flex-col overflow-hidden">
 
-                {/* Header */}
-                <div className="px-6 pt-6 pb-4 border-b border-gray-100">
-                    <div className="flex items-start justify-between">
-                        <div>
-                            <h2 className="text-xl font-semibold text-gray-900">{group.name}</h2>
-                            <p className="text-xs text-gray-400 mt-0.5">{group.members} member{group.members !== 1 ? 's' : ''}</p>
-                        </div>
-                        <button onClick={onClose} className="text-gray-400 hover:text-gray-700 p-1 transition-colors">
-                            <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
-                            </svg>
-                        </button>
-                    </div>
-                </div>
+                <SideDrawerHeader
+                    title={group.name}
+                    subtitle={`${group.members} member${group.members !== 1 ? 's' : ''}`}
+                    onClose={onClose}
+                />
 
                 {/* Scrollable body (Group info grid + Active members list) */}
                 <div className="flex-1 min-h-0 overflow-y-auto px-6 pb-6 pt-5 flex flex-col gap-4">
@@ -87,7 +79,7 @@ export default function EndorsedViewMembersModal({ group, onClose }: Props) {
                             </svg>
                             <input type="text" placeholder="Search members..." value={search}
                                 onChange={e => setSearch(e.target.value)}
-                                className="pl-8 pr-3 py-1.5 text-xs border border-gray-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-[#0E5B52] w-44" />
+                                className="pl-8 pr-3 py-1.5 text-xs border border-gray-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-[#0284C7] w-44" />
                         </div>
                     </div>
 
@@ -107,20 +99,20 @@ export default function EndorsedViewMembersModal({ group, onClose }: Props) {
                                     <p className="font-semibold text-gray-900 text-sm">{m.name}</p>
                                     <p className="text-xs text-gray-400 truncate">{m.module} · {m.lesson}</p>
                                 </div>
-                                <span className="text-xs font-bold text-[#D97706]">{m.progress}%</span>
+                                <span className="text-xs font-bold text-[#0284C7] dark:text-[#38BDF8]">{m.progress}%</span>
                             </div>
 
-                            <div className="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden">
-                                <div className="h-full rounded-full" style={{ width: `${m.progress}%`, background: '#D97706' }} />
+                            <div className="w-full h-1.5 bg-gray-100 dark:bg-[#2A323D] rounded-full overflow-hidden">
+                                <div className="h-full rounded-full bg-[#0284C7] dark:bg-[#38BDF8]" style={{ width: `${m.progress}%` }} />
                             </div>
 
                             <div className="flex items-center gap-2">
                                 <button onClick={() => setViewProfile(m)}
-                                    className="flex-1 py-2 text-xs font-semibold text-gray-700 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
+                                    className="flex-1 py-2 text-xs font-semibold text-gray-700 dark:text-[#E6EDF3] bg-white dark:bg-[#1F262E] border border-gray-200 dark:border-[#2A323D] rounded-lg hover:bg-gray-50 dark:hover:bg-[#27303A] transition-colors cursor-pointer">
                                     View Profile
                                 </button>
                                 <button onClick={() => setUpdating(m)}
-                                    className="flex-1 py-2 text-xs font-bold text-white rounded-lg bg-[#0E5B52] hover:bg-[#0A463F] transition-colors">
+                                    className="flex-1 py-2 text-xs font-bold text-white rounded-lg bg-[#0284C7] hover:bg-[#0369A1] transition-colors cursor-pointer">
                                     Update Progress
                                 </button>
                             </div>

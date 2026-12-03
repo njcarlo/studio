@@ -218,6 +218,8 @@ html {
   html {
     font-size: 100%;
     scroll-behavior: smooth;
+    overflow-x: clip;
+    width: 100%;
   }
 
   body {
@@ -230,9 +232,10 @@ html {
     font-weight: 400;
     text-rendering: optimizeLegibility;
     transition: background-color 150ms ease, color 150ms ease;
-    /* Prevent horizontal overflow on mobile */
-    overflow-x: hidden;
-    max-width: 100vw;
+    /* Prevent horizontal overflow on mobile without 100vw scrollbar mismatch */
+    overflow-x: clip;
+    width: 100%;
+    max-width: 100%;
   }
 
   h1,
@@ -366,16 +369,22 @@ html {
   }
 
   /* Table typography */
+  table,
+  th,
+  td {
+    font-family: var(--font-ibm-plex-sans), 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  }
+
   th {
     font-size: 0.75rem !important;
     line-height: 1.4 !important;
-    font-weight: 700 !important;
-    letter-spacing: 0.05em;
+    font-weight: 600 !important;
+    letter-spacing: 0.04em;
   }
 
   td {
     font-size: 0.875rem;
-    line-height: 1.5;
+    line-height: 1.45;
   }
 
   /* ── Mobile Anti-Overlap & Overflow Protection ── */
@@ -851,17 +860,14 @@ html.dark .dashboard-shell [class*="rounded-2xl"]:not([class*="bg-[#"]):not([cla
   border-radius: 1rem;
   padding: 2rem 2rem;
   text-align: center;
-  border-left: 1px solid #E2E8E5;
-  border-right: 1px solid #E2E8E5;
-  border-bottom: 1px solid #E2E8E5;
-  border-top: 3px solid #0E5B52;
-  background-color: #FFFFFF;
+  border: 1px solid #242E38;
+  border-top: 3px solid #0284C7;
+  background-color: #181F26;
   background-image:
-    radial-gradient(circle at 4% 22%, rgba(14, 91, 82, 0.12) 0%, transparent 44%),
-    radial-gradient(circle at 96% 80%, rgba(217, 119, 6, 0.06) 0%, transparent 44%),
-    radial-gradient(circle at 94% 18%, rgba(14, 91, 82, 0.10) 0%, transparent 40%),
-    radial-gradient(circle at 6% 85%, rgba(217, 119, 6, 0.05) 0%, transparent 40%);
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+    radial-gradient(circle at 90% 18%, rgba(2, 132, 199, 0.28) 0%, transparent 48%),
+    radial-gradient(circle at 8% 85%, rgba(56, 189, 248, 0.12) 0%, transparent 44%),
+    linear-gradient(135deg, #181F26 0%, #1F2A36 54%, #103A56 100%);
+  box-shadow: 0 8px 24px -6px rgba(24, 31, 38, 0.24);
   margin-bottom: 1.25rem;
 }
 
@@ -870,29 +876,27 @@ html.dark .dashboard-shell [class*="rounded-2xl"]:not([class*="bg-[#"]):not([cla
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image: radial-gradient(rgba(14, 91, 82, 0.24) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px);
   background-size: 18px 18px;
-  opacity: 0.35;
+  opacity: 0.25;
   -webkit-mask-image: radial-gradient(ellipse 72% 88% at 50% 50%, transparent 18%, #000 88%);
   mask-image: radial-gradient(ellipse 72% 88% at 50% 50%, transparent 18%, #000 88%);
 }
 
 html.dark .dashboard-shell .c2s-welcome-banner {
-  background-color: #1A2026;
-  border-left: 1px solid #2A323D;
-  border-right: 1px solid #2A323D;
-  border-bottom: 1px solid #2A323D;
-  border-top: 3px solid #2DD4BF;
+  background-color: #181F26;
+  border: 1px solid #2A3441;
+  border-top: 3px solid #38BDF8;
   background-image:
-    radial-gradient(circle at 6% 24%, rgba(14, 91, 82, 0.22) 0%, transparent 46%),
-    radial-gradient(circle at 94% 78%, rgba(217, 119, 6, 0.08) 0%, transparent 44%),
-    radial-gradient(circle at 92% 20%, rgba(14, 91, 82, 0.18) 0%, transparent 42%);
-  box-shadow: 0 10px 25px -8px rgba(0, 0, 0, 0.35);
+    radial-gradient(circle at 90% 18%, rgba(2, 132, 199, 0.30) 0%, transparent 48%),
+    radial-gradient(circle at 8% 85%, rgba(56, 189, 248, 0.14) 0%, transparent 44%),
+    linear-gradient(135deg, #181F26 0%, #1E2934 54%, #0E3753 100%);
+  box-shadow: 0 10px 25px -8px rgba(0, 0, 0, 0.42);
 }
 
 html.dark .dashboard-shell .c2s-welcome-banner::before {
-  background-image: radial-gradient(rgba(45, 212, 191, 0.22) 1px, transparent 1px);
-  opacity: 0.35;
+  background-image: radial-gradient(rgba(56, 189, 248, 0.20) 1px, transparent 1px);
+  opacity: 0.28;
 }
 
 .dashboard-shell .c2s-welcome-inner {
@@ -907,33 +911,33 @@ html.dark .dashboard-shell .c2s-welcome-banner::before {
   letter-spacing: -0.02em !important;
   line-height: 1.2 !important;
   text-transform: none !important;
-  color: #181F26 !important;
+  color: #FFFFFF !important;
   margin: 0 !important;
 }
 
 html.dark .dashboard-shell .c2s-welcome-title {
-  color: #E6EDF3 !important;
+  color: #FFFFFF !important;
 }
 
 .dashboard-shell .c2s-welcome-highlight {
-  color: #0E5B52 !important;
+  color: #38BDF8 !important;
 }
 
 html.dark .dashboard-shell .c2s-welcome-highlight {
-  color: #2DD4BF !important;
+  color: #38BDF8 !important;
 }
 
 .dashboard-shell .c2s-welcome-subtitle {
   font-size: 0.875rem !important;
   font-weight: 400 !important;
   line-height: 1.5 !important;
-  color: #64748B !important;
+  color: #CBD5E1 !important;
   margin: 0.5rem auto 0 !important;
   max-width: 640px;
 }
 
 html.dark .dashboard-shell .c2s-welcome-subtitle {
-  color: #9BA7B4 !important;
+  color: #CBD5E1 !important;
 }
 
 @media (max-width: 768px) {
@@ -1019,7 +1023,7 @@ html.dark .dashboard-shell .c2s-welcome-subtitle {
 
 @media (min-width: 769px) {
   :is(.dashboard-shell, .fixed, main) div:has(> table) {
-    overflow-x: hidden !important;
+    overflow-x: auto !important;
     width: 100% !important;
     max-width: 100% !important;
   }
@@ -1032,17 +1036,26 @@ html.dark .dashboard-shell .c2s-welcome-subtitle {
 
   :is(.dashboard-shell, .fixed) thead th,
   :is(.dashboard-shell, .fixed) .table-header-row th {
-    padding: 0.875rem 1rem !important;
-    white-space: normal !important;
-    word-break: normal !important;
-    overflow-wrap: normal !important;
-  }
-
-  :is(.dashboard-shell, .fixed) table td {
-    padding: 0.875rem 1rem !important;
+    padding: 0.8125rem 0.75rem !important;
     white-space: normal !important;
     word-break: normal !important;
     overflow-wrap: break-word !important;
+    line-height: 1.25 !important;
+  }
+
+  :is(.dashboard-shell, .fixed) table td {
+    padding: 0.8125rem 0.75rem !important;
+    white-space: normal !important;
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
+  }
+
+  :is(.dashboard-shell, .fixed) table :is(th, td):first-child {
+    padding-left: 1.25rem !important;
+  }
+
+  :is(.dashboard-shell, .fixed) table :is(th, td):last-child {
+    padding-right: 1.25rem !important;
   }
 
   :is(.dashboard-shell, .fixed) table td :is(p, span, strong) {
@@ -1051,7 +1064,15 @@ html.dark .dashboard-shell .c2s-welcome-subtitle {
 
   /* Dense 7+ column tables on web/desktop (Workers, C2S Groups, Potential Mentees, Monthly Reports) */
   :is(.dashboard-shell, .fixed) table:has(thead th:nth-child(7)) :is(th, td) {
-    padding: 0.75rem 0.5rem !important;
+    padding: 0.75rem 0.625rem !important;
+  }
+
+  :is(.dashboard-shell, .fixed) table:has(thead th:nth-child(7)) :is(th, td):first-child {
+    padding-left: 1.25rem !important;
+  }
+
+  :is(.dashboard-shell, .fixed) table:has(thead th:nth-child(7)) :is(th, td):last-child {
+    padding-right: 1.25rem !important;
   }
 
   :is(.dashboard-shell, .fixed) table:has(thead th:nth-child(7)) thead th {
@@ -1064,13 +1085,13 @@ html.dark .dashboard-shell .c2s-welcome-subtitle {
   }
 
   :is(.dashboard-shell, .fixed) table:has(thead th:nth-child(7)) td div.rounded-full.overflow-hidden:is([class*="h-1"], [class*="h-2"]) {
-    width: 2.5rem !important;
-    min-width: 2rem !important;
+    width: 2.75rem !important;
+    min-width: 2.25rem !important;
   }
 
   :is(.dashboard-shell, .fixed) table:has(thead th:nth-child(8)) td span:is(.rounded-full, .rounded-xl):not([class*="w-"]) {
-    white-space: normal !important;
-    padding: 0.2rem 0.45rem !important;
+    white-space: nowrap !important;
+    padding: 0.25rem 0.5rem !important;
     font-size: 0.6875rem !important;
     line-height: 1.2 !important;
   }
@@ -1078,17 +1099,38 @@ html.dark .dashboard-shell .c2s-welcome-subtitle {
 
 @media (min-width: 1366px) {
   :is(.dashboard-shell, .fixed) table :is(th, td) {
-    padding: 0.9375rem 1.125rem !important;
+    padding: 0.875rem 0.875rem !important;
   }
 
   :is(.dashboard-shell, .fixed) table:has(thead th:nth-child(7)) :is(th, td) {
-    padding: 0.8125rem 0.625rem !important;
+    padding: 0.8125rem 0.75rem !important;
+  }
+
+  :is(.dashboard-shell, .fixed) table :is(th, td):first-child,
+  :is(.dashboard-shell, .fixed) table:has(thead th:nth-child(7)) :is(th, td):first-child {
+    padding-left: 1.375rem !important;
+  }
+
+  :is(.dashboard-shell, .fixed) table :is(th, td):last-child,
+  :is(.dashboard-shell, .fixed) table:has(thead th:nth-child(7)) :is(th, td):last-child {
+    padding-right: 1.375rem !important;
   }
 }
 
 :is(.dashboard-shell, .fixed) table {
   border-collapse: separate !important;
   border-spacing: 0 !important;
+  font-family: var(--font-ibm-plex-sans), 'IBM Plex Sans', system-ui, -apple-system, sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+:is(.dashboard-shell, .fixed) table :is(th, td, p, span, a, strong) {
+  font-family: var(--font-ibm-plex-sans), 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+}
+
+:is(.dashboard-shell, .fixed) table :is(.font-mono, code, [data-worker-id="true"]) {
+  font-family: var(--font-ibm-plex-mono), 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace !important;
+  font-variant-numeric: tabular-nums;
 }
 
 :is(.dashboard-shell, .fixed) :is(thead, thead tr, .table-header-row) {
@@ -1102,9 +1144,9 @@ html.dark .dashboard-shell .c2s-welcome-subtitle {
   color: #FFFFFF !important;
   font-size: 0.75rem !important;
   line-height: 1.3 !important;
-  font-weight: 700 !important;
+  font-weight: 600 !important;
   text-transform: uppercase !important;
-  letter-spacing: 0.05em !important;
+  letter-spacing: 0.04em !important;
   text-align: left !important;
   vertical-align: middle !important;
   border-bottom: none !important;
@@ -1114,10 +1156,29 @@ html.dark .dashboard-shell .c2s-welcome-subtitle {
   text-align: left !important;
   vertical-align: middle !important;
   font-size: 0.875rem !important;
-  line-height: 1.4 !important;
+  line-height: 1.45 !important;
+  font-weight: 600;
   font-variant-numeric: tabular-nums !important;
   border-top: 1px solid #E2E8E5 !important;
-  color: #181F26;
+  color: #64748B;
+}
+
+:is(.dashboard-shell, .fixed) table tbody td:first-child {
+  font-weight: 700 !important;
+  color: #181F26 !important;
+}
+
+:is(.dashboard-shell, .fixed) table td:is(.font-bold, .font-black),
+:is(.dashboard-shell, .fixed) table td :is(.font-bold, .font-black):not([data-worker-id="true"]) {
+  font-weight: 700 !important;
+}
+
+:is(.dashboard-shell, .fixed) table td span:is(.rounded-md, .rounded-full, .rounded-xl, [data-pill="true"]):not([class*="w-"]) {
+  font-weight: 600 !important;
+}
+
+:is(.dashboard-shell, .fixed) table td :is(div > p.text-\[11px\], div > p.text-\[10px\], div > p.text-xs:is(.text-gray-400, .text-gray-500, .text-slate-400, .text-slate-500, [class*="text-[#64748B]"]), div > span.text-\[0\.75rem\], div > span.text-\[11px\]:not(.rounded-md):not(.rounded-full):not(.rounded-xl), div > span.text-\[10px\]:not(.rounded-md):not(.rounded-full):not(.rounded-xl)) {
+  font-weight: 400 !important;
 }
 
 :is(.dashboard-shell, .fixed) table th.table-col-center,
@@ -1169,7 +1230,8 @@ html.dark .dashboard-shell .c2s-welcome-subtitle {
   color: #181F26 !important;
 }
 
-:is(.dashboard-shell, .fixed) table td :is(.text-gray-500, .text-gray-400, .text-slate-500, .text-slate-400) {
+html:not(.dark) :is(.dashboard-shell, .fixed) table td :is(.text-gray-700, .text-gray-600, .text-gray-500, .text-gray-400, .text-slate-700, .text-slate-600, .text-slate-500, .text-slate-400, [class*="text-[#64748B]"]):not(.text-white),
+html:not(.dark) :is(.dashboard-shell, .fixed) table td span:is(.bg-gray-100, .bg-slate-100) {
   color: #64748B !important;
 }
 
@@ -1201,7 +1263,11 @@ html.dark :is(.dashboard-shell, .fixed) .table-header-row th {
 
 html.dark :is(.dashboard-shell, .fixed):not(.force-light) table td {
   border-top-color: #2A323D !important;
-  color: #E6EDF3;
+  color: #94A3B8;
+}
+
+html.dark :is(.dashboard-shell, .fixed):not(.force-light) table tbody td:first-child {
+  color: #E6EDF3 !important;
 }
 
 html.dark :is(.dashboard-shell, .fixed):not(.force-light) table tbody tr.table-total-row td {
@@ -1218,8 +1284,9 @@ html.dark :is(.dashboard-shell, .fixed):not(.force-light) table td :is(.text-gra
   color: #E6EDF3 !important;
 }
 
-html.dark :is(.dashboard-shell, .fixed):not(.force-light) table td :is(.text-gray-500, .text-gray-400, .text-slate-500, .text-slate-400) {
-  color: #9BA7B4 !important;
+html.dark :is(.dashboard-shell, .fixed):not(.force-light) table td :is(.text-gray-700, .text-gray-600, .text-gray-500, .text-gray-400, .text-slate-700, .text-slate-600, .text-slate-500, .text-slate-400, [class*="text-[#64748B]"], [class*="text-[#9BA7B4]"]):not(.text-white),
+html.dark :is(.dashboard-shell, .fixed):not(.force-light) table td span:is(.bg-gray-100, .bg-slate-100) {
+  color: #94A3B8 !important;
 }
 
 html.dark :is(.dashboard-shell, .fixed):not(.force-light) table tbody tr:hover td {
@@ -1331,7 +1398,7 @@ html:not(.dark) :is(.dashboard-shell > :not(.sidebar-nav), .fixed:not(.sidebar-n
   color: #292524 !important;
 }
 
-html:not(.dark) :is(.dashboard-shell > :not(.sidebar-nav), .fixed:not(.sidebar-nav):not(nav)) :is(.text-gray-600, .text-gray-500, .text-gray-400):not(thead *):not(th):not(.text-white):not([class*="text-[#"]) {
+html:not(.dark) :is(.dashboard-shell > :not(.sidebar-nav), .fixed:not(.sidebar-nav):not(nav)) :is(.text-gray-600, .text-gray-500, .text-gray-400):not(thead *):not(th):not(td):not(td *):not(.text-white):not([class*="text-[#"]) {
   color: #6B665F !important;
 }
 
@@ -1369,16 +1436,28 @@ html.dark option {
 }
 
 /* Inputs — exclude range/checkbox/radio; transparent adaptive styling is unified below */
-input[type="range"],
-input[type="checkbox"],
-input[type="radio"] {
+input[type="range"]:not([class*="accent-["]),
+input[type="checkbox"]:not([class*="accent-["]),
+input[type="radio"]:not([class*="accent-["]) {
   accent-color: #0E5B52 !important;
 }
 
-html.dark input[type="range"],
-html.dark input[type="checkbox"],
-html.dark input[type="radio"] {
+html.dark input[type="range"]:not([class*="accent-["]),
+html.dark input[type="checkbox"]:not([class*="accent-["]),
+html.dark input[type="radio"]:not([class*="accent-["]) {
   accent-color: #2A9D8F !important;
+}
+
+.fixed input[type="range"]:not([class*="accent-["]),
+.fixed input[type="checkbox"]:not([class*="accent-["]),
+.fixed input[type="radio"]:not([class*="accent-["]) {
+  accent-color: #0284C7 !important;
+}
+
+html.dark .fixed input[type="range"]:not([class*="accent-["]),
+html.dark .fixed input[type="checkbox"]:not([class*="accent-["]),
+html.dark .fixed input[type="radio"]:not([class*="accent-["]) {
+  accent-color: #38BDF8 !important;
 }
 
 html.dark input::placeholder,
@@ -1764,20 +1843,24 @@ html.dark :is(.dashboard-shell > :not(.sidebar-nav), .fixed:not(.sidebar-nav):no
   border: 1px solid rgba(212, 163, 89, 0.25) !important;
 }
 
-/* Unified Deep Pine Teal (#0E5B52) Primary CTAs Across Light & Dark Mode */
-:is(.dashboard-shell, .fixed):not(.force-light) :is(button, a, .btn-teal):is([class~="bg-[#D97706]"],
+/* Unified Ocean Blue (#0284C7) Primary CTAs Across All Account Dashboards & Modals */
+:is(.dashboard-shell, .fixed):not(.force-light) :is(button, a, .btn-teal):not(.sidebar-nav *):is([class~="bg-[#D97706]"],
   [class~="bg-[#B45309]"],
   [class~="bg-[#F59E0B]"],
   [class~="bg-[#0D9488]"],
   [class~="bg-[#0E5B52]"],
   [class~="bg-[#0F766E]"],
+  [class~="bg-[#0F4C45]"],
+  [class~="bg-[#0A463F]"],
+  [class~="bg-[#0B4A42]"],
+  [class~="bg-[#147468]"],
+  [class~="bg-[#0284C7]"],
   [class~="bg-[#1d6fd8]"],
   [class~="bg-[#1d4ed8]"],
   [class~="bg-[#2563EB]"],
   [class~="bg-[#3B82F6]"],
   [class~="bg-[#60A5FA]"],
   [class~="bg-[#1971c2]"],
-  [class~="bg-[#0284C7]"],
   .btn-teal,
   [style*="background: #D97706"],
   [style*="background:#D97706"],
@@ -1785,30 +1868,34 @@ html.dark :is(.dashboard-shell > :not(.sidebar-nav), .fixed:not(.sidebar-nav):no
   [style*="background:#0D9488"],
   [style*="background: #0E5B52"],
   [style*="background:#0E5B52"],
-  [style*="background: #1d6fd8"],
-  [style*="background:#1d6fd8"],
   [style*="background: #0284C7"],
-  [style*="background:#0284C7"]):not(span):not([data-pill="true"]):not([data-confirm-modal-btn="true"]):not([data-action-menu-trigger="true"]):not([data-custom-select="true"]) {
-  background-color: #0E5B52 !important;
-  background: #0E5B52 !important;
-  border-color: #0E5B52 !important;
+  [style*="background:#0284C7"],
+  [style*="background: #1d6fd8"],
+  [style*="background:#1d6fd8"]):not(span):not([data-pill="true"]):not([data-confirm-modal-btn="true"]):not([data-action-menu-trigger="true"]):not([data-custom-select="true"]) {
+  background-color: #0284C7 !important;
+  background: #0284C7 !important;
+  border-color: #0284C7 !important;
   color: #FFFFFF !important;
   font-weight: 600 !important;
 }
 
-:is(.dashboard-shell, .fixed):not(.force-light) :is(button, a, .btn-teal):is([class~="bg-[#D97706]"],
+:is(.dashboard-shell, .fixed):not(.force-light) :is(button, a, .btn-teal):not(.sidebar-nav *):is([class~="bg-[#D97706]"],
   [class~="bg-[#B45309]"],
   [class~="bg-[#F59E0B]"],
   [class~="bg-[#0D9488]"],
   [class~="bg-[#0E5B52]"],
   [class~="bg-[#0F766E]"],
+  [class~="bg-[#0F4C45]"],
+  [class~="bg-[#0A463F]"],
+  [class~="bg-[#0B4A42]"],
+  [class~="bg-[#147468]"],
+  [class~="bg-[#0284C7]"],
   [class~="bg-[#1d6fd8]"],
   [class~="bg-[#1d4ed8]"],
   [class~="bg-[#2563EB]"],
   [class~="bg-[#3B82F6]"],
   [class~="bg-[#60A5FA]"],
   [class~="bg-[#1971c2]"],
-  [class~="bg-[#0284C7]"],
   .btn-teal,
   [style*="background: #D97706"],
   [style*="background:#D97706"],
@@ -1816,63 +1903,71 @@ html.dark :is(.dashboard-shell > :not(.sidebar-nav), .fixed:not(.sidebar-nav):no
   [style*="background:#0D9488"],
   [style*="background: #0E5B52"],
   [style*="background:#0E5B52"],
-  [style*="background: #1d6fd8"],
-  [style*="background:#1d6fd8"],
   [style*="background: #0284C7"],
-  [style*="background:#0284C7"]):not(span):not([data-pill="true"]):not([data-confirm-modal-btn="true"]):not([data-action-menu-trigger="true"]):not([data-custom-select="true"]):hover:not(:disabled) {
-  background-color: #09423B !important;
-  background: #09423B !important;
-  border-color: #09423B !important;
+  [style*="background:#0284C7"],
+  [style*="background: #1d6fd8"],
+  [style*="background:#1d6fd8"]):not(span):not([data-pill="true"]):not([data-confirm-modal-btn="true"]):not([data-action-menu-trigger="true"]):not([data-custom-select="true"]):hover:not(:disabled) {
+  background-color: #0369A1 !important;
+  background: #0369A1 !important;
+  border-color: #0369A1 !important;
   color: #FFFFFF !important;
 }
 
-:is(.dashboard-shell, .fixed):not(.force-light) :is(button, a, .btn-teal):is([class~="bg-[#D97706]"],
+:is(.dashboard-shell, .fixed):not(.force-light) :is(button, a, .btn-teal):not(.sidebar-nav *):is([class~="bg-[#D97706]"],
   [class~="bg-[#B45309]"],
   [class~="bg-[#F59E0B]"],
   [class~="bg-[#0D9488]"],
   [class~="bg-[#0E5B52]"],
   [class~="bg-[#0F766E]"],
+  [class~="bg-[#0F4C45]"],
+  [class~="bg-[#0A463F]"],
+  [class~="bg-[#0B4A42]"],
+  [class~="bg-[#147468]"],
+  [class~="bg-[#0284C7]"],
   [class~="bg-[#1d6fd8]"],
   [class~="bg-[#1d4ed8]"],
   [class~="bg-[#2563EB]"],
   [class~="bg-[#3B82F6]"],
   [class~="bg-[#60A5FA]"],
   [class~="bg-[#1971c2]"],
-  [class~="bg-[#0284C7]"],
   .btn-teal):not(span):not([data-pill="true"]):not([data-confirm-modal-btn="true"]):focus-visible {
   outline: none !important;
-  box-shadow: 0 0 0 3px rgba(14, 91, 82, 0.25) !important;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.25) !important;
 }
 
-:is(.dashboard-shell, .fixed):not(.force-light) :is(button, .btn-teal):is([class~="bg-[#D97706]"],
+:is(.dashboard-shell, .fixed):not(.force-light) :is(button, .btn-teal):not(.sidebar-nav *):is([class~="bg-[#D97706]"],
   [class~="bg-[#B45309]"],
   [class~="bg-[#F59E0B]"],
   [class~="bg-[#0D9488]"],
   [class~="bg-[#0E5B52]"],
   [class~="bg-[#0F766E]"],
+  [class~="bg-[#0F4C45]"],
+  [class~="bg-[#0A463F]"],
+  [class~="bg-[#0B4A42]"],
+  [class~="bg-[#147468]"],
+  [class~="bg-[#0284C7]"],
   [class~="bg-[#1d6fd8]"],
   [class~="bg-[#1d4ed8]"],
   [class~="bg-[#2563EB]"],
   [class~="bg-[#3B82F6]"],
   [class~="bg-[#60A5FA]"],
   [class~="bg-[#1971c2]"],
-  [class~="bg-[#0284C7]"],
   .btn-teal):not(span):not([data-pill="true"]):not([data-confirm-modal-btn="true"]):disabled {
-  background-color: #0E5B52 !important;
-  background: #0E5B52 !important;
-  border-color: #0E5B52 !important;
+  background-color: #0284C7 !important;
+  background: #0284C7 !important;
+  border-color: #0284C7 !important;
   color: #FFFFFF !important;
   opacity: 0.45 !important;
   cursor: not-allowed !important;
 }
 
-/* Deep Pine Teal (#0E5B52) progress fill bars */
-:is(.dashboard-shell, .fixed) div:is(.h-1, .h-1\.5, .h-2).rounded-full.overflow-hidden>div.h-full.rounded-full {
+/* Deep Pine Teal (#0E5B52) progress fill bars (preserves Ocean Blue progress bars inside .fixed drawers) */
+.dashboard-shell div:is(.h-1, .h-1\.5, .h-2).rounded-full.overflow-hidden>div.h-full.rounded-full {
   background: #0E5B52 !important;
   background-color: #0E5B52 !important;
 }
 
-html.dark :is(.dashboard-shell, .fixed):not(.force-light) div:is(.h-1, .h-1\.5, .h-2).rounded-full.overflow-hidden>div.h-full.rounded-full {
+html.dark .dashboard-shell:not(.force-light) div:is(.h-1, .h-1\.5, .h-2).rounded-full.overflow-hidden>div.h-full.rounded-full {
   background: #2A9D8F !important;
   background-color: #2A9D8F !important;
 }
@@ -1994,10 +2089,18 @@ html.dark .force-light .text-gray-700,
   transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, color 0.15s ease;
 }
 
-:is(.dashboard-shell, .fixed) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="file"]):not([type="submit"]):not([type="button"]), select, textarea):focus,
-:is(.dashboard-shell, .fixed) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="file"]):not([type="submit"]):not([type="button"]), select, textarea):focus-visible {
+:is(.dashboard-shell) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="file"]):not([type="submit"]):not([type="button"]):not([class*="focus:border-[#"]), select:not([class*="focus:border-[#"]), textarea:not([class*="focus:border-[#"])):focus,
+:is(.dashboard-shell) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="file"]):not([type="submit"]):not([type="button"]):not([class*="focus:border-[#"]), select:not([class*="focus:border-[#"]), textarea:not([class*="focus:border-[#"])):focus-visible {
   border-color: #0E5B52 !important;
   box-shadow: 0 0 0 3px rgba(14, 91, 82, 0.14) !important;
+  --tw-ring-shadow: 0 0 #0000 !important;
+  outline: none !important;
+}
+
+.fixed :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="file"]):not([type="submit"]):not([type="button"]), select, textarea):focus,
+.fixed :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="file"]):not([type="submit"]):not([type="button"]), select, textarea):focus-visible {
+  border-color: #0284C7 !important;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.16) !important;
   --tw-ring-shadow: 0 0 #0000 !important;
   outline: none !important;
 }
@@ -2016,11 +2119,20 @@ html.dark :is(.dashboard-shell, .fixed) :is(input:not([type="checkbox"]):not([ty
   color: #9BA7B4 !important;
 }
 
-html.dark :is(.dashboard-shell, .fixed) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="file"]):not([type="submit"]):not([type="button"]), select, textarea):focus,
-html.dark :is(.dashboard-shell, .fixed) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="file"]):not([type="submit"]):not([type="button"]), select, textarea):focus-visible {
+html.dark :is(.dashboard-shell) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="file"]):not([type="submit"]):not([type="button"]), select, textarea):focus,
+html.dark :is(.dashboard-shell) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="file"]):not([type="submit"]):not([type="button"]), select, textarea):focus-visible {
   background-color: transparent !important;
   border-color: #2A9D8F !important;
   box-shadow: 0 0 0 3px rgba(42, 157, 143, 0.20) !important;
+  --tw-ring-shadow: 0 0 #0000 !important;
+  outline: none !important;
+}
+
+html.dark .fixed :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="file"]):not([type="submit"]):not([type="button"]), select, textarea):focus,
+html.dark .fixed :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="file"]):not([type="submit"]):not([type="button"]), select, textarea):focus-visible {
+  background-color: transparent !important;
+  border-color: #38BDF8 !important;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22) !important;
   --tw-ring-shadow: 0 0 #0000 !important;
   outline: none !important;
 }
@@ -2127,28 +2239,33 @@ html:not(.dark) .sidebar-nav .sidebar-badge-collapsed {
   --tw-ring-color: #181F26 !important;
 }
 
-/* Sidebar Top Brand Header & Divider — Static Fixed Pixel Sizing */
+/* Sidebar Top Brand Header & Inset Divider — Static Fixed Pixel Sizing */
 .sidebar-nav .sidebar-brand-header {
-  height: 64px !important;
-  min-height: 64px !important;
+  height: auto !important;
+  min-height: 0 !important;
+  border-bottom: none !important;
+}
+
+.sidebar-nav .sidebar-brand-divider {
+  background-color: rgba(255, 255, 255, 0.22);
 }
 
 .sidebar-nav .sidebar-brand-title {
-  font-size: 18px !important;
-  line-height: 22px !important;
+  font-size: 22px !important;
+  line-height: 26px !important;
 }
 
 .sidebar-nav .sidebar-brand-sub {
-  font-size: 14px !important;
+  font-size: 13.5px !important;
   line-height: 18px !important;
 }
 
 .sidebar-nav[class*="w-72"]:not([class*="md:w-[68px]"]) {
-  min-width: 272px;
+  min-width: 288px;
 }
 
 html:not(.dark) .sidebar-nav .sidebar-brand-header {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-bottom: none !important;
 }
 
 html:not(.dark) .sidebar-nav .sidebar-brand-title {
@@ -2160,7 +2277,11 @@ html:not(.dark) .sidebar-nav .sidebar-brand-sub {
 }
 
 html.dark .sidebar-nav .sidebar-brand-header {
-  border-bottom: 1px solid #242D37 !important;
+  border-bottom: none !important;
+}
+
+html.dark .sidebar-nav .sidebar-brand-divider {
+  background-color: rgba(255, 255, 255, 0.14);
 }
 
 .sidebar-nav .sidebar-logo-badge,
@@ -2269,7 +2390,7 @@ html.dark .md\:hidden.sticky[class*="bg-[#EEF2F7]"] {
 
 @layer utilities {
   .btn-teal {
-    @apply bg-[#0E5B52] hover:bg-[#0A463F] text-white font-semibold transition-colors;
+    @apply bg-[#0284C7] hover:bg-[#0369A1] text-white font-semibold transition-colors;
   }
 
   .btn-coral {
@@ -2277,7 +2398,7 @@ html.dark .md\:hidden.sticky[class*="bg-[#EEF2F7]"] {
   }
 
   .btn-outline {
-    @apply border border-gray-300 hover:border-[#0E5B52] text-gray-700 hover:text-[#0E5B52] font-semibold transition-colors;
+    @apply border border-gray-300 hover:border-[#0284C7] text-gray-700 hover:text-[#0284C7] font-semibold transition-colors;
   }
 
   /* ── Responsive touch helpers ─────────────────────────── */
@@ -2386,6 +2507,36 @@ html.dark .md\:hidden.sticky[class*="bg-[#EEF2F7]"] {
   html.dark :is(.dashboard-shell, .fixed):not(.force-light) .flex:has(> div > input[type="text"], > div > input[placeholder*="Search"], > div > [data-custom-select="true"], > select):not(form):not(form *):not(.flex-col) [data-custom-select="true"][role="combobox"]:is(:focus-visible, [aria-expanded="true"]) {
     border-color: #2DD4BF !important;
     box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.22) !important;
+  }
+
+  /* ── Unified Search Bar Placeholder Typography & Ellipsis Truncation ("...") When Narrow ── */
+  div:has(> input[type="search"]),
+  div:has(> input[placeholder*="Search" i]) {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  :is(.dashboard-shell, .fixed, main, body) :is(input[type="search"], input[placeholder*="Search" i]),
+  :is(.dashboard-shell, .fixed) .flex:has(> div > input[type="text"], > div > input[placeholder*="Search" i]):not(form):not(form *):not(.flex-col) > div > input[placeholder*="Search" i] {
+    overflow: hidden !important;
+    white-space: nowrap !important;
+    text-overflow: ellipsis !important;
+    font-size: 0.875rem !important;
+    line-height: 1.25rem !important;
+  }
+
+  :is(.dashboard-shell, .fixed, main, body) :is(input[type="search"], input[placeholder*="Search" i])::placeholder {
+    overflow: hidden !important;
+    white-space: nowrap !important;
+    text-overflow: ellipsis !important;
+    color: #64748B;
+    font-weight: 400;
+    opacity: 1;
+  }
+
+  html.dark :is(.dashboard-shell, .fixed, main, body):not(.force-light) :is(input[type="search"], input[placeholder*="Search" i])::placeholder {
+    color: #94A3B8;
+    opacity: 1;
   }
 
   :is(.dashboard-shell, .fixed) :is(button, a, p, span, td, th) {
@@ -2649,8 +2800,8 @@ html.dark .md\:hidden.sticky[class*="bg-[#EEF2F7]"] {
   }
 
   [data-action-menu-trigger="true"]:is(:hover, :active, :focus-visible, [aria-expanded="true"]) {
-    background-color: rgba(14, 91, 82, 0.08) !important;
-    color: #0E5B52 !important;
+    background-color: rgba(24, 31, 38, 0.08) !important;
+    color: #181F26 !important;
   }
 
   html.dark [data-action-menu-trigger="true"] {
@@ -2658,8 +2809,8 @@ html.dark .md\:hidden.sticky[class*="bg-[#EEF2F7]"] {
   }
 
   html.dark [data-action-menu-trigger="true"]:is(:hover, :active, :focus-visible, [aria-expanded="true"]) {
-    background-color: rgba(14, 91, 82, 0.22) !important;
-    color: #2DD4BF !important;
+    background-color: rgba(255, 255, 255, 0.10) !important;
+    color: #FFFFFF !important;
   }
 
   .c2s-action-popover {
